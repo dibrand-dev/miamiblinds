@@ -17,14 +17,19 @@ export function ContactSection({
   heading = "Book your free in-home consultation.",
   accent = "Let's design your space",
   image = "bed-b",
+  product = "Plantation Shutters",
 }: {
   id?: string;
   heading?: string;
   accent?: string;
   image?: string;
+  product?: string;
 }) {
   const uid = useId();
-  const [v, setV] = useState<ContactInput>(EMPTY);
+  const [v, setV] = useState<ContactInput>({
+    ...EMPTY,
+    product: (PRODUCT_OPTIONS as readonly string[]).includes(product) ? product : EMPTY.product,
+  });
   const [errors, setErrors] = useState<ContactErrors>({});
   const [status, setStatus] = useState<Status>("idle");
   const [hp, setHp] = useState("");

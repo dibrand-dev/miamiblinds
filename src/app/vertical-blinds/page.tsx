@@ -1,4 +1,4 @@
-import { PageShell } from "@/components/PageShell";
+import { ProductFamilyPage } from "@/components/page/ProductFamilyPage";
 import { findRoute } from "@/config/routes";
 import { metadataFor } from "@/lib/metadata";
 
@@ -7,5 +7,5 @@ const route = findRoute("/vertical-blinds/");
 export const metadata = metadataFor(route);
 
 export default function Page() {
-  return <PageShell title="Vertical Blinds in South Florida" />;
+  return <ProductFamilyPage name="Vertical Blinds" />;
 }
