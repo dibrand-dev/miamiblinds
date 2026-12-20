@@ -61,6 +61,12 @@
   --shadow-1: 0 1px 3px rgba(0, 0, 0, 0.08);
   --shadow-2: 0 4px 14px rgba(0, 0, 0, 0.1);
   --shadow-3: 0 10px 30px rgba(0, 40, 80, 0.16);
+  --font-display: var(--font-archivo), Arial, sans-serif;
+  --font-body: var(--font-source-sans), "Helvetica Neue", Arial, sans-serif;
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-script: var(--font-allura), cursive;
+  --ls-caps: 0.06em;
+  --shadow-nav: 0 2px 8px rgba(0, 0, 0, 0.08);
   --ease-std: cubic-bezier(0.4, 0, 0.2, 1);
   --dur-fast: 150ms;
   --dur-base: 250ms;
@@ -80,7 +86,8 @@ body {
   margin: 0;
   background: var(--surface-page);
   color: var(--fg-2);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
   line-height: 1.6;
 }
 
@@ -93,12 +100,22 @@ h3 {
 }
 
 a {
-  color: var(--fg-link);
+  color: var(--brand-primary);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--mb-blue-700);
+}
+html {
+  scroll-behavior: smooth;
+}
+::selection {
+  background: var(--mb-blue-100);
 }
 
 :focus-visible {
-  outline: 2px solid var(--border-focus);
-  outline-offset: 2px;
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {

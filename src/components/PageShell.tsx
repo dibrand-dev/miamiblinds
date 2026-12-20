@@ -12,7 +12,7 @@ export function PageShell({
   children?: ReactNode;
 }) {
   return (
-    <main id="main" style={{ maxWidth: 1264, margin: "0 auto", padding: "96px 24px" }}>
+    <main id="main" style={{ maxWidth: 1264, margin: "0 auto", padding: "168px 24px 96px" }}>
       <h1>{title}</h1>
       {children ?? <p>This page is under construction.</p>}
     </main>

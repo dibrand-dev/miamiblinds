@@ -1,0 +1,52 @@
+.bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 65;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #fff;
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+@media (min-width: 768px) {
+  .bar {
+    display: none;
+  }
+}
+.call,
+.consult {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.call {
+  background: var(--mb-blue-900);
+  color: #fff;
+}
+.call:hover {
+  color: #fff;
+}
+.consult {
+  background: #fff;
+  color: var(--mb-blue-900);
+}
+.consult:hover {
+  color: var(--mb-blue-900);
+}
+.call:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -4px;
+}
+.consult:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: -4px;
+}
