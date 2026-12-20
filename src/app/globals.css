@@ -1,0 +1,124 @@
+/* Design tokens from the Miami Blinds design system (colors, spacing, effects). */
+:root {
+  --mb-blue-900: #003a66;
+  --mb-blue-800: #004c85;
+  --mb-blue-700: #005a99;
+  --mb-blue-600: #0066b0;
+  --mb-blue-500: #0a72b9;
+  --mb-blue-400: #1a82c8;
+  --mb-blue-200: #b9d8ee;
+  --mb-blue-100: #e3f0f9;
+  --mb-blue-50: #f2f8fc;
+  --mb-gray-900: #222222;
+  --mb-gray-800: #333333;
+  --mb-gray-700: #555555;
+  --mb-gray-600: #707070;
+  --mb-gray-500: #808080;
+  --mb-gray-400: #909090;
+  --mb-gray-300: #a0a0a0;
+  --mb-gray-200: #d6d6d6;
+  --mb-gray-100: #ededed;
+  --mb-gray-50: #f6f6f6;
+  --mb-white: #ffffff;
+  --mb-success: #2e7d4f;
+  --mb-warning: #c98a0b;
+  --mb-error: #c0392b;
+
+  --brand-primary: var(--mb-blue-500);
+  --brand-primary-hover: var(--mb-blue-700);
+  --brand-primary-press: var(--mb-blue-800);
+  --brand-secondary: var(--mb-gray-500);
+  --fg-1: var(--mb-gray-900);
+  --fg-2: var(--mb-gray-700);
+  --fg-3: var(--mb-gray-600);
+  --fg-on-brand: var(--mb-white);
+  --fg-link: var(--mb-blue-600);
+  --surface-page: var(--mb-white);
+  --surface-alt: var(--mb-gray-50);
+  --surface-tint: var(--mb-blue-50);
+  --surface-card: var(--mb-white);
+  --surface-brand: var(--mb-blue-500);
+  --surface-dark: var(--mb-blue-900);
+  --surface-footer: var(--mb-gray-800);
+  --border-1: var(--mb-gray-200);
+  --border-2: var(--mb-gray-300);
+  --border-focus: var(--mb-blue-500);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  --radius-1: 3px;
+  --radius-2: 4px;
+  --radius-3: 8px;
+  --radius-pill: 999px;
+  --shadow-1: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-2: 0 4px 14px rgba(0, 0, 0, 0.1);
+  --shadow-3: 0 10px 30px rgba(0, 40, 80, 0.16);
+  --ease-std: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--surface-page);
+  color: var(--fg-2);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-cormorant), Georgia, serif;
+  color: var(--fg-1);
+  line-height: 1.15;
+}
+
+a {
+  color: var(--fg-link);
+}
+
+:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  background: var(--mb-white);
+  color: var(--fg-1);
+  padding: 8px 16px;
+  border-radius: var(--radius-2);
+  z-index: 100;
+}
+.skip-link:focus {
+  left: 8px;
+}
