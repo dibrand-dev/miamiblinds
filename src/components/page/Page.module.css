@@ -510,3 +510,118 @@
   color: var(--mb-blue-700);
   border-bottom-color: var(--mb-blue-700);
 }
+
+.boxGrid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: clamp(20px, 2.4vw, 32px);
+}
+.box {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: clamp(24px, 2.4vw, 32px);
+  border: 1px solid var(--mb-blue-200);
+  background: #fff;
+}
+.boxIcon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 1px solid var(--mb-blue-200);
+  background: var(--mb-blue-50);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--brand-primary);
+}
+.boxH {
+  margin: 6px 0 0;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 30px;
+  line-height: 1.1;
+  color: var(--mb-blue-900);
+}
+.swatchGrid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: clamp(32px, 3.4vw, 48px) clamp(20px, 2.4vw, 32px);
+}
+.swatch {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.swatchImg {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px var(--mb-blue-200);
+}
+.swatchBody {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.swatchSub {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--mb-gray-600);
+}
+.cmpGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: clamp(20px, 2.4vw, 32px);
+}
+.cmpCard {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: clamp(24px, 3vw, 40px);
+  border: 1px solid var(--mb-blue-200);
+  background: #fff;
+}
+.cmpH {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 34px;
+  line-height: 1.1;
+  color: var(--mb-blue-900);
+}
+.cmpList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.cmpItem {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--fg-2);
+  text-wrap: pretty;
+}
+.cmpCheck {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--mb-blue-200);
+  background: var(--mb-blue-50);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--brand-primary);
+}
