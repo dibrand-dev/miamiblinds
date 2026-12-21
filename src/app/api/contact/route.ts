@@ -61,7 +61,8 @@ export async function POST(req: Request) {
   const from = process.env.CONTACT_FROM_EMAIL;
   if (!apiKey || !to || !from) {
     // Email not configured yet (the keys are loaded by the owner directly in Vercel).
-    return saved ? NextResponse.json({ ok: true }) : NextResponse.json({ ok: false, error: "not_configured" }, { status: 503 });
+    if (saved) console.error("[contact] email not configured: missing", [!apiKey && "BREVO_API_KEY", !to && "CONTACT_TO_EMAIL", !from && "CONTACT_FROM_EMAIL"].filter(Boolean).join(","));
+    return saved ? NextResponse.json({ ok: true, email: "not_configured" }) : NextResponse.json({ ok: false, error: "not_configured" }, { status: 503 });
   }
 
   const rows: [string, string][] = [
@@ -89,14 +90,17 @@ export async function POST(req: Request) {
         htmlContent: html,
       }),
     });
-    if (!res.ok) {
+    if (res.ok) return NextResponse.json({ ok: true, email: "sent" });
+    {
       // Log the provider's reason (no secrets, no visitor data) so it shows in Vercel runtime logs.
-      console.error("[contact] Brevo rejected the email", res.status, (await res.text()).slice(0, 300));
+      const reason = (await res.text()).slice(0, 300);
+      console.error("[contact] Brevo rejected the email", res.status, reason);
       if (!saved) return NextResponse.json({ ok: false, error: "send_failed" }, { status: 502 });
+      return NextResponse.json({ ok: true, email: "failed", brevoStatus: res.status, brevoReason: reason });
     }
   } catch (e) {
     console.error("[contact] Brevo request failed", e instanceof Error ? e.message : "unknown");
     if (!saved) return NextResponse.json({ ok: false, error: "send_failed" }, { status: 502 });
   }
-  return NextResponse.json({ ok: true });
+  return NextResponse.json({ ok: true, email: "failed" });
 }
