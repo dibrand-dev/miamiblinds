@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { ALLOWED_PRODUCTS, validateContact, type ContactInput } from "@/lib/contact";
 import { SITE_NAME } from "@/config/site";
+import { serviceClient } from "@/lib/supabase/service";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -10,8 +11,9 @@ const esc = (t: string) =>
   t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 /**
- * Lead delivery is email-first: if the email is not sent, the visitor sees an honest error
- * (never a fake "thank you"). Saving the lead in Supabase comes later and is best effort.
+ * Every request is stored in Supabase (when the service key is set) and emailed through Brevo.
+ * The visitor sees success if at least one of the two worked; an honest error otherwise
+ * (never a fake "thank you").
  */
 export async function POST(req: Request) {
   let body: Record<string, unknown>;
@@ -38,12 +40,28 @@ export async function POST(req: Request) {
   }
   if (!ALLOWED_PRODUCTS.includes(input.product)) input.product = "Not sure yet";
 
+  // 1. Store the lead first, so it is never lost if the email provider fails.
+  let saved = false;
+  const db = serviceClient();
+  if (db) {
+    const { error } = await db.from("leads").insert({
+      name: input.name,
+      phone: input.phone,
+      email: input.email || null,
+      city: input.city || null,
+      product: input.product,
+      message: input.message || null,
+    });
+    saved = !error;
+  }
+
+  // 2. Email the owner.
   const apiKey = process.env.BREVO_API_KEY;
   const to = process.env.CONTACT_TO_EMAIL;
   const from = process.env.CONTACT_FROM_EMAIL;
   if (!apiKey || !to || !from) {
-    // Not configured yet (the keys are loaded by the owner directly in Vercel).
-    return NextResponse.json({ ok: false, error: "not_configured" }, { status: 503 });
+    // Email not configured yet (the keys are loaded by the owner directly in Vercel).
+    return saved ? NextResponse.json({ ok: true }) : NextResponse.json({ ok: false, error: "not_configured" }, { status: 503 });
   }
 
   const rows: [string, string][] = [
@@ -71,9 +89,9 @@ export async function POST(req: Request) {
         htmlContent: html,
       }),
     });
-    if (!res.ok) return NextResponse.json({ ok: false, error: "send_failed" }, { status: 502 });
+    if (!res.ok && !saved) return NextResponse.json({ ok: false, error: "send_failed" }, { status: 502 });
   } catch {
-    return NextResponse.json({ ok: false, error: "send_failed" }, { status: 502 });
+    if (!saved) return NextResponse.json({ ok: false, error: "send_failed" }, { status: 502 });
   }
   return NextResponse.json({ ok: true });
 }
