@@ -10,6 +10,7 @@ import { Faq, FaqJsonLd, type FaqItem } from "./Faq";
 import { PageHero } from "./PageHero";
 import { Band, Flag } from "./ProductSections";
 import { RelatedLinks } from "./RelatedLinks";
+import { JsonLd, countyServiceLd } from "@/lib/jsonld";
 import { SHOW_PLACEHOLDER_FLAGS } from "@/config/placeholders";
 import { PHONE_DISPLAY, PHONE_TEL } from "@/config/site";
 import { AREAS, joinList, type Area } from "@/content/areas";
@@ -206,6 +207,7 @@ export function CountyPage({ area }: { area: Area }) {
 
       <Faq heading={`${key} questions.`} items={faq} />
       <FaqJsonLd items={faq} />
+      <JsonLd data={countyServiceLd(area)} />
       <RelatedLinks
         items={[
           ...others.map((o) => ({

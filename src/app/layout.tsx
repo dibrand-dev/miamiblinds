@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { SITE_NAME, SITE_URL } from "@/config/site";
 import { robotsFor } from "@/lib/metadata";
+import { JsonLd, businessLd, websiteLd } from "@/lib/jsonld";
 import "./globals.css";
 import { SiteHeader } from "@/components/chrome/SiteHeader";
 import { SiteFooter } from "@/components/chrome/SiteFooter";
@@ -65,6 +66,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="skip-link">
           Skip to content
         </a>
+        <JsonLd data={businessLd()} />
+        <JsonLd data={websiteLd()} />
         <SiteHeader />
         {children}
         <SiteFooter />

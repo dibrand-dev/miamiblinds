@@ -1,3 +1,4 @@
+import { JsonLd, productServiceLd } from "@/lib/jsonld";
 import { Button } from "../ui/Button";
 import Image from "next/image";
 import Link from "next/link";
@@ -262,6 +263,7 @@ export function DedicatedPage({
       {children}
       <Faq items={faq} heading={faqHeading} />
       <FaqJsonLd items={faq.filter((f) => !f.placeholder)} />
+      <JsonLd data={productServiceLd(name)} />
       <RelatedLinks items={related} />
       <ContactSection product={contactProduct ?? name} />
       <Motion />

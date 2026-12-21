@@ -9,6 +9,7 @@ import { Button } from "../ui/Button";
 import { Breadcrumbs } from "./Breadcrumbs";
 import { PageHero } from "./PageHero";
 import { Band, IconGrid, SplitHead, StepsSection, type IconItem } from "./ProductSections";
+import { JsonLd, personLd } from "@/lib/jsonld";
 import { PHONE_DISPLAY, PHONE_TEL } from "@/config/site";
 import { AREAS } from "@/content/areas";
 import s from "./Page.module.css";
@@ -40,6 +41,7 @@ const PRODUCTS = [
 export function AboutPage() {
   return (
     <main id="main">
+      <JsonLd data={personLd()} />
       <Breadcrumbs page="About" />
       <PageHero
         eyebrow="About"

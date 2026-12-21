@@ -8,6 +8,7 @@ import { Breadcrumbs } from "./Breadcrumbs";
 import { Faq, FaqJsonLd, type FaqItem } from "./Faq";
 import { PageHero } from "./PageHero";
 import { RelatedLinks } from "./RelatedLinks";
+import { JsonLd, productServiceLd } from "@/lib/jsonld";
 import { SHOW_PLACEHOLDER_FLAGS } from "@/config/placeholders";
 import { CATALOG, CITIES_LINE, FAMILY, STEPS, type FamilyName } from "@/content/products";
 import s from "./Page.module.css";
@@ -126,6 +127,7 @@ export function ProductFamilyPage({ name }: { name: FamilyName }) {
 
       <Faq items={faq} heading={`${name} questions.`} />
       <FaqJsonLd items={jsonFaq} />
+      <JsonLd data={productServiceLd(name)} />
       <RelatedLinks
         items={D.related.map((k) => ({ title: k, text: CATALOG[k].text, href: CATALOG[k].href, label: `Explore ${k}` }))}
       />
