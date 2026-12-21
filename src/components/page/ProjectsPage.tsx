@@ -8,12 +8,13 @@ import { Breadcrumbs } from "./Breadcrumbs";
 import { PageHero } from "./PageHero";
 import { SHOW_PLACEHOLDER_FLAGS } from "@/config/placeholders";
 import { PAIRS, PER_PAGE, PRODUCT_FILTERS, ROOM_FILTERS, filterProjects, slugHref } from "@/content/projects";
+import { loadProjects } from "@/lib/content";
 import s from "./Page.module.css";
 
 const noun = (n: number) => `${n} ${n === 1 ? "project" : "projects"}`;
 
-export function ProjectsPage({ filter = "all", page = 1 }: { filter?: string; page?: number }) {
-  const { room, prod, active, list, pages } = filterProjects(filter);
+export async function ProjectsPage({ filter = "all", page = 1 }: { filter?: string; page?: number }) {
+  const { room, prod, active, list, pages } = filterProjects(filter, await loadProjects());
   const cur = Math.min(Math.max(1, page), pages);
   const slice = list.slice((cur - 1) * PER_PAGE, cur * PER_PAGE);
   const base = slugHref(active ? filter : "all");
@@ -67,12 +68,12 @@ export function ProjectsPage({ filter = "all", page = 1 }: { filter?: string; pa
                 <figure className={s.fig}>
                   <div
                     role="img"
-                    aria-label={`${p.product} in a ${p.room.toLowerCase().replace(/s$/, "")} in ${p.city}${p.img ? "" : " (placeholder photo)"}`}
+                    aria-label={p.alt ?? `${p.product} in a ${p.room.toLowerCase().replace(/s$/, "")} in ${p.city}${p.img || p.imgUrl ? "" : " (placeholder photo)"}`}
                     className={s.figImg}
                     style={{ aspectRatio: p.ratio }}
                   >
-                    {p.img ? (
-                      <Image src={`/images/sample/${p.img}.png`} alt="" fill sizes="(min-width: 1100px) 400px, 100vw" style={{ objectFit: "cover" }} />
+                    {p.img || p.imgUrl ? (
+                      <Image src={p.imgUrl ?? `/images/sample/${p.img}.png`} alt="" fill sizes="(min-width: 1100px) 400px, 100vw" style={{ objectFit: "cover" }} />
                     ) : (
                       <>
                         <div className={home.ph}>Project photo · {p.product}</div>
@@ -97,7 +98,7 @@ export function ProjectsPage({ filter = "all", page = 1 }: { filter?: string; pa
               <Link href="/projects/" style={{ color: "var(--brand-primary)", textDecoration: "underline" }}>Show all projects</Link>
             </p>
           )}
-          {SHOW_PLACEHOLDER_FLAGS && (
+          {SHOW_PLACEHOLDER_FLAGS && list.some((p) => !p.imgUrl) && (
             <p style={{ margin: "0 0 8px", textAlign: "center" }}>
               <span className={home.flag}>Placeholder: replace sample photos, cities and captions with real projects</span>
             </p>

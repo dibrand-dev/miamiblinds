@@ -1,5 +1,6 @@
 import { unstable_cache } from "next/cache";
 import { createClient } from "@supabase/supabase-js";
+import { PROJECTS, type Project } from "@/content/projects";
 import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL, SUPABASE_CONFIGURED } from "@/lib/supabase/env";
 
 /** Public reads use the publishable key: RLS only returns rows marked published. */
@@ -71,3 +72,9 @@ export const getProjects = unstable_cache(
   ["public-projects"],
   { tags: ["projects"], revalidate: 3600 },
 );
+
+/** Published projects from the admin. While none exist, the sample projects are used (site is noindex then). */
+export async function loadProjects(): Promise<Project[]> {
+  const real = await getProjects();
+  return real.length > 0 ? real : PROJECTS;
+}

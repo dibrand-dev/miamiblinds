@@ -15,7 +15,7 @@ import { SHOW_PLACEHOLDER_FLAGS } from "@/config/placeholders";
 import { PHONE_DISPLAY, PHONE_TEL } from "@/config/site";
 import { AREAS, joinList, type Area } from "@/content/areas";
 import { CATALOG } from "@/content/products";
-import { PROJECTS } from "@/content/projects";
+import { loadProjects } from "@/lib/content";
 import s from "./Page.module.css";
 
 export function ServiceAreasPage() {
@@ -59,13 +59,18 @@ export function ServiceAreasPage() {
   );
 }
 
-export function CountyPage({ area }: { area: Area }) {
+export async function CountyPage({ area }: { area: Area }) {
   const key = area.short;
   const cityList = joinList(area.cities);
   const others = AREAS.filter((a) => a.slug !== area.slug);
-  const projects = area.projectCities
-    .map((c) => PROJECTS.find((p) => p.city === c))
-    .filter((p): p is NonNullable<typeof p> => Boolean(p));
+  const pool = await loadProjects();
+  const cityNames: readonly string[] = area.cities;
+  const inCounty = pool.filter((p) => cityNames.includes(p.city));
+  const projects = pool.some((p) => p.imgUrl)
+    ? inCounty.slice(0, 6)
+    : area.projectCities
+        .map((c) => pool.find((p) => p.city === c))
+        .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
   const faq: FaqItem[] = [
     {
@@ -178,16 +183,16 @@ export function CountyPage({ area }: { area: Area }) {
         )}
         <ul className={s.projGrid}>
           {projects.map((p) => (
-            <li key={p.city} data-reveal="1">
+            <li key={`${p.city}-${p.caption}`} data-reveal="1">
               <article className={s.projCard}>
                 <div
                   role="img"
-                  aria-label={`${p.product} in a ${p.room.toLowerCase().replace(/s$/, "")} in ${p.city}${p.img ? "" : " (placeholder photo)"}`}
+                  aria-label={p.alt ?? `${p.product} in a ${p.room.toLowerCase().replace(/s$/, "")} in ${p.city}${p.img || p.imgUrl ? "" : " (placeholder photo)"}`}
                   className={s.projImg}
                   style={{ background: "var(--mb-gray-100)" }}
                 >
-                  {p.img ? (
-                    <Image src={`/images/sample/${p.img}.png`} alt="" fill sizes="(min-width: 1100px) 400px, 100vw" style={{ objectFit: "cover" }} />
+                  {p.img || p.imgUrl ? (
+                    <Image src={p.imgUrl ?? `/images/sample/${p.img}.png`} alt="" fill sizes="(min-width: 1100px) 400px, 100vw" style={{ objectFit: "cover" }} />
                   ) : (
                     <>
                       <div className={home.ph}>Project photo · {p.product}</div>

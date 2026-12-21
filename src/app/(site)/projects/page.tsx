@@ -6,6 +6,6 @@ const route = findRoute("/projects/");
 
 export const metadata = metadataFor(route);
 
-export default function Page() {
+export default async function Page() {
   return <ProjectsPage />;
 }

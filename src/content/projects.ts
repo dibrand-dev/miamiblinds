@@ -1,6 +1,8 @@
 /** Sample projects from Projects.dc.html. The first 12 are the homepage samples, the rest have placeholder photos. Replace with the database. */
 export type Project = {
   img: string | null;
+  imgUrl?: string | null;
+  alt?: string;
   room: string;
   product: string;
   city: string;
@@ -68,10 +70,10 @@ export const PAIRS = [
 
 export const slugHref = (s: string) => (s === "all" ? "/projects/" : `/projects/${s}/`);
 
-export function filterProjects(filter: string) {
+export function filterProjects(filter: string, all: readonly Project[] = PROJECTS) {
   const room = ROOM_FILTERS.find((r) => r.slug === filter && filter !== "all");
   const prod = PRODUCT_FILTERS.find((r) => r.slug === filter && filter !== "all");
   const active = room ?? prod;
-  const list = PROJECTS.filter((p) => (!room || p.room === room.label) && (!prod || p.product === prod.label));
+  const list = all.filter((p) => (!room || p.room === room.label) && (!prod || p.product === prod.label));
   return { room, prod, active, list, pages: Math.max(1, Math.ceil(list.length / PER_PAGE)) };
 }
