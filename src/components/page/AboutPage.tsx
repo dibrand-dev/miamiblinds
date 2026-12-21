@@ -56,7 +56,7 @@ export function AboutPage() {
         <div className={`${home.wrap} ${s.abSplit}`}>
           <div data-reveal="1">
             <Image
-              src="/images/sergio-vigliola-portrait.jpg"
+              src="/images/sergio-vigliola-brand.jpg"
               alt="Sergio Vigliola, owner and installer of Miami Blinds, standing in a room with plantation shutters"
               width={1200}
               height={1500}
