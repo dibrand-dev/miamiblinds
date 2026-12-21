@@ -877,11 +877,10 @@
 /* About, areas, contact, legal */
 .abPortrait {
   display: block;
-  width: 100%;
-  max-width: 420px;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: 50% 30%;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 500px;
   border-radius: var(--radius-1);
   border: 1px solid var(--mb-blue-200);
 }
