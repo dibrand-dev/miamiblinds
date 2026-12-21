@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { PageShell } from "@/components/PageShell";
+import { ProjectsPage } from "@/components/page/ProjectsPage";
 import { PRODUCT_PAGES, ROOMS } from "@/config/routes";
 import { SITE_NAME } from "@/config/site";
 import { robotsFor } from "@/lib/metadata";
@@ -36,5 +36,5 @@ export default async function ProjectsFilterPage({ params }: Props) {
   const { filter } = await params;
   const match = FILTERS.find((f) => f.slug === filter);
   if (!match) notFound();
-  return <PageShell title={`${match.name} Projects`} />;
+  return <ProjectsPage filter={filter} />;
 }

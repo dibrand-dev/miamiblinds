@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
-import { PageShell } from "@/components/PageShell";
+import { CountyPage as CountyView } from "@/components/page/AreasPages";
 import { COUNTIES, findRoute } from "@/config/routes";
+import { AREAS } from "@/content/areas";
 import { metadataFor } from "@/lib/metadata";
 
 export const dynamicParams = false;
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function CountyPage({ params }: Props) {
   const { county } = await params;
-  const match = COUNTIES.find((c) => c.slug === county);
-  if (!match) notFound();
-  return <PageShell title={`Custom Shutters and Shades in ${match.name}`} />;
+  const area = AREAS.find((a) => a.slug === county);
+  if (!area) notFound();
+  return <CountyView area={area} />;
 }

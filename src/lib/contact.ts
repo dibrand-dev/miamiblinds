@@ -8,6 +8,23 @@ export const PRODUCT_OPTIONS = [
   "Not sure yet",
 ] as const;
 
+/** Contact page: the full product list (10 pages) plus repairs. Also accepted by /api/contact. */
+export const CONTACT_PAGE_PRODUCTS = [
+  "Plantation Shutters",
+  "Roller Shades",
+  "Motorized Shades",
+  "Zebra Shades",
+  "Silhouettes",
+  "Cellular Shades",
+  "Roman Shades",
+  "Sliding Fabric Panels",
+  "Vertical Blinds",
+  "Wood and Faux-Wood Blinds",
+  "Repair",
+] as const;
+
+export const ALLOWED_PRODUCTS: readonly string[] = [...PRODUCT_OPTIONS, ...CONTACT_PAGE_PRODUCTS];
+
 export type ContactInput = {
   name: string;
   phone: string;

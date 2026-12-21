@@ -1,3 +1,4 @@
+import { Button } from "../ui/Button";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -177,12 +178,12 @@ export function ProjectsSection({
   );
 }
 
-export function StepsSection() {
+export function StepsSection({ tint = true, eyebrow = "How It Works", cta = false }: { tint?: boolean; eyebrow?: string; cta?: boolean }) {
   return (
-    <section aria-labelledby="how-h" className={home.blue} style={{ padding: "clamp(64px,8vw,112px) 0" }}>
+    <section aria-labelledby="how-h" className={tint ? home.blue : undefined} style={{ padding: "clamp(64px,8vw,112px) 0", background: tint ? undefined : "#fff" }}>
       <div className={home.wrap}>
         <div data-reveal="1" className={home.procHead}>
-          <div className={home.eyebrow}>How It Works</div>
+          <div className={home.eyebrow}>{eyebrow}</div>
           <h2 id="how-h" className={home.h2}>From first visit to finished room.</h2>
         </div>
         <ol className={home.steps}>
@@ -198,6 +199,11 @@ export function StepsSection() {
             </li>
           ))}
         </ol>
+        {cta && (
+          <div data-reveal="1" style={{ display: "flex", justifyContent: "center", marginTop: "clamp(48px,6vw,72px)" }}>
+            <Button href="/contact/" size="lg">Book Free In-Home Consultation</Button>
+          </div>
+        )}
       </div>
     </section>
   );

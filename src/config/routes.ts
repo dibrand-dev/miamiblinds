@@ -1,4 +1,5 @@
 import { SITE_URL } from "@/config/site";
+import { AREAS } from "@/content/areas";
 
 /**
  * The 22 public URLs. Source of truth for routes, sitemap and canonicals.
@@ -35,30 +36,60 @@ export const COUNTIES = [
   { slug: "palm-beach", name: "Palm Beach County" },
 ] as const;
 
-/** Room filters of /projects/. TODO: verify slugs against Projects.dc.html when that page is built. */
+/** Room filters of /projects/ (same as Projects.dc.html). */
 export const ROOMS = [
   { slug: "living-rooms", name: "Living Rooms" },
   { slug: "bedrooms", name: "Bedrooms" },
-  { slug: "kitchens", name: "Kitchens" },
   { slug: "dining-rooms", name: "Dining Rooms" },
-  { slug: "media-rooms", name: "Media Rooms" },
+  { slug: "kitchens", name: "Kitchens" },
+  { slug: "bathrooms", name: "Bathrooms" },
 ] as const;
+
+/** Titles and descriptions that differ from the "<name> in South Florida" pattern (from the Design pages). */
+const PRODUCT_COPY: Record<string, { title: string; description: string }> = {
+  "plantation-shutters": {
+    title: "Custom Plantation Shutters in South Florida",
+    description:
+      "Custom plantation shutters for homes in Miami-Dade, Broward and Palm Beach. Free in-home consultation, precise measuring and installation by our own team.",
+  },
+  "roller-shades": {
+    title: "Roller Shades in South Florida",
+    description:
+      "Custom roller shades for homes in Miami-Dade, Broward and Palm Beach. Choose sheer, light-filtering or blackout fabrics, manual or motorized, installed by our own team.",
+  },
+  "motorized-shades": {
+    title: "Custom Motorized Shades in South Florida",
+    description:
+      "Custom motorized shades for homes in Miami-Dade, Broward and Palm Beach. Open, close and schedule from a remote, your phone or your voice, with installation by our own team.",
+  },
+  "wood-faux-wood-blinds": {
+    title: "Wood and Faux-Wood Blinds in South Florida",
+    description:
+      "Custom wood and faux-wood blinds for homes in Miami-Dade, Broward and Palm Beach. Classic horizontal slats with precise tilt control, installed by our own team.",
+  },
+};
 
 const productRoutes: RouteDef[] = PRODUCT_PAGES.map((p) => ({
   path: `/${p.slug}/`,
   name: p.name,
-  title: `${p.name} in South Florida`,
-  description: `${p.name} by Miami Blinds. Free in-home consultation in Miami-Dade, Broward and Palm Beach counties.`,
+  title: PRODUCT_COPY[p.slug]?.title ?? `${p.name} in South Florida`,
+  description:
+    PRODUCT_COPY[p.slug]?.description ??
+    `Custom ${p.name.toLowerCase()} for homes in Miami-Dade, Broward and Palm Beach. Free in-home consultation, precise measuring and installation by our own team.`,
   indexable: true,
 }));
 
-const countyRoutes: RouteDef[] = COUNTIES.map((c) => ({
-  path: `/service-areas/${c.slug}/`,
-  name: c.name,
-  title: `Custom Shutters and Shades in ${c.name}`,
-  description: `Custom shutters, shades and blinds in ${c.name}. Free in-home consultation from Miami Blinds.`,
-  indexable: true,
-}));
+const countyRoutes: RouteDef[] = COUNTIES.map((c) => {
+  const a = AREAS.find((x) => x.slug === c.slug);
+  const cities = a ? a.cities : [];
+  return {
+    path: `/service-areas/${c.slug}/`,
+    name: c.name,
+    title: `Custom Shutters and Shades in ${a ? a.full : c.name}`,
+    description: `Custom shutters, shades and blinds in ${a ? a.full : c.name}, including ${cities[0]}, ${cities[1]} and ${cities[2]}. Free in-home consultation and installation by our own team.`,
+    indexable: true,
+  };
+});
 
 export const STATIC_ROUTES: RouteDef[] = [
   {
@@ -73,38 +104,43 @@ export const STATIC_ROUTES: RouteDef[] = [
   {
     path: "/products/",
     name: "Products",
-    title: "Custom Window Treatments",
-    description: "Shutters, shades and blinds made to measure for South Florida homes.",
+    title: "Custom Window Treatments in South Florida",
+    description:
+      "Plantation shutters, shades and blinds custom made and installed in Miami-Dade, Broward and Palm Beach. Book a free in-home consultation.",
     indexable: true,
   },
   ...productRoutes,
   {
     path: "/projects/",
     name: "Projects",
-    title: "Our Projects",
-    description: "Recent shutter, shade and blind installations across South Florida.",
+    title: "Our Work: Window Treatment Projects Across South Florida",
+    description:
+      "Browse window treatment projects by room and product across Miami-Dade, Broward and Palm Beach. Plantation shutters, shades and blinds installed by Miami Blinds.",
     indexable: true,
   },
   {
     path: "/about/",
     name: "About",
     title: "About Miami Blinds",
-    description: "Meet the owner and installer behind Miami Blinds in Coral Springs.",
+    description:
+      "Miami Blinds designs, measures and installs custom shutters, shades and blinds in Miami-Dade, Broward and Palm Beach. Free in-home consultation, installed by our own team.",
     indexable: true,
   },
   {
     path: "/service-areas/",
     name: "Service Areas",
-    title: "Service Areas",
-    description: "Miami Blinds serves Miami-Dade, Broward and Palm Beach counties.",
+    title: "Areas We Serve in South Florida",
+    description:
+      "Miami Blinds installs custom shutters, shades and blinds in Miami-Dade, Broward and Palm Beach counties. See the cities we serve.",
     indexable: true,
   },
   ...countyRoutes,
   {
     path: "/contact/",
     name: "Contact",
-    title: "Contact and Free Consultation",
-    description: "Request a free in-home consultation from Miami Blinds.",
+    title: "Contact Miami Blinds: Book Your Free In-Home Consultation",
+    description:
+      "Request a free in-home consultation for custom shutters, shades and blinds in Miami-Dade, Broward and Palm Beach. Call, WhatsApp or send the form.",
     indexable: true,
   },
   {
@@ -118,14 +154,14 @@ export const STATIC_ROUTES: RouteDef[] = [
     path: "/privacy-policy/",
     name: "Privacy Policy",
     title: "Privacy Policy",
-    description: "How Miami Blinds handles your information.",
+    description: "Read the Privacy Policy for the Miami Blinds website.",
     indexable: true,
   },
   {
     path: "/terms-of-use/",
     name: "Terms of Use",
     title: "Terms of Use",
-    description: "Terms for using the Miami Blinds website.",
+    description: "Read the Terms of Use for the Miami Blinds website.",
     indexable: true,
   },
 ];

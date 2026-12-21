@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { PRODUCT_OPTIONS, validateContact, type ContactInput } from "@/lib/contact";
+import { ALLOWED_PRODUCTS, validateContact, type ContactInput } from "@/lib/contact";
 import { SITE_NAME } from "@/config/site";
 
 export const runtime = "nodejs";
@@ -36,7 +36,7 @@ export async function POST(req: Request) {
   if (Object.keys(errors).length > 0) {
     return NextResponse.json({ ok: false, error: "validation", fields: errors }, { status: 422 });
   }
-  if (!(PRODUCT_OPTIONS as readonly string[]).includes(input.product)) input.product = "Not sure yet";
+  if (!ALLOWED_PRODUCTS.includes(input.product)) input.product = "Not sure yet";
 
   const apiKey = process.env.BREVO_API_KEY;
   const to = process.env.CONTACT_TO_EMAIL;
