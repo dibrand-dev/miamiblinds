@@ -96,7 +96,7 @@ export async function POST(req: Request) {
       const reason = (await res.text()).slice(0, 300);
       console.error("[contact] Brevo rejected the email", res.status, reason);
       if (!saved) return NextResponse.json({ ok: false, error: "send_failed" }, { status: 502 });
-      return NextResponse.json({ ok: true, email: "failed", brevoStatus: res.status, brevoReason: reason });
+      return NextResponse.json({ ok: true, email: "failed" });
     }
   } catch (e) {
     console.error("[contact] Brevo request failed", e instanceof Error ? e.message : "unknown");
