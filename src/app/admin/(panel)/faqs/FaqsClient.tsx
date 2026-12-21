@@ -113,7 +113,7 @@ export default function FaqsClient({ items, pages, failed }: { items: Faq[]; pag
           <ul className="il il-v" aria-label="FAQs">
             {rows.map((i) => (
               <li key={i.id}>
-                <div className={i.visible ? "tr" : "tr tr-off"} onClick={() => openEdit(i)}>
+                <div className={i.visible ? "tr fr" : "tr fr tr-off"} onClick={() => openEdit(i)}>
                   <button type="button" className="tr-m" aria-label={`Edit question: ${i.question}`}>
                     <span className="tr-l1">
                       <span className="tr-n">{i.question}</span>

@@ -566,3 +566,13 @@
 .ad a.btn-primary{color:#fff}
 .ad a.btn-soft{color:var(--text)}
 .ad a.btn{text-decoration:none}
+
+/* FAQ rows: same row as testimonials but without the avatar column */
+.ad .tr.fr{grid-template-columns:minmax(0,1fr) auto;padding:14px 16px}
+.ad .tr.fr .tr-m{grid-column:1}
+.ad .tr.fr .tr-sw{grid-column:2}
+@media (max-width:719px){
+  .ad .tr.fr{grid-template-columns:minmax(0,1fr);grid-template-areas:"tx" "sw";padding:14px 16px 12px}
+  .ad .tr.fr > .tr-m{grid-area:tx}
+  .ad .tr.fr > .tr-sw{grid-area:sw;margin:12px 0 0}
+}
