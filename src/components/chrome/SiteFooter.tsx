@@ -3,7 +3,6 @@ import Link from "next/link";
 import {
   DIBRAND_CREDIT,
   EMAIL,
-  HOURS,
   LOCATION,
   PHONE_DISPLAY,
   PHONE_TEL,
@@ -11,11 +10,9 @@ import {
 } from "@/config/site";
 import { FOOTER_COMPANY, FOOTER_COUNTIES, FOOTER_PRODUCTS } from "@/config/nav";
 import { Icon } from "../Icon";
+import { loadHours } from "@/lib/content";
 import styles from "./SiteFooter.module.css";
 
-const hoursLines = HOURS.map((h) =>
-  h.opens ? `${h.label}: ${h.opens} to ${h.closes}` : `${h.label}: Closed`,
-);
 
 const socials = [
   { label: "Instagram", icon: "instagram", href: SOCIAL.instagram },
@@ -23,7 +20,8 @@ const socials = [
   { label: "YouTube", icon: "youtube", href: SOCIAL.youtube },
 ] as const;
 
-export function SiteFooter() {
+export async function SiteFooter() {
+  const hoursLines = (await loadHours()).map((h) => (h.opens ? `${h.label}: ${h.opens} to ${h.closes}` : `${h.label}: Closed`));
   return (
     <footer className={styles.footer}>
       <div className={styles.wrap}>

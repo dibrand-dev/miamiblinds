@@ -2,6 +2,7 @@ import { unstable_cache } from "next/cache";
 import { createClient } from "@supabase/supabase-js";
 import { PROJECTS, type Project } from "@/content/projects";
 import { FABRICS } from "@/content/sample-home";
+import { HOURS } from "@/config/site";
 import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL, SUPABASE_CONFIGURED } from "@/lib/supabase/env";
 
 /** Public reads use the publishable key: RLS only returns rows marked published. */
@@ -153,4 +154,31 @@ export async function loadFabrics(): Promise<Fabric[]> {
       imgUrl: mediaUrl(r?.fabric_image_path ?? null), roomUrl: mediaUrl(r?.room_image_path ?? null),
     };
   });
+}
+
+export type HoursRow = { label: string; opens: string | null; closes: string | null };
+
+/** "09:00:00" -> "9:00 AM" */
+export function to12h(t: string): string {
+  const [h = "0", m = "00"] = t.split(":");
+  const hh = Number(h);
+  return `${hh % 12 === 0 ? 12 : hh % 12}:${m.slice(0, 2)} ${hh >= 12 ? "PM" : "AM"}`;
+}
+
+export const getHoursRow = unstable_cache(
+  async () => {
+    if (!SUPABASE_CONFIGURED) return null;
+    const { data, error } = await anon().from("business_hours").select("weekday_opens,weekday_closes,saturday_opens,saturday_closes,sunday_opens,sunday_closes").eq("id", "main").maybeSingle();
+    return error ? null : data;
+  },
+  ["public-hours"],
+  { tags: ["hours"], revalidate: 3600 },
+);
+
+/** Business hours from the admin; falls back to src/config/site.ts if the database is not reachable. */
+export async function loadHours(): Promise<HoursRow[]> {
+  const r = await getHoursRow();
+  if (!r) return HOURS.map((h) => ({ label: h.label, opens: h.opens, closes: h.closes }));
+  const row = (label: string, o: string | null, c: string | null): HoursRow => ({ label, opens: o && c ? to12h(o) : null, closes: o && c ? to12h(c) : null });
+  return [row("Monday to Friday", r.weekday_opens, r.weekday_closes), row("Saturday", r.saturday_opens, r.saturday_closes), row("Sunday", r.sunday_opens, r.sunday_closes)];
 }

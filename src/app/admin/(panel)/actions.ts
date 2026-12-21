@@ -48,7 +48,7 @@ async function storeImage(supabase: Awaited<ReturnType<typeof createClient>>, fo
   return null;
 }
 
-function refresh(tag: "testimonials" | "projects" | "faqs" | "offer" | "fabrics") {
+function refresh(tag: "testimonials" | "projects" | "faqs" | "offer" | "fabrics" | "hours") {
   revalidateTag(tag, "max");
   revalidatePath("/admin/", "layout");
 }
@@ -290,5 +290,26 @@ export async function saveFabric(formData: FormData): Promise<Result> {
   const { error } = await supabase.from("fabrics").upsert(row);
   if (error) return { ok: false, error: "Couldn't save the fabric" };
   refresh("fabrics");
+  return { ok: true };
+}
+
+/* ---------------- Business hours ---------------- */
+const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
+
+export async function saveHours(formData: FormData): Promise<Result> {
+  const supabase = await guard();
+  const row: Record<string, unknown> = { id: "main" };
+  for (const [key, col] of [["weekday", "weekday"], ["saturday", "saturday"], ["sunday", "sunday"]] as const) {
+    const open = bool(formData.get(`${key}Open`));
+    const o = clean(formData.get(`${key}Opens`), 5);
+    const c = clean(formData.get(`${key}Closes`), 5);
+    if (!open) { row[`${col}_opens`] = null; row[`${col}_closes`] = null; continue; }
+    if (!TIME.test(o) || !TIME.test(c)) return { ok: false, error: "Enter an opening and closing time" };
+    if (o >= c) return { ok: false, error: "Closing time must be after opening time" };
+    row[`${col}_opens`] = o; row[`${col}_closes`] = c;
+  }
+  const { error } = await supabase.from("business_hours").upsert(row);
+  if (error) return { ok: false, error: "Couldn't save the hours" };
+  refresh("hours");
   return { ok: true };
 }

@@ -7,13 +7,13 @@ import { Breadcrumbs } from "./Breadcrumbs";
 import { ContactPageForm } from "./ContactPageForm";
 import { PageHero } from "./PageHero";
 import { SHOW_PLACEHOLDER_FLAGS } from "@/config/placeholders";
-import { EMAIL, HOURS, LOCATION, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_URL } from "@/config/site";
+import { loadHours } from "@/lib/content";
+import { EMAIL, LOCATION, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_URL } from "@/config/site";
 import { AREAS } from "@/content/areas";
 import s from "./Page.module.css";
 
-const hoursText = HOURS.map((h) => (h.opens ? `${h.label}: ${h.opens} to ${h.closes}` : `${h.label}: Closed`)).join("\n");
-
-export function ContactPage() {
+export async function ContactPage() {
+  const hoursText = (await loadHours()).map((h) => (h.opens ? `${h.label}: ${h.opens} to ${h.closes}` : `${h.label}: Closed`)).join("\n");
   const details: { icon: IconName; title: string; text: string; href?: string }[] = [
     { icon: "mail", title: "Email", text: EMAIL, href: `mailto:${EMAIL}` },
     { icon: "map-pin", title: "Location", text: LOCATION },

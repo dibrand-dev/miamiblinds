@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { SITE_NAME, SITE_URL } from "@/config/site";
 import { robotsFor } from "@/lib/metadata";
 import { JsonLd, businessLd, websiteLd } from "@/lib/jsonld";
+import { loadHours } from "@/lib/content";
 import "../globals.css";
 import { SiteHeader } from "@/components/chrome/SiteHeader";
 import { SiteFooter } from "@/components/chrome/SiteFooter";
@@ -59,14 +60,14 @@ export const viewport: Viewport = {
   themeColor: "#0a72b9",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${cormorant.variable} ${allura.variable} ${archivo.variable} ${sourceSans.variable}`}>
       <body>
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <JsonLd data={businessLd()} />
+        <JsonLd data={businessLd(await loadHours())} />
         <JsonLd data={websiteLd()} />
         <SiteHeader />
         {children}

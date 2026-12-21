@@ -22,12 +22,13 @@ const to24 = (t: string) => {
 const DAY_SETS: Record<string, readonly string[]> = {
   "Monday to Friday": DAYS.slice(0, 5),
   Saturday: ["Saturday"],
+  Sunday: ["Sunday"],
 };
 
 const county = (a: (typeof AREAS)[number]) => ({ "@type": "AdministrativeArea", name: a.full, containedInPlace: { "@type": "State", name: "Florida" } });
 
 /** LocalBusiness: no street address on purpose (the owner works from home). Sunday closed is simply not listed. */
-export function businessLd() {
+export function businessLd(hours: { label: string; opens: string | null; closes: string | null }[] = HOURS as never) {
   return {
     "@context": "https://schema.org",
     "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
@@ -42,7 +43,7 @@ export function businessLd() {
     email: EMAIL,
     address: { "@type": "PostalAddress", addressLocality: "Coral Springs", addressRegion: "FL", addressCountry: "US" },
     areaServed: [{ "@type": "City", name: "Coral Springs" }, ...AREAS.map(county)],
-    openingHoursSpecification: HOURS.filter((h) => h.opens && h.closes).map((h) => ({
+    openingHoursSpecification: hours.filter((h) => h.opens && h.closes).map((h) => ({
       "@type": "OpeningHoursSpecification",
       dayOfWeek: DAY_SETS[h.label] ?? [h.label],
       opens: to24(h.opens as string),
