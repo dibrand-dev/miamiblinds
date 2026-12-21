@@ -878,7 +878,7 @@
 .abPortrait {
   display: block;
   width: 100%;
-  max-width: 600px;
+  max-width: 420px;
   aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: 50% 30%;
