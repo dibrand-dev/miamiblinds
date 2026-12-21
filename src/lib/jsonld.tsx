@@ -66,7 +66,7 @@ export function personLd() {
     name: "Sergio Vigliola",
     jobTitle: "Owner and installer",
     worksFor: { "@id": BUSINESS_ID },
-    image: `${SITE_URL}/images/sergio-vigliola-brand.jpg`,
+    image: `${SITE_URL}/images/sergio-vigliola-shirt.jpg`,
     url: `${SITE_URL}/about/`,
   };
 }
