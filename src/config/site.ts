@@ -39,6 +39,9 @@ export const SOCIAL = {
 
 export const YOUTUBE_CHANNEL_ID = "UC7PS0rQjNXjWhIHm3gVJzBQ";
 
+/** Short link that opens the "write a review" form on Google. */
+export const GOOGLE_WRITE_REVIEW_URL = "https://g.page/r/CY88m1o-ML_xEBE/review";
+
 /** Public Google Maps listing. Replace with the short review link when the client provides it. */
 export const GOOGLE_REVIEWS_URL =
   "https://www.google.com/maps/place/Miami+Blinds/@26.2225401,-80.9025162,9z/data=!4m8!3m7!1s0x88d91b8d0ef066a5:0xf1bf303e5a9b3c8f!8m2!3d26.2240445!4d-80.2430585!9m1!1b1!16s%2Fg%2F11g4g5txkd";

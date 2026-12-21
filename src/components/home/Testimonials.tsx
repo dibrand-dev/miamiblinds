@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Icon } from "../Icon";
-import { GOOGLE_REVIEWS_URL } from "@/config/site";
+import { GOOGLE_WRITE_REVIEW_URL } from "@/config/site";
 import { SHOW_PLACEHOLDER_FLAGS } from "@/config/placeholders";
 import s from "./Home.module.css";
 
@@ -128,8 +128,8 @@ export function Testimonials({ items }: { items: readonly TestimonialItem[] }) {
           </div>
         </div>
 
-        <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener" className={s.reviewsLink}>
-          See all reviews on Google<span className={s.sr}> (opens in a new tab)</span>
+        <a href={GOOGLE_WRITE_REVIEW_URL} target="_blank" rel="noopener" className={s.reviewsLink}>
+          Leave us a review on Google<span className={s.sr}> (opens in a new tab)</span>
         </a>
       </div>
     </section>
