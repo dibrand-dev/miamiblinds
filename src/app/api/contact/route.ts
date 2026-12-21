@@ -89,8 +89,13 @@ export async function POST(req: Request) {
         htmlContent: html,
       }),
     });
-    if (!res.ok && !saved) return NextResponse.json({ ok: false, error: "send_failed" }, { status: 502 });
-  } catch {
+    if (!res.ok) {
+      // Log the provider's reason (no secrets, no visitor data) so it shows in Vercel runtime logs.
+      console.error("[contact] Brevo rejected the email", res.status, (await res.text()).slice(0, 300));
+      if (!saved) return NextResponse.json({ ok: false, error: "send_failed" }, { status: 502 });
+    }
+  } catch (e) {
+    console.error("[contact] Brevo request failed", e instanceof Error ? e.message : "unknown");
     if (!saved) return NextResponse.json({ ok: false, error: "send_failed" }, { status: 502 });
   }
   return NextResponse.json({ ok: true });
