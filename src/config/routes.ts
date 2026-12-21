@@ -121,7 +121,7 @@ export const STATIC_ROUTES: RouteDef[] = [
   {
     path: "/about/",
     name: "About",
-    title: "About Miami Blinds",
+    title: "About Us",
     description:
       "Miami Blinds designs, measures and installs custom shutters, shades and blinds in Miami-Dade, Broward and Palm Beach. Free in-home consultation, installed by our own team.",
     indexable: true,
