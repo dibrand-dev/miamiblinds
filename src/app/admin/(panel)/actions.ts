@@ -1,0 +1,196 @@
+"use server";
+
+import { randomUUID } from "node:crypto";
+import { revalidatePath, revalidateTag } from "next/cache";
+import { createClient, getAdmin } from "@/lib/supabase/server";
+
+export type Result<T = undefined> = { ok: true; data?: T } | { ok: false; error: string };
+
+const MAX_BYTES = 8 * 1024 * 1024;
+const TYPES: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
+
+async function guard() {
+  const admin = await getAdmin();
+  if (!admin) throw new Error("Not authorized");
+  return createClient();
+}
+
+const clean = (v: FormDataEntryValue | null, max: number) => String(v ?? "").trim().slice(0, max);
+const bool = (v: FormDataEntryValue | null) => v === "true";
+
+async function storeImage(supabase: Awaited<ReturnType<typeof createClient>>, folder: string, file: File | null, urlValue: string): Promise<string | null | "bad"> {
+  if (file && file.size > 0) {
+    const ext = TYPES[file.type];
+    if (!ext || file.size > MAX_BYTES) return "bad";
+    const path = `${folder}/${randomUUID()}.${ext}`;
+    const { error } = await supabase.storage.from("media").upload(path, file, { contentType: file.type, cacheControl: "31536000" });
+    if (error) return "bad";
+    return path;
+  }
+  if (urlValue) {
+    // Copy a pasted URL into our own storage so the site never hotlinks.
+    try {
+      const u = new URL(urlValue);
+      if (u.protocol !== "https:") return "bad";
+      const res = await fetch(u, { signal: AbortSignal.timeout(8000) });
+      const type = (res.headers.get("content-type") ?? "").split(";")[0] ?? "";
+      const ext = TYPES[type];
+      const buf = await res.arrayBuffer();
+      if (!res.ok || !ext || buf.byteLength > MAX_BYTES) return "bad";
+      const path = `${folder}/${randomUUID()}.${ext}`;
+      const { error } = await supabase.storage.from("media").upload(path, buf, { contentType: type, cacheControl: "31536000" });
+      return error ? "bad" : path;
+    } catch {
+      return "bad";
+    }
+  }
+  return null;
+}
+
+function refresh(tag: "testimonials" | "projects") {
+  revalidateTag(tag, "max");
+  revalidatePath("/admin/", "layout");
+}
+
+/* ---------------- Inquiries ---------------- */
+export async function updateLead(id: string, status: string, note: string): Promise<Result> {
+  const supabase = await guard();
+  if (!["New", "Contacted", "Closed"].includes(status)) return { ok: false, error: "Invalid status" };
+  const { error } = await supabase.from("leads").update({ status, note: note.slice(0, 2000), seen: true }).eq("id", id);
+  if (error) return { ok: false, error: "Couldn't save changes" };
+  revalidatePath("/admin/", "layout");
+  return { ok: true };
+}
+
+export async function deleteLead(id: string): Promise<Result> {
+  const supabase = await guard();
+  const { error } = await supabase.from("leads").delete().eq("id", id);
+  if (error) return { ok: false, error: "Couldn't delete" };
+  revalidatePath("/admin/", "layout");
+  return { ok: true };
+}
+
+/* ---------------- Testimonials ---------------- */
+export async function saveTestimonial(formData: FormData): Promise<Result> {
+  const supabase = await guard();
+  const id = clean(formData.get("id"), 64);
+  const name = clean(formData.get("name"), 120);
+  const comment = clean(formData.get("comment"), 600);
+  if (!name || !comment) return { ok: false, error: "Name and comment are required" };
+  const consent = bool(formData.get("consent"));
+  const rating = Number(formData.get("rating") || 0);
+  const monthRaw = clean(formData.get("month"), 3);
+  const yearRaw = clean(formData.get("year"), 4);
+  const source = ["Google", "Facebook", "Direct"].includes(clean(formData.get("source"), 20)) ? clean(formData.get("source"), 20).toLowerCase() : "google";
+
+  const row: Record<string, unknown> = {
+    name,
+    comment,
+    city: clean(formData.get("city"), 120) || null,
+    rating: rating >= 1 && rating <= 5 ? rating : null,
+    source,
+    consent,
+    published: consent && bool(formData.get("visible")),
+    show_on_home: bool(formData.get("home")),
+    review_month: monthRaw === "" ? null : Number(monthRaw),
+    review_year: yearRaw === "" ? null : Number(yearRaw),
+  };
+
+  const file = formData.get("file");
+  const photo = await storeImage(supabase, "testimonials", file instanceof File ? file : null, clean(formData.get("photoUrl"), 600));
+  if (photo === "bad") return { ok: false, error: "The photo couldn't be saved. Use a JPG, PNG or WebP under 8 MB." };
+  if (photo) row.avatar_path = photo;
+  else if (bool(formData.get("removePhoto"))) row.avatar_path = null;
+
+  const res = id ? await supabase.from("testimonials").update(row).eq("id", id) : await supabase.from("testimonials").insert(row);
+  if (res.error) return { ok: false, error: "Couldn't save the testimonial" };
+  refresh("testimonials");
+  return { ok: true };
+}
+
+export async function setTestimonialVisible(id: string, visible: boolean): Promise<Result> {
+  const supabase = await guard();
+  const { error } = await supabase.from("testimonials").update({ published: visible }).eq("id", id);
+  if (error) return { ok: false, error: "Couldn't update. Confirm the client's consent first." };
+  refresh("testimonials");
+  return { ok: true };
+}
+
+export async function deleteTestimonial(id: string): Promise<Result> {
+  const supabase = await guard();
+  const { data } = await supabase.from("testimonials").select("avatar_path").eq("id", id).maybeSingle();
+  const { error } = await supabase.from("testimonials").delete().eq("id", id);
+  if (error) return { ok: false, error: "Couldn't delete" };
+  if (data?.avatar_path) await supabase.storage.from("media").remove([data.avatar_path]);
+  refresh("testimonials");
+  return { ok: true };
+}
+
+/* ---------------- Projects ---------------- */
+export async function saveProject(formData: FormData): Promise<Result> {
+  const supabase = await guard();
+  const id = clean(formData.get("id"), 64);
+  const title = clean(formData.get("title"), 140);
+  const city = clean(formData.get("city"), 120);
+  const product = clean(formData.get("product"), 80);
+  const room = clean(formData.get("room"), 80);
+  if (!title || !city || !product || !room) return { ok: false, error: "Title, product, room and city are required" };
+  const row: Record<string, unknown> = {
+    title,
+    city,
+    product,
+    room,
+    county: clean(formData.get("county"), 60) || null,
+    description: clean(formData.get("description"), 160),
+    image_alt: clean(formData.get("alt"), 300),
+    featured: bool(formData.get("featured")),
+    photo_checked: bool(formData.get("photoChecked")),
+  };
+  row.published = bool(formData.get("visible")) && row.photo_checked === true;
+  const file = formData.get("file");
+  const hasFile = file instanceof File && file.size > 0;
+  if (!id && !hasFile) return { ok: false, error: "Add a photo" };
+  if (!row.image_alt && (hasFile || id)) return { ok: false, error: "Alt text is required" };
+  const photo = await storeImage(supabase, "projects", hasFile ? file : null, "");
+  if (photo === "bad") return { ok: false, error: "The photo couldn't be saved. Use a JPG, PNG or WebP under 8 MB." };
+  if (photo) row.image_path = photo;
+  const res = id ? await supabase.from("projects").update(row).eq("id", id) : await supabase.from("projects").insert(row);
+  if (res.error) return { ok: false, error: "Couldn't save the project" };
+  refresh("projects");
+  return { ok: true };
+}
+
+export async function setProjectFeatured(id: string, featured: boolean): Promise<Result> {
+  const supabase = await guard();
+  const { error } = await supabase.from("projects").update({ featured }).eq("id", id);
+  if (error) return { ok: false, error: "Couldn't update" };
+  refresh("projects");
+  return { ok: true };
+}
+
+/** Saves the order shown in the admin list: ids from first to last. */
+export async function reorderProjects(ids: string[]): Promise<Result> {
+  const supabase = await guard();
+  const results = await Promise.all(ids.map((id, i) => supabase.from("projects").update({ sort_order: i }).eq("id", id)));
+  if (results.some((r) => r.error)) return { ok: false, error: "Couldn't save the order" };
+  refresh("projects");
+  return { ok: true };
+}
+
+export async function setProjectVisible(id: string, visible: boolean): Promise<Result> {
+  const supabase = await guard();
+  const { error } = await supabase.from("projects").update({ published: visible }).eq("id", id);
+  if (error) return { ok: false, error: "Couldn't update" };
+  refresh("projects");
+  return { ok: true };
+}
+
+export async function deleteProject(id: string): Promise<Result> {
+  const supabase = await guard();
+  const { data } = await supabase.from("projects").select("image_path").eq("id", id).maybeSingle();
+  const { error } = await supabase.from("projects").delete().eq("id", id);
+  if (error) return { ok: false, error: "Couldn't delete" };
+  if (data?.image_path) await supabase.storage.from("media").remove([data.image_path]);
+  refresh("projects");
+  return { ok: true };
+}

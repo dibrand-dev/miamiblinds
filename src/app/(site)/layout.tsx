@@ -3,7 +3,7 @@ import localFont from "next/font/local";
 import { SITE_NAME, SITE_URL } from "@/config/site";
 import { robotsFor } from "@/lib/metadata";
 import { JsonLd, businessLd, websiteLd } from "@/lib/jsonld";
-import "./globals.css";
+import "../globals.css";
 import { SiteHeader } from "@/components/chrome/SiteHeader";
 import { SiteFooter } from "@/components/chrome/SiteFooter";
 import { WhatsAppFloat } from "@/components/chrome/WhatsAppFloat";
@@ -12,26 +12,26 @@ import { MobileStickyBar } from "@/components/chrome/MobileStickyBar";
 // Fonts are self-hosted (no requests to Google Fonts): faster and more private.
 const cormorant = localFont({
   src: [
-    { path: "../fonts/cormorant-garamond-latin-400-normal.woff2", weight: "400", style: "normal" },
-    { path: "../fonts/cormorant-garamond-latin-500-normal.woff2", weight: "500", style: "normal" },
-    { path: "../fonts/cormorant-garamond-latin-600-normal.woff2", weight: "600", style: "normal" },
-    { path: "../fonts/cormorant-garamond-latin-700-normal.woff2", weight: "700", style: "normal" },
+    { path: "../../fonts/cormorant-garamond-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "../../fonts/cormorant-garamond-latin-500-normal.woff2", weight: "500", style: "normal" },
+    { path: "../../fonts/cormorant-garamond-latin-600-normal.woff2", weight: "600", style: "normal" },
+    { path: "../../fonts/cormorant-garamond-latin-700-normal.woff2", weight: "700", style: "normal" },
   ],
   variable: "--font-cormorant",
   display: "swap",
 });
 
 const allura = localFont({
-  src: [{ path: "../fonts/allura-latin-400-normal.woff2", weight: "400", style: "normal" }],
+  src: [{ path: "../../fonts/allura-latin-400-normal.woff2", weight: "400", style: "normal" }],
   variable: "--font-allura",
   display: "swap",
 });
 
 const archivo = localFont({
   src: [
-    { path: "../fonts/archivo-latin-600-normal.woff2", weight: "600", style: "normal" },
-    { path: "../fonts/archivo-latin-700-normal.woff2", weight: "700", style: "normal" },
-    { path: "../fonts/archivo-latin-800-normal.woff2", weight: "800", style: "normal" },
+    { path: "../../fonts/archivo-latin-600-normal.woff2", weight: "600", style: "normal" },
+    { path: "../../fonts/archivo-latin-700-normal.woff2", weight: "700", style: "normal" },
+    { path: "../../fonts/archivo-latin-800-normal.woff2", weight: "800", style: "normal" },
   ],
   variable: "--font-archivo",
   display: "swap",
@@ -39,9 +39,9 @@ const archivo = localFont({
 
 const sourceSans = localFont({
   src: [
-    { path: "../fonts/source-sans-3-latin-400-normal.woff2", weight: "400", style: "normal" },
-    { path: "../fonts/source-sans-3-latin-600-normal.woff2", weight: "600", style: "normal" },
-    { path: "../fonts/source-sans-3-latin-700-normal.woff2", weight: "700", style: "normal" },
+    { path: "../../fonts/source-sans-3-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "../../fonts/source-sans-3-latin-600-normal.woff2", weight: "600", style: "normal" },
+    { path: "../../fonts/source-sans-3-latin-700-normal.woff2", weight: "700", style: "normal" },
   ],
   variable: "--font-source-sans",
   display: "swap",
