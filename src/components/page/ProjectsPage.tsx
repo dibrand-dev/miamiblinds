@@ -6,6 +6,7 @@ import home from "../home/Home.module.css";
 import { BeforeAfter } from "./BeforeAfter";
 import { Breadcrumbs } from "./Breadcrumbs";
 import { PageHero } from "./PageHero";
+import { ProjectsVideos } from "@/components/video/VideoSections";
 import { SHOW_PLACEHOLDER_FLAGS } from "@/config/placeholders";
 import { PAIRS, PER_PAGE, PRODUCT_FILTERS, ROOM_FILTERS, filterProjects, slugHref } from "@/content/projects";
 import { loadProjects } from "@/lib/content";
@@ -137,6 +138,7 @@ export async function ProjectsPage({ filter = "all", page = 1 }: { filter?: stri
           )}
         </div>
       </section>
+      {filter === "all" && page === 1 && <ProjectsVideos />}
 
       <section aria-labelledby="ba-h" style={{ padding: "clamp(80px,10vw,144px) 0" }}>
         <div className={home.wrap}>

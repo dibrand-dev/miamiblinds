@@ -192,3 +192,28 @@ export const getSeoRows = unstable_cache(
   ["public-seo"],
   { tags: ["seo"], revalidate: 3600 },
 );
+
+export type PublicVideo = {
+  id: string; title: string; description: string; category: string; product: string | null; project: string | null;
+  short: boolean; seconds: number | null; date: string | null; featured: boolean;
+};
+
+/** Visible videos in the order set in the admin. */
+export const getVideos = unstable_cache(
+  async (): Promise<PublicVideo[]> => {
+    if (!SUPABASE_CONFIGURED) return [];
+    const { data, error } = await anon()
+      .from("videos")
+      .select("yt_id,title,description,category,product,project,is_short,duration_seconds,published_at,featured")
+      .eq("published", true)
+      .order("sort_order", { ascending: true })
+      .order("published_at", { ascending: false });
+    if (error || !data) return [];
+    return data.map((r) => ({
+      id: r.yt_id, title: r.title, description: r.description ?? "", category: r.category ?? "", product: r.product, project: r.project,
+      short: r.is_short, seconds: r.duration_seconds, date: r.published_at, featured: r.featured,
+    }));
+  },
+  ["public-videos"],
+  { tags: ["videos"], revalidate: 3600 },
+);

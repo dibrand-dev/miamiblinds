@@ -5,6 +5,7 @@ import { ProjectsGallery } from "@/components/home/ProjectsGallery";
 import { FabricExplainer } from "@/components/home/FabricSection";
 import { Testimonials } from "@/components/home/Testimonials";
 import { ContactSection } from "@/components/home/ContactSection";
+import { HomeVideos } from "@/components/video/VideoSections";
 import { findRoute } from "@/config/routes";
 import { seoMetadata } from "@/lib/metadata";
 import { getProjects, getTestimonials } from "@/lib/content";
@@ -26,7 +27,7 @@ export default async function Page() {
       <Offer />
       <Collections />
       <ProjectsGallery projects={projects} />
-      {/* "Watch our work" (YouTube) is added once real videos are synced from the channel. */}
+      <HomeVideos />
       <FabricExplainer />
       <Why />
       <Process />

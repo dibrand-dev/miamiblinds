@@ -5,6 +5,7 @@ import { revalidatePath, revalidateTag } from "next/cache";
 import { createClient, getAdmin } from "@/lib/supabase/server";
 import { FAQ_PAGES } from "@/content/faq-pages";
 import { STATIC_ROUTES } from "@/config/routes";
+import { fetchChannelFeed, fetchTitle, parseYoutubeLink, probeVideo } from "@/lib/youtube";
 
 export type Result<T = undefined> = { ok: true; data?: T } | { ok: false; error: string };
 
@@ -49,7 +50,7 @@ async function storeImage(supabase: Awaited<ReturnType<typeof createClient>>, fo
   return null;
 }
 
-function refresh(tag: "testimonials" | "projects" | "faqs" | "offer" | "fabrics" | "hours" | "seo") {
+function refresh(tag: "testimonials" | "projects" | "faqs" | "offer" | "fabrics" | "hours" | "seo" | "videos") {
   revalidateTag(tag, "max");
   revalidatePath("/admin/", "layout");
 }
@@ -332,5 +333,108 @@ export async function saveSeo(path: string, title: string, description: string):
     : await supabase.from("seo_pages").upsert({ path, title: tOv, description: dOv });
   if (res.error) return { ok: false, error: "Couldn't save" };
   refresh("seo");
+  return { ok: true };
+}
+
+/* ---------------- Videos ---------------- */
+const VIDEO_CATS = ["Installation", "Client story", "Product"];
+
+async function nextFirstOrder(supabase: Awaited<ReturnType<typeof createClient>>) {
+  const { data } = await supabase.from("videos").select("sort_order").order("sort_order", { ascending: true }).limit(1);
+  return (data?.[0]?.sort_order ?? 0) - 1;
+}
+
+/** Reads the channel feed and adds videos we don't have yet, hidden and marked New. */
+export async function syncVideos(): Promise<Result<{ added: number }>> {
+  const supabase = await guard();
+  const feed = await fetchChannelFeed();
+  if (!feed) return { ok: false, error: "Couldn't reach YouTube. Try again in a few minutes." };
+  const { data: have } = await supabase.from("videos").select("yt_id");
+  const known = new Set((have ?? []).map((r) => r.yt_id));
+  const fresh = feed.filter((v) => !known.has(v.id));
+  const order = await nextFirstOrder(supabase);
+  // Newest first, so the newest ends up at the top of the list. Probes run in parallel to stay within the time limit.
+  const ordered = [...fresh].reverse();
+  const probes = await Promise.all(ordered.map((v) => probeVideo(v.id)));
+  const rows = ordered.map((v, i) => ({ yt_id: v.id, title: v.title.slice(0, 200), description: v.description, is_short: probes[i]!.short, duration_seconds: probes[i]!.seconds, published_at: v.published, published: false, is_new: true, sort_order: order - i }));
+  if (rows.length) {
+    const { error } = await supabase.from("videos").insert(rows);
+    if (error) return { ok: false, error: "Couldn't save the new videos" };
+  }
+  refresh("videos");
+  return { ok: true, data: { added: rows.length } };
+}
+
+export async function addVideoByLink(link: string): Promise<Result> {
+  const supabase = await guard();
+  const p = parseYoutubeLink(link);
+  if (!p) return { ok: false, error: "That doesn't look like a YouTube link." };
+  const { data: dup } = await supabase.from("videos").select("id").eq("yt_id", p.id).maybeSingle();
+  if (dup) return { ok: false, error: "This video is already in the list." };
+  const title = await fetchTitle(p.id);
+  if (!title) return { ok: false, error: "Couldn't find that video on YouTube. Check the link." };
+  const probe = await probeVideo(p.id);
+  const { error } = await supabase.from("videos").insert({
+    yt_id: p.id, title, is_short: p.short || probe.short, duration_seconds: probe.seconds,
+    published_at: new Date().toISOString().slice(0, 10), published: false, is_new: true, sort_order: await nextFirstOrder(supabase),
+  });
+  if (error) return { ok: false, error: "Couldn't add the video" };
+  refresh("videos");
+  return { ok: true };
+}
+
+export async function saveVideo(formData: FormData): Promise<Result> {
+  const supabase = await guard();
+  const id = clean(formData.get("id"), 64);
+  const title = clean(formData.get("title"), 200);
+  const category = clean(formData.get("category"), 40);
+  const visible = bool(formData.get("visible"));
+  if (!id || !title) return { ok: false, error: "Enter a title" };
+  if (category && !VIDEO_CATS.includes(category)) return { ok: false, error: "Choose a valid category" };
+  if (visible && !category) return { ok: false, error: "Choose a category before showing this video" };
+  const { error } = await supabase.from("videos").update({
+    title, description: clean(formData.get("description"), 1000), category: category || null,
+    product: clean(formData.get("product"), 80) || null, project: clean(formData.get("project"), 200) || null,
+    featured: bool(formData.get("featured")), published: visible, is_new: false,
+  }).eq("id", id);
+  if (error) return { ok: false, error: "Couldn't save" };
+  // Display order: move the video to the chosen position and renumber the whole list.
+  const order = Number(clean(formData.get("order"), 6));
+  if (Number.isInteger(order) && order >= 1) {
+    const { data } = await supabase.from("videos").select("id").order("sort_order", { ascending: true }).order("published_at", { ascending: false });
+    const ids = (data ?? []).map((r) => r.id).filter((x) => x !== id);
+    ids.splice(Math.min(order, ids.length + 1) - 1, 0, id);
+    const res = await Promise.all(ids.map((x, i) => supabase.from("videos").update({ sort_order: i }).eq("id", x)));
+    if (res.some((r) => r.error)) return { ok: false, error: "Saved, but couldn't update the order" };
+  }
+  refresh("videos");
+  return { ok: true };
+}
+
+export async function setVideoVisible(id: string, visible: boolean): Promise<Result> {
+  const supabase = await guard();
+  if (visible) {
+    const { data } = await supabase.from("videos").select("category").eq("id", id).maybeSingle();
+    if (!data?.category) return { ok: false, error: "Choose a category first (open the video and edit it)" };
+  }
+  const { error } = await supabase.from("videos").update({ published: visible, is_new: false }).eq("id", id);
+  if (error) return { ok: false, error: "Couldn't update" };
+  refresh("videos");
+  return { ok: true };
+}
+
+export async function setVideoFeatured(id: string, featured: boolean): Promise<Result> {
+  const supabase = await guard();
+  const { error } = await supabase.from("videos").update({ featured }).eq("id", id);
+  if (error) return { ok: false, error: "Couldn't update" };
+  refresh("videos");
+  return { ok: true };
+}
+
+export async function markVideoReviewed(id: string): Promise<Result> {
+  const supabase = await guard();
+  const { error } = await supabase.from("videos").update({ is_new: false }).eq("id", id);
+  if (error) return { ok: false, error: "Couldn't update" };
+  refresh("videos");
   return { ok: true };
 }
