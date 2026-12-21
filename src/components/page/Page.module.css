@@ -1339,12 +1339,17 @@
 }
 .mapBox {
   position: relative;
+  width: 100%;
   aspect-ratio: 16 / 7;
   min-height: 260px;
   overflow: hidden;
   background: var(--mb-blue-50);
 }
 @media (max-width: 700px) {
+  .mapBox {
+    aspect-ratio: auto;
+    height: 260px;
+  }
   .cityCols {
     columns: 1;
   }
