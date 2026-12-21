@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Icon } from "../Icon";
-import { GOOGLE_WRITE_REVIEW_URL } from "@/config/site";
+import { GOOGLE_RATING, GOOGLE_WRITE_REVIEW_URL } from "@/config/site";
 import { SHOW_PLACEHOLDER_FLAGS } from "@/config/placeholders";
 import s from "./Home.module.css";
 
@@ -64,7 +64,15 @@ export function Testimonials({ items }: { items: readonly TestimonialItem[] }) {
           </div>
           <div className={s.gBadge}>
             <span className={s.gBadgeLabel}>Google Reviews</span>
-            {SHOW_PLACEHOLDER_FLAGS && <span className={s.flag}>Placeholder: rating and review count</span>}
+            {GOOGLE_RATING ? (
+              <span className={s.gBadgeLabel} style={{ textTransform: "none", letterSpacing: "0.02em", fontSize: 14 }}>
+                <span aria-hidden="true">{GOOGLE_RATING.value.toFixed(1)} ★★★★★</span>
+                <span className={s.sr}>{GOOGLE_RATING.value.toFixed(1)} out of 5 stars, </span>
+                {" · "}{GOOGLE_RATING.count} reviews
+              </span>
+            ) : (
+              SHOW_PLACEHOLDER_FLAGS && <span className={s.flag}>Placeholder: rating and review count</span>
+            )}
           </div>
         </div>
 

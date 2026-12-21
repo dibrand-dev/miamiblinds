@@ -46,6 +46,13 @@ export const GOOGLE_WRITE_REVIEW_URL = "https://g.page/r/CY88m1o-ML_xEBE/review"
 export const GOOGLE_REVIEWS_URL =
   "https://www.google.com/maps/place/Miami+Blinds/@26.2225401,-80.9025162,9z/data=!4m8!3m7!1s0x88d91b8d0ef066a5:0xf1bf303e5a9b3c8f!8m2!3d26.2240445!4d-80.2430585!9m1!1b1!16s%2Fg%2F11g4g5txkd";
 
+/**
+ * Google rating shown next to the testimonials. Fill in with the real figures from the
+ * Google Business Profile (for example { value: 4.9, count: 87 }). While null, nothing is shown.
+ * Not used in JSON-LD: Google does not allow self-served review markup for a business.
+ */
+export const GOOGLE_RATING: { value: number; count: number } | null = null;
+
 export const DIBRAND_CREDIT = {
   label: "Website by Dibrand",
   href: "https://www.dibrand.co",
