@@ -51,7 +51,7 @@ export const GOOGLE_REVIEWS_URL =
  * Google Business Profile (for example { value: 4.9, count: 87 }). While null, nothing is shown.
  * Not used in JSON-LD: Google does not allow self-served review markup for a business.
  */
-export const GOOGLE_RATING: { value: number; count: number } | null = null;
+export const GOOGLE_RATING: { value: number; count: number } | null = { value: 4.9, count: 72 };
 
 export const DIBRAND_CREDIT = {
   label: "Website by Dibrand",
