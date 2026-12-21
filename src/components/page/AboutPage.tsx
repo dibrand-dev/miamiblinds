@@ -54,13 +54,13 @@ export function AboutPage() {
 
       <section aria-labelledby="sergio-h" className={home.blue} style={{ padding: "clamp(64px,8vw,112px) 0" }}>
         <div className={`${home.wrap} ${s.abSplit}`}>
-          <div data-reveal="1">
+          <div data-reveal="1" className={s.abMedia}>
             <Image
               src="/images/sergio-vigliola-shirt.jpg"
               alt="Sergio Vigliola, owner and installer of Miami Blinds, standing in a room with plantation shutters"
               width={1200}
               height={1500}
-              sizes="(min-width: 480px) 400px, 100vw"
+              sizes="(min-width: 900px) 600px, 100vw"
               className={s.abPortrait}
             />
           </div>
