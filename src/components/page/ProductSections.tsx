@@ -10,7 +10,9 @@ import { Motion } from "../home/Motion";
 import home from "../home/Home.module.css";
 import { AnswerBox } from "./AnswerBox";
 import { Breadcrumbs } from "./Breadcrumbs";
-import { Faq, FaqJsonLd, type FaqItem } from "./Faq";
+import type { FaqItem } from "./Faq";
+import { PageFaq } from "./PageFaq";
+import { faqPathFor } from "@/content/faq-pages";
 import { PageHero } from "./PageHero";
 import { RelatedLinks, type RelatedItem } from "./RelatedLinks";
 import { SHOW_PLACEHOLDER_FLAGS } from "@/config/placeholders";
@@ -211,7 +213,7 @@ export function StepsSection({ tint = true, eyebrow = "How It Works", cta = fals
 }
 
 /** Shared frame of the four dedicated product pages. */
-export function DedicatedPage({
+export async function DedicatedPage({
   name,
   heroEyebrow = name,
   h1,
@@ -261,8 +263,7 @@ export function DedicatedPage({
       />
       <AnswerBox heading={answerHeading} text={answerText} flag={answerFlag} />
       {children}
-      <Faq items={faq} heading={faqHeading} />
-      <FaqJsonLd items={faq.filter((f) => !f.placeholder)} />
+      <PageFaq path={faqPathFor(name)} items={faq} heading={faqHeading} />
       <JsonLd data={productServiceLd(name)} />
       <RelatedLinks items={related} />
       <ContactSection product={contactProduct ?? name} />

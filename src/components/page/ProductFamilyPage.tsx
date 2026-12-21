@@ -5,7 +5,8 @@ import { Motion } from "../home/Motion";
 import home from "../home/Home.module.css";
 import { AnswerBox } from "./AnswerBox";
 import { Breadcrumbs } from "./Breadcrumbs";
-import { Faq, FaqJsonLd, type FaqItem } from "./Faq";
+import type { FaqItem } from "./Faq";
+import { PageFaq } from "./PageFaq";
 import { PageHero } from "./PageHero";
 import { RelatedLinks } from "./RelatedLinks";
 import { JsonLd, productServiceLd } from "@/lib/jsonld";
@@ -15,7 +16,7 @@ import s from "./Page.module.css";
 
 const PH = "Placeholder: to be confirmed by Miami Blinds.";
 
-export function ProductFamilyPage({ name }: { name: FamilyName }) {
+export async function ProductFamilyPage({ name }: { name: FamilyName }) {
   const D = FAMILY[name];
   const projectsHref = `/projects/${D.slug}/`;
   const faq: FaqItem[] = [
@@ -25,7 +26,6 @@ export function ProductFamilyPage({ name }: { name: FamilyName }) {
     { q: `Can ${name} be motorized?`, a: `${PH} Meanwhile, see our`, linkHref: "/motorized-shades/", linkLabel: "motorized shades", aAfter: ".", placeholder: true },
     { q: "Do you serve my city?", a: `We serve Miami-Dade, Broward and Palm Beach counties. That includes ${CITIES_LINE}.` },
   ];
-  const jsonFaq = faq.filter((f) => !f.placeholder);
   return (
     <main id="main">
       <Breadcrumbs page={name} parents={[{ label: "Products", href: "/products/" }]} />
@@ -125,8 +125,7 @@ export function ProductFamilyPage({ name }: { name: FamilyName }) {
         </div>
       </section>
 
-      <Faq items={faq} heading={`${name} questions.`} />
-      <FaqJsonLd items={jsonFaq} />
+      <PageFaq path={CATALOG[name].href} items={faq} heading={`${name} questions.`} />
       <JsonLd data={productServiceLd(name)} />
       <RelatedLinks
         items={D.related.map((k) => ({ title: k, text: CATALOG[k].text, href: CATALOG[k].href, label: `Explore ${k}` }))}

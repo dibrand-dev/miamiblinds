@@ -78,3 +78,21 @@ export async function loadProjects(): Promise<Project[]> {
   const real = await getProjects();
   return real.length > 0 ? real : PROJECTS;
 }
+
+export type PublicFaq = { page: string; q: string; a: string };
+
+export const getFaqs = unstable_cache(
+  async (): Promise<PublicFaq[]> => {
+    if (!SUPABASE_CONFIGURED) return [];
+    const { data, error } = await anon()
+      .from("faqs")
+      .select("page,question,answer")
+      .eq("published", true)
+      .order("sort_order", { ascending: true })
+      .order("created_at", { ascending: true });
+    if (error || !data) return [];
+    return data.map((r) => ({ page: r.page, q: r.question, a: r.answer }));
+  },
+  ["public-faqs"],
+  { tags: ["faqs"], revalidate: 3600 },
+);

@@ -3,6 +3,7 @@
 import { randomUUID } from "node:crypto";
 import { revalidatePath, revalidateTag } from "next/cache";
 import { createClient, getAdmin } from "@/lib/supabase/server";
+import { FAQ_PAGES } from "@/content/faq-pages";
 
 export type Result<T = undefined> = { ok: true; data?: T } | { ok: false; error: string };
 
@@ -47,7 +48,7 @@ async function storeImage(supabase: Awaited<ReturnType<typeof createClient>>, fo
   return null;
 }
 
-function refresh(tag: "testimonials" | "projects") {
+function refresh(tag: "testimonials" | "projects" | "faqs") {
   revalidateTag(tag, "max");
   revalidatePath("/admin/", "layout");
 }
@@ -192,5 +193,42 @@ export async function deleteProject(id: string): Promise<Result> {
   if (error) return { ok: false, error: "Couldn't delete" };
   if (data?.image_path) await supabase.storage.from("media").remove([data.image_path]);
   refresh("projects");
+  return { ok: true };
+}
+
+/* ---------------- FAQs ---------------- */
+export async function saveFaq(formData: FormData): Promise<Result> {
+  const supabase = await guard();
+  const id = clean(formData.get("id"), 64);
+  const page = clean(formData.get("page"), 200);
+  const question = clean(formData.get("question"), 300);
+  const answer = clean(formData.get("answer"), 3000);
+  if (!FAQ_PAGES.some((p) => p.path === page)) return { ok: false, error: "Choose the page where it appears" };
+  if (question.length < 3 || answer.length < 3) return { ok: false, error: "Question and answer are required" };
+  const row = { page, question, answer, published: bool(formData.get("visible")) };
+  let res;
+  if (id) res = await supabase.from("faqs").update(row).eq("id", id);
+  else {
+    const { data: last } = await supabase.from("faqs").select("sort_order").eq("page", page).order("sort_order", { ascending: false }).limit(1).maybeSingle();
+    res = await supabase.from("faqs").insert({ ...row, sort_order: (last?.sort_order ?? 0) + 10 });
+  }
+  if (res.error) return { ok: false, error: "Couldn't save the question" };
+  refresh("faqs");
+  return { ok: true };
+}
+
+export async function setFaqVisible(id: string, visible: boolean): Promise<Result> {
+  const supabase = await guard();
+  const { error } = await supabase.from("faqs").update({ published: visible }).eq("id", id);
+  if (error) return { ok: false, error: "Couldn't update" };
+  refresh("faqs");
+  return { ok: true };
+}
+
+export async function deleteFaq(id: string): Promise<Result> {
+  const supabase = await guard();
+  const { error } = await supabase.from("faqs").delete().eq("id", id);
+  if (error) return { ok: false, error: "Couldn't delete" };
+  refresh("faqs");
   return { ok: true };
 }

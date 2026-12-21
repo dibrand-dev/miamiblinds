@@ -6,7 +6,8 @@ import { Motion } from "../home/Motion";
 import home from "../home/Home.module.css";
 import { AnswerBox } from "./AnswerBox";
 import { Breadcrumbs } from "./Breadcrumbs";
-import { Faq, FaqJsonLd, type FaqItem } from "./Faq";
+import type { FaqItem } from "./Faq";
+import { PageFaq } from "./PageFaq";
 import { PageHero } from "./PageHero";
 import { Band, Flag } from "./ProductSections";
 import { RelatedLinks } from "./RelatedLinks";
@@ -210,8 +211,7 @@ export async function CountyPage({ area }: { area: Area }) {
         </ul>
       </Band>
 
-      <Faq heading={`${key} questions.`} items={faq} />
-      <FaqJsonLd items={faq} />
+      <PageFaq path={`/service-areas/${area.slug}/`} heading={`${key} questions.`} items={faq} />
       <JsonLd data={countyServiceLd(area)} />
       <RelatedLinks
         items={[
