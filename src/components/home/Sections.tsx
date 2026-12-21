@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Icon } from "../Icon";
 import type { IconName } from "../icon-paths";
 import { Button } from "../ui/Button";
-import { OFFER } from "@/config/offer";
+import { loadOffer } from "@/lib/content";
 import { SHOW_PLACEHOLDER_FLAGS } from "@/config/placeholders";
 import s from "./Home.module.css";
 
@@ -35,35 +35,36 @@ export function TrustBar() {
   );
 }
 
-/** Shows only when a real offer is configured in src/config/offer.ts (later: admin panel). */
-export function Offer() {
-  if (!OFFER) return null;
+const fmtDate = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+
+/** Shows only while an offer is active in the admin and its end date has not passed. */
+export async function Offer() {
+  const o = await loadOffer();
+  if (!o) return null;
   return (
     <section id="offer" aria-label="Featured offer" className={s.offerWrap}>
       <div data-reveal="1" className={s.offer}>
         <div className={s.offerImg}>
           <Image
-            src={img("motorized")}
-            alt="Motorized roller shades lowered over sliding glass doors with a waterfront view"
+            src={o.image ?? img("motorized")}
+            alt={o.alt || o.title}
             fill
             sizes="(min-width: 900px) 600px, 100vw"
           />
         </div>
         <div className={s.offerBody}>
-          {OFFER.eyebrow && <div className={`${s.eyebrow} ${s.eyebrowLight}`} style={{ margin: 0 }}>{OFFER.eyebrow}</div>}
-          <h2 className={s.offerH}>Custom Motorized Shades</h2>
-          {(OFFER.badge || OFFER.ends) && (
+          {o.eyebrow && <div className={`${s.eyebrow} ${s.eyebrowLight}`} style={{ margin: 0 }}>{o.eyebrow}</div>}
+          <h2 className={s.offerH}>{o.title}</h2>
+          {(o.badge || o.endsOn) && (
             <div style={{ display: "flex", alignItems: "baseline", gap: 18, flexWrap: "wrap" }}>
-              {OFFER.badge && <span className={s.offerBadge}>{OFFER.badge}</span>}
-              {OFFER.ends && <span className={s.offerEnds}>Through {OFFER.ends}</span>}
+              {o.badge && <span className={s.offerBadge}>{o.badge}</span>}
+              {o.endsOn && <span className={s.offerEnds}>Through {fmtDate(o.endsOn)}</span>}
             </div>
           )}
-          <p className={s.offerP}>
-            Open, close and schedule every shade from a remote, your phone or your voice. Comfort, privacy, style and control — effortlessly.
-          </p>
+          {o.body && <p className={s.offerP}>{o.body}</p>}
           <div style={{ marginTop: 8 }}>
             <Button href="#contact" variant="inverse">
-              Claim the offer
+              {o.button || "Claim the offer"}
             </Button>
           </div>
         </div>

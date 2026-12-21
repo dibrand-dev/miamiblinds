@@ -48,7 +48,7 @@ async function storeImage(supabase: Awaited<ReturnType<typeof createClient>>, fo
   return null;
 }
 
-function refresh(tag: "testimonials" | "projects" | "faqs") {
+function refresh(tag: "testimonials" | "projects" | "faqs" | "offer") {
   revalidateTag(tag, "max");
   revalidatePath("/admin/", "layout");
 }
@@ -230,5 +230,35 @@ export async function deleteFaq(id: string): Promise<Result> {
   const { error } = await supabase.from("faqs").delete().eq("id", id);
   if (error) return { ok: false, error: "Couldn't delete" };
   refresh("faqs");
+  return { ok: true };
+}
+
+/* ---------------- Featured offer ---------------- */
+export async function saveOffer(formData: FormData): Promise<Result> {
+  const supabase = await guard();
+  const active = bool(formData.get("active"));
+  const title = clean(formData.get("title"), 120);
+  const endsRaw = clean(formData.get("endsOn"), 10);
+  if (endsRaw && !/^\d{4}-\d{2}-\d{2}$/.test(endsRaw)) return { ok: false, error: "Enter a valid end date" };
+  if (active && !title) return { ok: false, error: "Add a title before turning the offer on" };
+  const row: Record<string, unknown> = {
+    id: "main",
+    active,
+    eyebrow: clean(formData.get("eyebrow"), 60),
+    title,
+    badge: clean(formData.get("badge"), 40),
+    ends_on: endsRaw || null,
+    body: clean(formData.get("body"), 400),
+    button_label: clean(formData.get("button"), 40) || "Claim the offer",
+    image_alt: clean(formData.get("alt"), 200),
+  };
+  const file = formData.get("file");
+  const photo = await storeImage(supabase, "offer", file instanceof File ? file : null, "");
+  if (photo === "bad") return { ok: false, error: "The image couldn't be saved. Use a JPG, PNG or WebP under 8 MB." };
+  if (photo) row.image_path = photo;
+  else if (bool(formData.get("removeImage"))) row.image_path = null;
+  const { error } = await supabase.from("offer").upsert(row);
+  if (error) return { ok: false, error: "Couldn't save the offer" };
+  refresh("offer");
   return { ok: true };
 }

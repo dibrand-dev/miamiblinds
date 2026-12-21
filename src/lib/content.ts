@@ -8,7 +8,7 @@ function anon() {
   return createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
 }
 
-const mediaUrl = (path: string | null) => (path?.startsWith("https://") ? path : path ? `${SUPABASE_URL}/storage/v1/object/public/media/${path}` : null);
+export const mediaUrl = (path: string | null) => (path?.startsWith("https://") ? path : path ? `${SUPABASE_URL}/storage/v1/object/public/media/${path}` : null);
 
 export type PublicTestimonial = { name: string; quote: string; photo: string | null; source: string; city: string | null };
 
@@ -96,3 +96,30 @@ export const getFaqs = unstable_cache(
   ["public-faqs"],
   { tags: ["faqs"], revalidate: 3600 },
 );
+
+export type PublicOffer = { eyebrow: string; title: string; badge: string; endsOn: string | null; body: string; button: string; image: string | null; alt: string };
+
+const todayET = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date());
+
+export const getOffer = unstable_cache(
+  async (): Promise<PublicOffer | null> => {
+    if (!SUPABASE_CONFIGURED) return null;
+    const { data, error } = await anon()
+      .from("offer")
+      .select("eyebrow,title,badge,ends_on,body,button_label,image_path,image_alt")
+      .eq("id", "main")
+      .eq("active", true)
+      .maybeSingle();
+    if (error || !data || !data.title.trim()) return null;
+    return { eyebrow: data.eyebrow, title: data.title, badge: data.badge, endsOn: data.ends_on, body: data.body, button: data.button_label, image: mediaUrl(data.image_path), alt: data.image_alt };
+  },
+  ["public-offer"],
+  { tags: ["offer"], revalidate: 3600 },
+);
+
+/** The active offer, or null when it is off or its end date has passed (Miami time). */
+export async function loadOffer(): Promise<PublicOffer | null> {
+  const o = await getOffer();
+  if (!o) return null;
+  return o.endsOn && o.endsOn < todayET() ? null : o;
+}
