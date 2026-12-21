@@ -348,10 +348,10 @@
     .ad .swrow{padding:10px 16px;min-height:60px}
 
     /* ---- Live preview (public carousel card, same look as the Homepage) */
-    .ad .pv{margin:0;width:100%;display:flex;flex-direction:column;align-items:flex-start;padding:28px;border:1px solid rgba(255,255,255,.18);background:var(--mb-blue-900);color:#fff}
+    .ad .tpv{margin:0;width:100%;display:flex;flex-direction:column;align-items:flex-start;padding:28px;border:1px solid rgba(255,255,255,.18);background:var(--mb-blue-900);color:#fff}
     .ad .pv-av{width:64px;height:64px;border-radius:50%;background:var(--mb-blue-100);color:var(--mb-blue-900);display:flex;align-items:center;justify-content:center;flex:none;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:26px;letter-spacing:.02em;overflow:hidden}
     .ad .pv-av img{width:100%;height:100%;object-fit:cover;display:block}
-    .ad .pv .stars{--on:var(--mb-blue-200);--off:rgba(255,255,255,.3);margin-top:16px;font-size:16px}
+    .ad .tpv .stars{--on:var(--mb-blue-200);--off:rgba(255,255,255,.3);margin-top:16px;font-size:16px}
     .ad .pv-q{display:block;margin-top:14px;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:80px;line-height:.55;height:36px;color:var(--mb-blue-200)}
     .ad .pv-bq{margin:0}
     .ad .pv-t{margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:21px;line-height:1.4;color:#fff;overflow-wrap:anywhere}
@@ -394,7 +394,7 @@
       .ad .tools .seg{width:100%}
       .ad .tools .seg-b{flex:1;padding:0 6px}
       .ad .toast-w{bottom:84px}
-      .ad .pv{padding:24px}
+      .ad .tpv{padding:24px}
       .ad .ilr-l{width:84px}
     }
     @media (prefers-reduced-motion: reduce){

@@ -61,7 +61,7 @@ export default function TestimonialsClient({ items, failed }: { items: Testimoni
   const setPatch = (p: Partial<Draft>) => setD((cur) => (cur ? { ...cur, ...p } : cur));
   function close() { setD(null); setTried(false); setConfirmDel(false); setErr(""); }
   function openNew() { setD(blank()); setTried(false); setErr(""); setMenuId(""); }
-  function openEdit(i: Testimonial, del = false) { setD({ ...i, file: null, fileName: "", removePhoto: false, photoUrl: "" }); setConfirmDel(del); setTried(false); setErr(""); setMenuId(""); }
+  function openEdit(i: Testimonial, del = false) { setD({ ...i, file: null, fileName: "", removePhoto: false, photoUrl: i.photo.startsWith("https://lh3.googleusercontent.com/") ? i.photo : "" }); setConfirmDel(del); setTried(false); setErr(""); setMenuId(""); }
 
   function toggleVis(i: Testimonial) {
     if (!i.consent) return;
@@ -221,7 +221,7 @@ export default function TestimonialsClient({ items, failed }: { items: Testimoni
             <div className="so-b">
               <section className="s-pv" aria-labelledby="pv-h">
                 <h3 className="cap" id="pv-h">Preview</h3>
-                <figure className="pv">
+                <figure className="tpv">
                   <Avatar photo={shownPhoto} name={d.name} cls="pv-av" />
                   {d.rating > 0 && <span className={`stars s${d.rating}`} role="img" aria-label={ratingLabel(d.rating)}>★★★★★</span>}
                   <span className="pv-q" aria-hidden="true">“</span>
