@@ -4,10 +4,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Icon } from "../Icon";
 import { GOOGLE_REVIEWS_URL } from "@/config/site";
 import { SHOW_PLACEHOLDER_FLAGS } from "@/config/placeholders";
-import { TESTIMONIALS } from "@/content/sample-home";
 import s from "./Home.module.css";
 
-const N = TESTIMONIALS.length;
+export type TestimonialItem = { name: string; quote: string; photo?: string | null; source?: string };
 
 const initials = (name: string) =>
   name
@@ -18,7 +17,8 @@ const initials = (name: string) =>
     .map((x) => x[0]?.toUpperCase() ?? "")
     .join("");
 
-export function Testimonials() {
+export function Testimonials({ items }: { items: readonly TestimonialItem[] }) {
+  const N = items.length;
   const [slide, setSlide] = useState(0);
   const [per, setPer] = useState(3);
   const paused = useRef(false);
@@ -75,17 +75,24 @@ export function Testimonials() {
               transform: `translateX(calc(-1 * ${cur} * (100% + ${per === 1 ? 16 : 24}px) / ${per}))`,
             }}
           >
-            {TESTIMONIALS.map((t) => (
+            {items.map((t) => (
               <li key={t.name} className={s.slide}>
                 <figure className={s.quoteCard}>
-                  <span aria-hidden="true" className={s.initials}>{initials(t.name)}</span>
+                  <span aria-hidden="true" className={s.initials}>
+                    {t.photo ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={t.photo} alt="" width={64} height={64} loading="lazy" decoding="async" style={{ width: "100%", height: "100%", borderRadius: "50%", objectFit: "cover" }} />
+                    ) : (
+                      initials(t.name)
+                    )}
+                  </span>
                   <span aria-hidden="true" className={s.qm}>“</span>
                   <blockquote className={s.quote}>
                     <p>{t.quote}</p>
                   </blockquote>
                   <figcaption className={s.who}>
                     <span className={s.whoName}>{t.name}</span>
-                    <span className={s.whoSrc}>Google</span>
+                    <span className={s.whoSrc}>{t.source ?? "Google"}</span>
                   </figcaption>
                 </figure>
               </li>

@@ -5,15 +5,26 @@ import Link from "next/link";
 import { useState } from "react";
 import { Icon } from "../Icon";
 import { SHOW_PLACEHOLDER_FLAGS } from "@/config/placeholders";
-import { PRODUCT_FILTERS, PROJECTS, ROOMS } from "@/content/sample-home";
+import { PRODUCT_FILTERS, ROOMS } from "@/content/sample-home";
 import s from "./Home.module.css";
 
-export function ProjectsGallery() {
+export type GalleryProject = {
+  img: string | null;
+  imgUrl?: string | null;
+  alt?: string;
+  room: string;
+  product: string;
+  city: string;
+  ratio: string;
+  caption: string;
+};
+
+export function ProjectsGallery({ projects }: { projects: readonly GalleryProject[] }) {
   const [room, setRoom] = useState<string>("All Rooms");
   const [product, setProduct] = useState<string>("All Products");
   const [ba, setBa] = useState(50);
 
-  const shown = PROJECTS.filter(
+  const shown = projects.filter(
     (p) => (room === "All Rooms" || p.room === room) && (product === "All Products" || p.product === product),
   );
 
@@ -49,10 +60,10 @@ export function ProjectsGallery() {
           {shown.map((p) => (
             <figure key={`${p.city}-${p.caption}`} className={s.fig}>
               <div className={s.fill} style={{ aspectRatio: p.ratio }}>
-                {p.img ? (
+                {p.img || p.imgUrl ? (
                   <Image
-                    src={`/images/sample/${p.img}.png`}
-                    alt={`${p.product} in a ${p.room.toLowerCase().replace(/s$/, "")} in ${p.city}`}
+                    src={p.imgUrl ?? `/images/sample/${p.img}.png`}
+                    alt={p.alt ?? `${p.product} in a ${p.room.toLowerCase().replace(/s$/, "")} in ${p.city}`}
                     fill
                     sizes="(min-width: 1100px) 400px, (min-width: 700px) 45vw, 100vw"
                   />

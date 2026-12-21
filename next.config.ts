@@ -7,6 +7,11 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   poweredByHeader: false,
   reactStrictMode: true,
+  images: {
+    remotePatterns: [
+      { protocol: "https", hostname: "gjaeikjhsolilhjeleur.supabase.co", pathname: "/storage/v1/object/public/media/**" },
+    ],
+  },
   async redirects() {
     // statusCode 301 (not permanent: true) so the code is exactly 301, as planned.
     return redirects.map((r) => ({
