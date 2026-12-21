@@ -8,7 +8,7 @@ function anon() {
   return createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
 }
 
-const mediaUrl = (path: string | null) => (path ? `${SUPABASE_URL}/storage/v1/object/public/media/${path}` : null);
+const mediaUrl = (path: string | null) => (path?.startsWith("https://") ? path : path ? `${SUPABASE_URL}/storage/v1/object/public/media/${path}` : null);
 
 export type PublicTestimonial = { name: string; quote: string; photo: string | null; source: string; city: string | null };
 
