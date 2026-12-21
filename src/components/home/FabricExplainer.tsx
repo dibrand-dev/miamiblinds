@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useId, useRef, useState, type KeyboardEvent } from "react";
 import { Icon } from "../Icon";
-import { FABRICS } from "@/content/sample-home";
+import type { Fabric } from "@/lib/content";
 import s from "./Home.module.css";
 
 const WORD = ["None", "Minimal", "Low", "Moderate", "High", "Maximum"];
@@ -22,9 +22,9 @@ function Meter({ label, n }: { label: string; n: number }) {
   );
 }
 
-export function FabricExplainer() {
+export function FabricExplainerView({ fabrics: FABRICS }: { fabrics: Fabric[] }) {
   const [i, setI] = useState(1);
-  const f = FABRICS[i] ?? FABRICS[0];
+  const f = FABRICS[i] ?? FABRICS[0]!;
   const base = useId();
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -76,7 +76,7 @@ export function FabricExplainer() {
           <div className={s.imgs}>
             <div className={s.imgMain}>
               <Image
-                src={`/images/sample/${f.img}.png`}
+                src={f.imgUrl ?? `/images/sample/${f.img}.png`}
                 alt={`${f.full} fabric sample over a window`}
                 fill
                 sizes="(min-width: 900px) 320px, 60vw"
@@ -85,7 +85,7 @@ export function FabricExplainer() {
             <div className={s.imgCol}>
               <div className={s.imgRoom}>
                 <Image
-                  src={`/images/sample/${f.room}.png`}
+                  src={f.roomUrl ?? `/images/sample/${f.room}.png`}
                   alt={`Room fitted with ${f.full.toLowerCase()}`}
                   fill
                   sizes="(min-width: 900px) 220px, 40vw"

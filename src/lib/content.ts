@@ -1,6 +1,7 @@
 import { unstable_cache } from "next/cache";
 import { createClient } from "@supabase/supabase-js";
 import { PROJECTS, type Project } from "@/content/projects";
+import { FABRICS } from "@/content/sample-home";
 import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL, SUPABASE_CONFIGURED } from "@/lib/supabase/env";
 
 /** Public reads use the publishable key: RLS only returns rows marked published. */
@@ -122,4 +123,34 @@ export async function loadOffer(): Promise<PublicOffer | null> {
   const o = await getOffer();
   if (!o) return null;
   return o.endsOn && o.endsOn < todayET() ? null : o;
+}
+
+export type Fabric = {
+  slug: string; kicker: string; name: string; full: string; headline: string; ideal: string; desc: string; points: string[];
+  p: number; v: number; l: number; img: string; room: string; imgUrl: string | null; roomUrl: string | null;
+};
+
+export const getFabricRows = unstable_cache(
+  async () => {
+    if (!SUPABASE_CONFIGURED) return [];
+    const { data, error } = await anon().from("fabrics").select("slug,headline,ideal,description,points,privacy,view_out,light,fabric_image_path,room_image_path");
+    return error || !data ? [] : data;
+  },
+  ["public-fabrics"],
+  { tags: ["fabrics"], revalidate: 3600 },
+);
+
+/** The six fabrics: names and order are fixed in code; text, meters and photos come from the admin when set. */
+export async function loadFabrics(): Promise<Fabric[]> {
+  const rows = await getFabricRows();
+  return FABRICS.map((f) => {
+    const r = rows.find((x) => x.slug === f.img);
+    return {
+      slug: f.img, kicker: f.kicker, name: f.name, full: f.full, img: f.img, room: f.room,
+      headline: r?.headline || f.headline, ideal: r?.ideal || f.ideal, desc: r?.description || f.desc,
+      points: r?.points?.length ? r.points : [...f.points],
+      p: r?.privacy ?? f.p, v: r?.view_out ?? f.v, l: r?.light ?? f.l,
+      imgUrl: mediaUrl(r?.fabric_image_path ?? null), roomUrl: mediaUrl(r?.room_image_path ?? null),
+    };
+  });
 }

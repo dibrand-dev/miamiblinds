@@ -4,7 +4,7 @@ import { NAV } from "../nav";
 export default async function SoonPage({ params }: { params: Promise<{ section: string }> }) {
   const { section } = await params;
   const item = NAV.find((n) => n.key === section);
-  if (!item || ["dashboard", "inquiries", "projects", "testimonials", "faqs", "offer"].includes(section)) notFound();
+  if (!item || ["dashboard", "inquiries", "projects", "testimonials", "faqs", "offer", "fabrics"].includes(section)) notFound();
   return (
     <div className="pg">
       <h1 className="ad-h1">{item.label}</h1>

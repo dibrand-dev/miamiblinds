@@ -48,7 +48,7 @@ async function storeImage(supabase: Awaited<ReturnType<typeof createClient>>, fo
   return null;
 }
 
-function refresh(tag: "testimonials" | "projects" | "faqs" | "offer") {
+function refresh(tag: "testimonials" | "projects" | "faqs" | "offer" | "fabrics") {
   revalidateTag(tag, "max");
   revalidatePath("/admin/", "layout");
 }
@@ -260,5 +260,35 @@ export async function saveOffer(formData: FormData): Promise<Result> {
   const { error } = await supabase.from("offer").upsert(row);
   if (error) return { ok: false, error: "Couldn't save the offer" };
   refresh("offer");
+  return { ok: true };
+}
+
+/* ---------------- Roller Shade fabrics ---------------- */
+const FABRIC_SLUGS = ["f1", "f3", "f5", "f10", "flt", "bo"];
+const meter = (v: FormDataEntryValue | null) => Math.min(5, Math.max(0, Math.round(Number(v) || 0)));
+
+export async function saveFabric(formData: FormData): Promise<Result> {
+  const supabase = await guard();
+  const slug = clean(formData.get("slug"), 8);
+  if (!FABRIC_SLUGS.includes(slug)) return { ok: false, error: "Unknown fabric" };
+  const headline = clean(formData.get("headline"), 120);
+  const ideal = clean(formData.get("ideal"), 160);
+  const description = clean(formData.get("description"), 400);
+  if (!headline || !ideal || !description) return { ok: false, error: "Headline, ideal rooms and description are required" };
+  const points = String(formData.get("points") ?? "").split("\n").map((l) => l.trim().slice(0, 120)).filter(Boolean).slice(0, 6);
+  const row: Record<string, unknown> = {
+    slug, headline, ideal, description, points,
+    privacy: meter(formData.get("privacy")), view_out: meter(formData.get("viewOut")), light: meter(formData.get("light")),
+  };
+  const f1 = formData.get("fabricFile");
+  const f2 = formData.get("roomFile");
+  const a = await storeImage(supabase, "fabrics", f1 instanceof File ? f1 : null, "");
+  const b = await storeImage(supabase, "fabrics", f2 instanceof File ? f2 : null, "");
+  if (a === "bad" || b === "bad") return { ok: false, error: "An image couldn't be saved. Use a JPG, PNG or WebP under 8 MB." };
+  if (a) row.fabric_image_path = a; else if (bool(formData.get("removeFabric"))) row.fabric_image_path = null;
+  if (b) row.room_image_path = b; else if (bool(formData.get("removeRoom"))) row.room_image_path = null;
+  const { error } = await supabase.from("fabrics").upsert(row);
+  if (error) return { ok: false, error: "Couldn't save the fabric" };
+  refresh("fabrics");
   return { ok: true };
 }
