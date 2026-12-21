@@ -881,7 +881,7 @@
   max-width: 600px;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  object-position: 72% 40%;
+  object-position: 50% 30%;
   border-radius: var(--radius-1);
   border: 1px solid var(--mb-blue-200);
 }
