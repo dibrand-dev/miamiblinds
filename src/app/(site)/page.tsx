@@ -6,13 +6,13 @@ import { FabricExplainer } from "@/components/home/FabricSection";
 import { Testimonials } from "@/components/home/Testimonials";
 import { ContactSection } from "@/components/home/ContactSection";
 import { findRoute } from "@/config/routes";
-import { metadataFor } from "@/lib/metadata";
+import { seoMetadata } from "@/lib/metadata";
 import { getProjects, getTestimonials } from "@/lib/content";
 import { PROJECTS, TESTIMONIALS } from "@/content/sample-home";
 
 const route = findRoute("/");
 
-export const metadata = metadataFor(route);
+export const generateMetadata = () => seoMetadata(route);
 
 export default async function Page() {
   // Real rows from the admin panel replace the sample content as soon as one is published.

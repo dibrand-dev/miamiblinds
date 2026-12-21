@@ -4,6 +4,7 @@ import { randomUUID } from "node:crypto";
 import { revalidatePath, revalidateTag } from "next/cache";
 import { createClient, getAdmin } from "@/lib/supabase/server";
 import { FAQ_PAGES } from "@/content/faq-pages";
+import { STATIC_ROUTES } from "@/config/routes";
 
 export type Result<T = undefined> = { ok: true; data?: T } | { ok: false; error: string };
 
@@ -48,7 +49,7 @@ async function storeImage(supabase: Awaited<ReturnType<typeof createClient>>, fo
   return null;
 }
 
-function refresh(tag: "testimonials" | "projects" | "faqs" | "offer" | "fabrics" | "hours") {
+function refresh(tag: "testimonials" | "projects" | "faqs" | "offer" | "fabrics" | "hours" | "seo") {
   revalidateTag(tag, "max");
   revalidatePath("/admin/", "layout");
 }
@@ -311,5 +312,25 @@ export async function saveHours(formData: FormData): Promise<Result> {
   const { error } = await supabase.from("business_hours").upsert(row);
   if (error) return { ok: false, error: "Couldn't save the hours" };
   refresh("hours");
+  return { ok: true };
+}
+
+/* ---------------- SEO metadata ---------------- */
+export async function saveSeo(path: string, title: string, description: string): Promise<Result> {
+  const supabase = await guard();
+  const route = STATIC_ROUTES.find((r) => r.path === path && r.indexable);
+  if (!route) return { ok: false, error: "Unknown page" };
+  const t = title.trim().slice(0, 120);
+  const d = description.trim().slice(0, 320);
+  // Same as the default (or empty) means "no override".
+  const tOv = t && t !== route.title ? t : null;
+  const dOv = d && d !== route.description ? d : null;
+  if (tOv && tOv.length < 3) return { ok: false, error: "The title is too short" };
+  if (dOv && dOv.length < 20) return { ok: false, error: "The description is too short" };
+  const res = !tOv && !dOv
+    ? await supabase.from("seo_pages").delete().eq("path", path)
+    : await supabase.from("seo_pages").upsert({ path, title: tOv, description: dOv });
+  if (res.error) return { ok: false, error: "Couldn't save" };
+  refresh("seo");
   return { ok: true };
 }

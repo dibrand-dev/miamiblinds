@@ -182,3 +182,13 @@ export async function loadHours(): Promise<HoursRow[]> {
   const row = (label: string, o: string | null, c: string | null): HoursRow => ({ label, opens: o && c ? to12h(o) : null, closes: o && c ? to12h(c) : null });
   return [row("Monday to Friday", r.weekday_opens, r.weekday_closes), row("Saturday", r.saturday_opens, r.saturday_closes), row("Sunday", r.sunday_opens, r.sunday_closes)];
 }
+
+export const getSeoRows = unstable_cache(
+  async () => {
+    if (!SUPABASE_CONFIGURED) return [];
+    const { data, error } = await anon().from("seo_pages").select("path,title,description");
+    return error || !data ? [] : data;
+  },
+  ["public-seo"],
+  { tags: ["seo"], revalidate: 3600 },
+);

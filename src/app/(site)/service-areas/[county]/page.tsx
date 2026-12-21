@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { CountyPage as CountyView } from "@/components/page/AreasPages";
 import { COUNTIES, findRoute } from "@/config/routes";
 import { AREAS } from "@/content/areas";
-import { metadataFor } from "@/lib/metadata";
+import { seoMetadata } from "@/lib/metadata";
 
 export const dynamicParams = false;
 
@@ -14,7 +14,7 @@ type Props = { params: Promise<{ county: string }> };
 
 export async function generateMetadata({ params }: Props) {
   const { county } = await params;
-  return metadataFor(findRoute(`/service-areas/${county}/`));
+  return seoMetadata(findRoute(`/service-areas/${county}/`));
 }
 
 export default async function CountyPage({ params }: Props) {

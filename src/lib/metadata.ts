@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SITE_INDEXABLE, SITE_NAME } from "@/config/site";
 import { findRoute, type RouteDef } from "@/config/routes";
+import { getSeoRows } from "@/lib/content";
 
 export function robotsFor(indexable: boolean): Metadata["robots"] {
   // Global switch: nothing is indexable until the cutover.
@@ -32,4 +33,10 @@ export function metadataFor(route: RouteDef): Metadata {
 
 export function metadataForPath(path: string): Metadata {
   return metadataFor(findRoute(path));
+}
+
+/** Metadata for a route, with the title and description set in the admin (SEO metadata) when there are any. */
+export async function seoMetadata(route: RouteDef): Promise<Metadata> {
+  const row = (await getSeoRows()).find((r) => r.path === route.path);
+  return metadataFor({ ...route, title: row?.title || route.title, description: row?.description || route.description });
 }
