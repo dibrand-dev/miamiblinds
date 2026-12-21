@@ -17,12 +17,25 @@ const initials = (name: string) =>
     .map((x) => x[0]?.toUpperCase() ?? "")
     .join("");
 
-export function Testimonials({ items }: { items: readonly TestimonialItem[] }) {
+export function Testimonials({ items: initial }: { items: readonly TestimonialItem[] }) {
+  // The server renders every review in a fixed order (for search engines); after hydration the
+  // order is shuffled so each page load shows a different set.
+  const [items, setItems] = useState<readonly TestimonialItem[]>(initial);
+  useEffect(() => {
+    const a = [...initial];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j]!, a[i]!];
+    }
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setItems(a);
+  }, [initial]);
   const N = items.length;
   const [slide, setSlide] = useState(0);
   const [per, setPer] = useState(3);
   const paused = useRef(false);
-  const max = N - per;
+  const max = Math.max(0, N - per);
+  const touchX = useRef<number | null>(null);
   const cur = Math.min(slide, max);
 
   // Cards per view follows the same breakpoints as the CSS (3 / 2 / 1).
@@ -76,7 +89,26 @@ export function Testimonials({ items }: { items: readonly TestimonialItem[] }) {
           </div>
         </div>
 
-        <div role="region" aria-roledescription="carousel" aria-label="Customer reviews" className={s.viewport}>
+        <div
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Customer reviews"
+          className={s.viewport}
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowLeft") go(cur - 1);
+            if (e.key === "ArrowRight") go(cur + 1);
+          }}
+          onTouchStart={(e) => (touchX.current = e.touches[0]?.clientX ?? null)}
+          onTouchEnd={(e) => {
+            const x0 = touchX.current;
+            touchX.current = null;
+            const x1 = e.changedTouches[0]?.clientX;
+            if (x0 == null || x1 == null || Math.abs(x1 - x0) < 40) return;
+            go(x1 < x0 ? cur + 1 : cur - 1);
+          }}
+          style={{ touchAction: "pan-y" }}
+        >
           <ul
             className={s.track}
             style={{
@@ -84,7 +116,7 @@ export function Testimonials({ items }: { items: readonly TestimonialItem[] }) {
             }}
           >
             {items.map((t) => (
-              <li key={t.name} className={s.slide}>
+              <li key={`${t.name}-${t.quote.slice(0, 12)}`} className={s.slide}>
                 <figure className={s.quoteCard}>
                   <span aria-hidden="true" className={s.initials}>
                     {t.photo ? (
@@ -110,7 +142,7 @@ export function Testimonials({ items }: { items: readonly TestimonialItem[] }) {
 
         <div className={s.controls}>
           <div className={s.dots} role="group" aria-label="Choose review">
-            {Array.from({ length: max + 1 }, (_, i) => (
+            {max + 1 <= 12 && Array.from({ length: max + 1 }, (_, i) => (
               <button
                 key={i}
                 type="button"
@@ -122,6 +154,11 @@ export function Testimonials({ items }: { items: readonly TestimonialItem[] }) {
                 <span className={s.dotBar} />
               </button>
             ))}
+            {max + 1 > 12 && (
+              <div aria-hidden="true" style={{ width: "min(260px, 40vw)", height: 2, background: "rgba(255,255,255,0.3)", alignSelf: "center" }}>
+                <div style={{ width: `${100 / (max + 1)}%`, height: "100%", background: "#fff", marginLeft: `${(cur * 100) / (max + 1)}%`, transition: "margin 400ms" }} />
+              </div>
+            )}
           </div>
           <div className={s.arrows}>
             <span className={s.count}>
