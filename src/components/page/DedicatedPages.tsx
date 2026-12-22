@@ -13,7 +13,6 @@ import {
   StepsSection,
   SwatchGrid,
   type IconItem,
-  type ProjectItem,
   type Swatch,
 } from "./ProductSections";
 import { SHOW_PLACEHOLDER_FLAGS } from "@/config/placeholders";
@@ -194,7 +193,6 @@ export async function MotorizedShadesPage() {
     { icon: "thermometer", title: "Heat Reduction", text: "Keep rooms cooler through the hottest hours." },
     { icon: "eye", title: "Glare Control", text: "Comfortable screens and a clear view, all day." },
   ];
-  const I = "/images/sample/";
   const real = await realProjectItems("Motorized Shades");
   const faq: FaqItem[] = [
     { q: "What are motorized shades?", a: "Motorized shades are custom-made shades that open and close with a motor. You control them from a remote, your phone or your voice, and you can set them to a schedule." },
