@@ -81,7 +81,7 @@ export async function CountyPage({ area }: { area: Area }) {
     { q: `Which cities do you serve in ${area.full}?`, a: `We serve ${cityList}. If you do not see your city listed, ask us.` },
     {
       q: "Which products can I choose from?",
-      a: "You can choose plantation shutters, roller shades, motorized shades, zebra shades, silhouettes, cellular shades, Roman shades, sliding fabric panels, vertical blinds and wood and faux-wood blinds. Every product is custom made to your exact openings.",
+      a: "You can choose plantation shutters, roller shades, motorized shades, zebra shades, cellular shades, Roman shades and wood and faux-wood blinds. Every product is custom made to your exact openings.",
       linkHref: "/products/",
       linkLabel: "See all products",
       aAfter: ".",

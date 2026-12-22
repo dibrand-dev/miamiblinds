@@ -6,7 +6,6 @@ export const PRODUCT_GROUPS = [
     links: [
       { label: "Plantation Shutters", href: "/plantation-shutters/" },
       { label: "Wood and Faux-Wood Blinds", href: "/wood-faux-wood-blinds/" },
-      { label: "Vertical Blinds", href: "/vertical-blinds/" },
     ],
   },
   {
@@ -14,10 +13,8 @@ export const PRODUCT_GROUPS = [
     links: [
       { label: "Roller Shades", href: "/roller-shades/" },
       { label: "Zebra Shades", href: "/zebra-shades/" },
-      { label: "Silhouettes", href: "/silhouettes/" },
       { label: "Cellular Shades", href: "/cellular-shades/" },
       { label: "Roman Shades", href: "/roman-shades/" },
-      { label: "Sliding Fabric Panels", href: "/sliding-fabric-panels/" },
       { label: "Motorized Shades", href: "/motorized-shades/" },
     ],
   },

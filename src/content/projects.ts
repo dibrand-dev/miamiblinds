@@ -27,11 +27,8 @@ export const PRODUCT_FILTERS = [
   { label: "Roller Shades", slug: "roller-shades" },
   { label: "Motorized Shades", slug: "motorized-shades" },
   { label: "Zebra Shades", slug: "zebra-shades" },
-  { label: "Silhouettes", slug: "silhouettes" },
   { label: "Cellular Shades", slug: "cellular-shades" },
   { label: "Roman Shades", slug: "roman-shades" },
-  { label: "Sliding Fabric Panels", slug: "sliding-fabric-panels" },
-  { label: "Vertical Blinds", slug: "vertical-blinds" },
   { label: "Wood and Faux-Wood Blinds", slug: "wood-faux-wood-blinds" },
 ];
 
@@ -49,17 +46,13 @@ export const PROJECTS: Project[] = [
   { img: "r-media", room: "Bedrooms", product: "Roller Shades", city: "Delray Beach", ratio: "16 / 10", caption: "Blackout fabric for deep, uninterrupted sleep." },
   { img: "bath-a", room: "Bathrooms", product: "Roller Shades", city: "Hollywood", ratio: "4 / 3", caption: "A clean, airy finish for a garden tub." },
   { img: null, room: "Living Rooms", product: "Zebra Shades", city: "Miami", ratio: "4 / 5", caption: "Alternating bands set the light just right in a city living room." },
-  { img: null, room: "Bedrooms", product: "Silhouettes", city: "Kendall", ratio: "4 / 3", caption: "Soft vanes filter the morning light in a family bedroom." },
   { img: null, room: "Bedrooms", product: "Cellular Shades", city: "Homestead", ratio: "1 / 1", caption: "A quiet, clean look for a guest room." },
   { img: null, room: "Dining Rooms", product: "Roman Shades", city: "Plantation", ratio: "4 / 3", caption: "Soft pleats add warmth to a formal dining room." },
-  { img: null, room: "Living Rooms", product: "Sliding Fabric Panels", city: "Pompano Beach", ratio: "16 / 10", caption: "Panels glide across a wide patio door." },
-  { img: null, room: "Dining Rooms", product: "Vertical Blinds", city: "West Palm Beach", ratio: "4 / 5", caption: "Vertical blinds for a wide sliding door off the dining area." },
   { img: null, room: "Kitchens", product: "Wood and Faux-Wood Blinds", city: "Boynton Beach", ratio: "4 / 3", caption: "Faux-wood blinds that keep the sink window bright." },
   { img: null, room: "Bedrooms", product: "Plantation Shutters", city: "Jupiter", ratio: "1 / 1", caption: "Shutters give a primary bedroom full light control." },
   { img: null, room: "Living Rooms", product: "Plantation Shutters", city: "Wellington", ratio: "4 / 5", caption: "White shutters for a bright living room." },
   { img: null, room: "Bedrooms", product: "Roman Shades", city: "Coral Gables", ratio: "16 / 10", caption: "Roman shades add a soft finish to a bedroom." },
   { img: null, room: "Kitchens", product: "Zebra Shades", city: "Weston", ratio: "4 / 3", caption: "Zebra shades balance light and privacy in an open kitchen." },
-  { img: null, room: "Bathrooms", product: "Silhouettes", city: "Miami Beach", ratio: "4 / 3", caption: "Silhouettes keep a bathroom bright and private." },
 ];
 
 export const PAIRS = [

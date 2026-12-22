@@ -12,7 +12,7 @@ export type Project = {
 };
 type Draft = Project & { file: File | null; fileName: string };
 
-const PRODUCTS = ["Plantation Shutters", "Roller Shades", "Motorized Shades", "Zebra Shades", "Silhouettes", "Cellular Shades", "Roman Shades", "Sliding Fabric Panels", "Vertical Blinds", "Wood and Faux-Wood Blinds"];
+const PRODUCTS = ["Plantation Shutters", "Roller Shades", "Motorized Shades", "Zebra Shades", "Cellular Shades", "Roman Shades", "Wood and Faux-Wood Blinds"];
 const ROOMS = ["Living Rooms", "Bedrooms", "Dining Rooms", "Kitchens", "Bathrooms"];
 const COUNTIES = ["Miami-Dade", "Broward", "Palm Beach"];
 const blank = (): Draft => ({ id: "", title: "", product: "", room: "", city: "", county: "", description: "", photo: "", alt: "", visible: false, featured: false, checked: false, file: null, fileName: "" });

@@ -132,7 +132,7 @@ export async function ProductFamilyPage({ name }: { name: FamilyName }) {
       <RelatedLinks
         items={D.related.map((k) => ({ title: k, text: CATALOG[k].text, href: CATALOG[k].href, label: `Explore ${k}` }))}
       />
-      <ContactSection product={name === "Vertical Blinds" ? "Blinds" : "Not sure yet"} />
+      <ContactSection product="Not sure yet" />
       <Motion />
     </main>
   );

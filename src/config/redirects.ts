@@ -10,6 +10,12 @@
 export type RedirectDef = { source: string; destination: string; note: string };
 
 export const redirects: RedirectDef[] = [
+  { source: "/silhouettes", destination: "/products/", note: "Product discontinued" },
+  { source: "/sliding-fabric-panels", destination: "/products/", note: "Product discontinued" },
+  { source: "/vertical-blinds", destination: "/products/", note: "Product discontinued" },
+  { source: "/projects/silhouettes", destination: "/projects/", note: "Product discontinued" },
+  { source: "/projects/sliding-fabric-panels", destination: "/projects/", note: "Product discontinued" },
+  { source: "/projects/vertical-blinds", destination: "/projects/", note: "Product discontinued" },
   { source: "/our-products", destination: "/products/", note: "Safe" },
   { source: "/roller-sun-screen-shades-black-out-shades", destination: "/roller-shades/", note: "Safe" },
   { source: "/motorization-offered-in-most-of-our-products", destination: "/motorized-shades/", note: "Safe" },

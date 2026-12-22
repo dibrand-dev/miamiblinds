@@ -1,16 +1,13 @@
 import type { IconName } from "@/components/icon-paths";
 
-/** Names, URLs and one-line descriptions of the 10 product pages (same as Products.dc.html). */
+/** Names, URLs and one-line descriptions of the 7 product pages (same as Products.dc.html). */
 export const CATALOG = {
   "Plantation Shutters": { href: "/plantation-shutters/", text: "Timeless architecture for every window, with precise light control.", img: "/images/products/plantation-shutters-arched-window.jpg" as string | null, alt: "White plantation shutters fitted to an arched window and side panels in a living room" },
   "Roller Shades": { href: "/roller-shades/", text: "Clean lines that cut glare and heat while keeping your view.", img: "/images/products/roller-shades-bathroom-windows.jpg" as string | null, alt: "Light-filtering roller shades on two bathroom windows beside a freestanding tub" },
   "Motorized Shades": { href: "/motorized-shades/", text: "Light and privacy at the touch of a button, a phone or your voice.", img: "motorized", alt: "Motorized shades over sliding doors in a living room" },
   "Zebra Shades": { href: "/zebra-shades/", text: "Alternating sheer and solid bands that you line up for the light and privacy you want.", img: "/images/products/zebra-shades-living-room.jpg" as string | null, alt: "Gray zebra shades with alternating sheer and solid bands in a living room" },
-  Silhouettes: { href: "/silhouettes/", text: "Soft fabric vanes between sheer layers that tilt to filter the light.", img: null, alt: "" },
   "Cellular Shades": { href: "/cellular-shades/", text: "Honeycomb-shaped fabric cells in a clean, soft look.", img: null, alt: "" },
   "Roman Shades": { href: "/roman-shades/", text: "Soft fabric that folds into neat pleats as it rises.", img: "/images/products/woven-roman-shades-dining-nook.jpg" as string | null, alt: "Woven natural Roman shades over corner windows in a dining nook with a pool view" },
-  "Sliding Fabric Panels": { href: "/sliding-fabric-panels/", text: "Fabric panels that glide on a track across wide doors and windows.", img: null, alt: "" },
-  "Vertical Blinds": { href: "/vertical-blinds/", text: "Vertical slats that tilt and slide across large openings.", img: null, alt: "" },
   "Wood and Faux-Wood Blinds": { href: "/wood-faux-wood-blinds/", text: "Wood and faux-wood classics with easy, precise tilt control.", img: "/images/products/wood-blinds-arched-window-office.jpg" as string | null, alt: "Wood blinds fitted to an arched window in a home office" },
 } as const;
 
@@ -48,11 +45,8 @@ type Family = {
 
 export const FAMILY_ORDER = [
   "Zebra Shades",
-  "Silhouettes",
   "Cellular Shades",
   "Roman Shades",
-  "Sliding Fabric Panels",
-  "Vertical Blinds",
 ] as const;
 export type FamilyName = (typeof FAMILY_ORDER)[number];
 
@@ -74,26 +68,7 @@ export const FAMILY: Record<FamilyName, Family> = {
     who: "Homeowners who want to see out and still control light and privacy with a single shade.",
     how: "Alternating sheer and solid fabric bands let the shade go from open to closed. You line the bands up to see through, or offset them for more privacy.",
     faq1Placeholder: false,
-    related: ["Roller Shades", "Silhouettes", "Cellular Shades"],
-  },
-  Silhouettes: {
-    slug: "silhouettes", lower: "Silhouettes",
-    intro: "Soft fabric vanes between sheer layers tilt to filter the light that comes into your home.",
-    answer: ["Silhouettes are shades with soft fabric vanes held between two sheer layers.", "The vanes tilt to filter the light and close for more privacy.", "Each shade is made to the exact size of your window and installed by our own team."],
-    flagNote: "Sentences 1 and 2: to be validated by Miami Blinds",
-    benHeading: "Soft, filtered light.",
-    benefits: [
-      { icon: "sun", title: "Filtered light", text: "Tilt the vanes to soften the light in the room." },
-      { icon: "eye", title: "A view that stays", text: "Sheer layers keep the view while softening the glare." },
-      { icon: "eye-off", title: "Privacy", text: "Close the vanes when you want a more private room." },
-      { icon: "gem", title: "A soft, refined look", text: "Fabric vanes give windows a soft finish." },
-    ],
-    projects: [{ city: "Kendall", room: "Bedrooms", caption: "Soft vanes filter the morning light in a family bedroom." }, { city: "Miami Beach", room: "Bathrooms", caption: "Silhouettes keep a bathroom bright and private." }, { city: "Boca Raton", room: "Living Rooms" }],
-    who: "Homeowners who want soft, filtered light without giving up the view.",
-    how: "Soft fabric vanes sit between two sheer layers. Tilting the vanes filters the light or closes the view.",
-    howPlaceholder: true,
-    faq1Placeholder: true,
-    related: ["Zebra Shades", "Roller Shades", "Roman Shades"],
+    related: ["Roller Shades", "Cellular Shades", "Roman Shades"],
   },
   "Cellular Shades": {
     slug: "cellular-shades", lower: "cellular shades",
@@ -112,7 +87,7 @@ export const FAMILY: Record<FamilyName, Family> = {
     how: "The fabric is folded into honeycomb-shaped cells, and the shade raises and lowers over the window.",
     howPlaceholder: true,
     faq1Placeholder: true,
-    related: ["Roller Shades", "Roman Shades", "Silhouettes"],
+    related: ["Roller Shades", "Zebra Shades", "Roman Shades"],
   },
   "Roman Shades": {
     slug: "roman-shades", lower: "Roman shades",
@@ -131,44 +106,7 @@ export const FAMILY: Record<FamilyName, Family> = {
     how: "The fabric folds into neat pleats as the shade rises and hangs as a flat panel when it is lowered.",
     howPlaceholder: true,
     faq1Placeholder: true,
-    related: ["Plantation Shutters", "Cellular Shades", "Silhouettes"],
-  },
-  "Sliding Fabric Panels": {
-    slug: "sliding-fabric-panels", lower: "sliding fabric panels",
-    intro: "Fabric panels glide on a track across wide doors and windows.",
-    answer: ["Sliding fabric panels are panels of fabric that glide on a track across wide doors and windows.", "You slide them open or closed to control the light and privacy of a large opening.", "Each set is made to the exact size of your opening and installed by our own team."],
-    flagNote: "Sentences 1 and 2: to be validated by Miami Blinds",
-    benHeading: "Fabric for wide openings.",
-    benefits: [
-      { icon: "ruler", title: "Made for wide openings", text: "Panels glide across wide doors and windows." },
-      { icon: "sun", title: "Light control", text: "Slide the panels to let light in or filter it." },
-      { icon: "eye-off", title: "Privacy", text: "Close the panels across the opening for more privacy." },
-      { icon: "gem", title: "A soft, simple look", text: "Fabric panels give large glass areas a clean finish." },
-    ],
-    projects: [{ city: "Pompano Beach", room: "Living Rooms", caption: "Panels glide across a wide patio door." }, { city: "Doral", room: "Dining Rooms" }, { city: "Wellington", room: "Living Rooms" }],
-    who: "Homeowners with wide doors or large windows who want fabric across the opening.",
-    how: "Fabric panels glide on a track across the opening, and you slide them open or closed.",
-    howPlaceholder: true,
-    faq1Placeholder: true,
-    related: ["Roller Shades", "Vertical Blinds", "Motorized Shades"],
-  },
-  "Vertical Blinds": {
-    slug: "vertical-blinds", lower: "vertical blinds",
-    intro: "Vertical slats tilt and slide across large openings to control light and privacy.",
-    answer: ["Vertical blinds are PVC or fabric slats that hang vertically from a sliding track and tilt and slide across large openings, operated by a chain or wand.", "They suit wide sliding doors and large windows.", "Each set is made to the exact size of your opening and installed by our own team."],
-    flagNote: "Sentence 2: to be validated by Miami Blinds",
-    benHeading: "Built for large openings.",
-    benefits: [
-      { icon: "ruler", title: "Made for large openings", text: "Slats tilt and slide across wide doors and windows." },
-      { icon: "sun", title: "Light control", text: "Tilt the slats to let light in or cut the glare." },
-      { icon: "eye-off", title: "Privacy", text: "Close the slats when you want a more private room." },
-      { icon: "check", title: "Simple to operate", text: "Operated by a chain or wand." },
-    ],
-    projects: [{ city: "West Palm Beach", room: "Dining Rooms", caption: "Vertical blinds for a wide sliding door off the dining area." }, { city: "Hollywood", room: "Living Rooms" }, { city: "Boynton Beach", room: "Bedrooms" }],
-    who: "Homeowners with wide sliding doors or large windows who want simple control over light and privacy.",
-    how: "Slats hang vertically from a sliding track and tilt and slide across the opening. They are operated by a chain or wand.",
-    faq1Placeholder: false,
-    related: ["Sliding Fabric Panels", "Roller Shades", "Wood and Faux-Wood Blinds"],
+    related: ["Plantation Shutters", "Cellular Shades", "Wood and Faux-Wood Blinds"],
   },
 };
 

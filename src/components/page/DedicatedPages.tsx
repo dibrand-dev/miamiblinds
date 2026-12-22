@@ -297,7 +297,7 @@ export function WoodBlindsPage() {
       answerFlag="Copy to be confirmed by Miami Blinds"
       faq={faq}
       faqHeading="Wood and faux-wood blind questions."
-      related={rel("Plantation Shutters", "Roller Shades", "Vertical Blinds")}
+      related={rel("Plantation Shutters", "Roller Shades", "Zebra Shades")}
       contactProduct="Blinds"
     >
       <Band id="cmp-h">

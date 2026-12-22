@@ -2,7 +2,7 @@ import { SITE_URL } from "@/config/site";
 import { AREAS } from "@/content/areas";
 
 /**
- * The 22 public URLs. Source of truth for routes, sitemap and canonicals.
+ * The 19 public URLs. Source of truth for routes, sitemap and canonicals.
  * Titles and descriptions here are DRAFTS: final copy comes from the SEO
  * screen of the admin panel (Claude Design: Admin SEO) once the panel exists.
  */
@@ -22,11 +22,8 @@ export const PRODUCT_PAGES = [
   { slug: "roller-shades", name: "Roller Shades" },
   { slug: "motorized-shades", name: "Motorized Shades" },
   { slug: "zebra-shades", name: "Zebra Shades" },
-  { slug: "silhouettes", name: "Silhouettes" },
   { slug: "cellular-shades", name: "Cellular Shades" },
   { slug: "roman-shades", name: "Roman Shades" },
-  { slug: "sliding-fabric-panels", name: "Sliding Fabric Panels" },
-  { slug: "vertical-blinds", name: "Vertical Blinds" },
   { slug: "wood-faux-wood-blinds", name: "Wood and Faux-Wood Blinds" },
 ] as const;
 
