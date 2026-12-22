@@ -62,15 +62,7 @@ export async function ProductFamilyPage({ name }: { name: FamilyName }) {
         </div>
       </section>
 
-      <ProjectsSection
-        product={name}
-        allHref={projectsHref}
-        items={
-          real.length
-            ? real
-            : D.projects.map((p) => ({ city: p.city, room: p.room, caption: p.caption ?? "Placeholder caption: describe the room and the window." }))
-        }
-      />
+      {real.length > 0 && <ProjectsSection product={name} allHref={projectsHref} items={real} />}
 
       <ProductVideos product={name} />
 

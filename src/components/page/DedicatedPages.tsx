@@ -47,14 +47,6 @@ export async function PlantationShuttersPage() {
     { icon: "shield-check", title: "Built for South Florida living", text: "Quality materials built for South Florida living." },
   ];
   const real = await realProjectItems("Plantation Shutters");
-  const sample: ProjectItem[] = [
-    { city: "Coral Springs", room: "Living Rooms", caption: "Classic white shutters for a sunny family room." },
-    ...["Coral Gables", "Boca Raton", "Weston", "Aventura", "Delray Beach"].map((city) => ({
-      city,
-      room: "Living Rooms",
-      caption: "Placeholder caption: describe the room and the window.",
-    })),
-  ];
   const faq: FaqItem[] = [
     { q: "What are plantation shutters?", a: "Plantation shutters are custom-made interior shutters with adjustable louvers, designed for precise light control and privacy. Miami Blinds designs, measures and installs them for homes in South Florida." },
     { q: "Are plantation shutters custom made?", a: "Yes. Every set is custom made to your exact windows. We measure each window precisely, and our own team installs them." },
@@ -86,7 +78,7 @@ export async function PlantationShuttersPage() {
         />
         <IconGrid items={benefits} />
       </Band>
-      <ProjectsSection product="Plantation Shutters" allHref="/projects/plantation-shutters/" items={real.length ? real : sample} />
+      {real.length > 0 && <ProjectsSection product="Plantation Shutters" allHref="/projects/plantation-shutters/" items={real} />}
       <StepsSection />
     </DedicatedPage>
   );
@@ -204,14 +196,6 @@ export async function MotorizedShadesPage() {
   ];
   const I = "/images/sample/";
   const real = await realProjectItems("Motorized Shades");
-  const sample: ProjectItem[] = [
-    { img: `${I}living-b.png`, room: "Living Rooms", city: "Fort Lauderdale", caption: "Floor-to-ceiling sun screens frame the water without the glare." },
-    { img: `${I}bath-b.png`, room: "Bathrooms", city: "Boca Raton", caption: "Privacy on demand for a spa-like bath." },
-    { img: `${I}bed-a.png`, room: "Bedrooms", city: "Miami Beach", caption: "One touch from bright to private." },
-    { img: `${I}kitchen-a.png`, room: "Dining Rooms", city: "Doral", caption: "Shades that rise with the evening light." },
-    { room: "Living Rooms", city: "Weston", caption: "Placeholder caption: describe the room and the window." },
-    { room: "Bedrooms", city: "Jupiter", caption: "Placeholder caption: describe the room and the window." },
-  ];
   const faq: FaqItem[] = [
     { q: "What are motorized shades?", a: "Motorized shades are custom-made shades that open and close with a motor. You control them from a remote, your phone or your voice, and you can set them to a schedule." },
     { q: "How do I control them?", a: "You can use a remote, your phone or your voice, and you can schedule your shades to open and close on their own." },
@@ -255,7 +239,7 @@ export async function MotorizedShadesPage() {
         />
         <IconGrid items={benefits} />
       </Band>
-      <ProjectsSection product="Motorized Shades" allHref="/projects/motorized-shades/" items={real.length ? real : sample} />
+      {real.length > 0 && <ProjectsSection product="Motorized Shades" allHref="/projects/motorized-shades/" items={real} />}
     </DedicatedPage>
   );
 }
