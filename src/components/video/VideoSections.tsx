@@ -42,3 +42,23 @@ export async function ProjectsVideos() {
     </>
   );
 }
+
+/** Roller and motorized shades are the same product family, so they share their videos. */
+const VIDEO_GROUP: Record<string, string[]> = {
+  "Roller Shades": ["Roller Shades", "Motorized Shades"],
+  "Motorized Shades": ["Motorized Shades", "Roller Shades"],
+};
+
+/** Videos tagged with this product in the admin ("Related product"). Hidden when there are none. */
+export async function ProductVideos({ product }: { product: string }) {
+  const names = VIDEO_GROUP[product] ?? [product];
+  const list = (await getVideos()).filter((v) => v.product && names.includes(v.product) && !v.short);
+  const vids = [...list.filter((v) => v.product === product), ...list.filter((v) => v.product !== product)].slice(0, 4);
+  if (vids.length === 0) return null;
+  return (
+    <>
+      <VideoShelf mode="featured" videos={vids} product={product} />
+      <JsonLd data={{ "@context": "https://schema.org", "@graph": vids.map(videoLd) }} />
+    </>
+  );
+}

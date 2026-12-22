@@ -18,6 +18,7 @@ import { RelatedLinks, type RelatedItem } from "./RelatedLinks";
 import { SHOW_PLACEHOLDER_FLAGS } from "@/config/placeholders";
 import { STEPS } from "@/content/products";
 import { loadProjectsFor } from "@/lib/content";
+import { ProductVideos } from "../video/VideoSections";
 import s from "./Page.module.css";
 
 export const PH = "Placeholder: to be confirmed by Miami Blinds.";
@@ -273,6 +274,7 @@ export async function DedicatedPage({
       />
       <AnswerBox heading={answerHeading} text={answerText} flag={answerFlag} />
       {children}
+      <ProductVideos product={name} />
       <PageFaq path={faqPathFor(name)} items={faq} heading={faqHeading} />
       <JsonLd data={productServiceLd(name)} />
       <RelatedLinks items={related} />

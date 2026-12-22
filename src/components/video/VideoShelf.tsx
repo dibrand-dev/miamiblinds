@@ -172,16 +172,16 @@ function Grid({ videos }: { videos: PublicVideo[] }) {
   );
 }
 
-export function VideoShelf({ mode, videos }: { mode: "featured" | "grid"; videos: PublicVideo[] }) {
+export function VideoShelf({ mode, videos, product }: { mode: "featured" | "grid"; videos: PublicVideo[]; product?: string }) {
   const grid = mode === "grid";
   return (
-    <section id={grid ? "videos" : "watch-our-work"} className="vs-sec" aria-labelledby={grid ? "videos-h" : "watch-our-work-h"}>
+    <section id={product ? "product-videos" : grid ? "videos" : "watch-our-work"} className="vs-sec" aria-labelledby={product ? "product-videos-h" : grid ? "videos-h" : "watch-our-work-h"}>
       <div className="vs-wrap">
         <div className="vs-head" data-reveal="1">
           <div style={{ maxWidth: 680 }}>
-            <div className="vs-eyebrow">{grid ? "Videos" : "Watch Our Work"}</div>
-            <h2 id={grid ? "videos-h" : "watch-our-work-h"} className="vs-h2">{grid ? "Project videos" : "See our installations in real homes"}</h2>
-            <p className="vs-intro">{grid ? "Installs, client stories and product walkthroughs from our YouTube channel." : "Short videos of Miami Blinds shutters and shades in South Florida homes."}</p>
+            <div className="vs-eyebrow">{product ? "Videos" : grid ? "Videos" : "Watch Our Work"}</div>
+            <h2 id={product ? "product-videos-h" : grid ? "videos-h" : "watch-our-work-h"} className="vs-h2">{product ? `${product} in action.` : grid ? "Project videos" : "See our installations in real homes"}</h2>
+            <p className="vs-intro">{product ? `Short videos of our ${product.toLowerCase()} in South Florida homes.` : grid ? "Installs, client stories and product walkthroughs from our YouTube channel." : "Short videos of Miami Blinds shutters and shades in South Florida homes."}</p>
           </div>
         </div>
         {grid ? <Grid videos={videos} /> : <Featured videos={videos} />}

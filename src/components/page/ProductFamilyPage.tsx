@@ -9,6 +9,7 @@ import { PageFaq } from "./PageFaq";
 import { PageHero } from "./PageHero";
 import { RelatedLinks } from "./RelatedLinks";
 import { ProjectsSection, realProjectItems } from "./ProductSections";
+import { ProductVideos } from "../video/VideoSections";
 import { JsonLd, productServiceLd } from "@/lib/jsonld";
 import { CATALOG, CITIES_LINE, FAMILY, FAMILY_HERO, STEPS, type FamilyName } from "@/content/products";
 
@@ -70,6 +71,8 @@ export async function ProductFamilyPage({ name }: { name: FamilyName }) {
             : D.projects.map((p) => ({ city: p.city, room: p.room, caption: p.caption ?? "Placeholder caption: describe the room and the window." }))
         }
       />
+
+      <ProductVideos product={name} />
 
       <section aria-labelledby="how-h" className={home.blue} style={{ padding: "clamp(64px,8vw,112px) 0" }}>
         <div className={home.wrap}>
