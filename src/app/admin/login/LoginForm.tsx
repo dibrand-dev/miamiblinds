@@ -2,6 +2,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/browser";
 import { Icon } from "@/components/Icon";
@@ -60,6 +61,7 @@ export default function LoginForm() {
               </button>
             </div>
           </div>
+          <p className="sec" style={{ margin: "-4px 0 0", textAlign: "right" }}><Link href="/admin/forgot/">Forgot your password?</Link></p>
           <button type="submit" className="btn btn-primary btn-lg btn-block" disabled={busy} aria-busy={busy}>
             {busy && <span className="spin" aria-hidden="true" />}
             <span>{busy ? "Signing in…" : "Sign in"}</span>
