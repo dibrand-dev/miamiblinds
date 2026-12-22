@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useId, useState, type FormEvent } from "react";
 import { Icon } from "../Icon";
 import { Button } from "../ui/Button";
+import { useTurnstile } from "../ui/Turnstile";
 import { PHONE_DISPLAY, PHONE_TEL } from "@/config/site";
 import { PRODUCT_OPTIONS, validateContact, type ContactErrors, type ContactInput } from "@/lib/contact";
 import s from "./ContactSection.module.css";
@@ -33,6 +34,7 @@ export function ContactSection({
   const [errors, setErrors] = useState<ContactErrors>({});
   const [status, setStatus] = useState<Status>("idle");
   const [hp, setHp] = useState("");
+  const ts = useTurnstile();
 
   const set = (k: keyof ContactInput) => (val: string) => setV((x) => ({ ...x, [k]: val }));
 
@@ -44,15 +46,17 @@ export function ContactSection({
     if (Object.keys(errs).length > 0) return;
     setStatus("sending");
     try {
+      const turnstileToken = await ts.getToken();
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ ...v, website: hp }),
+        body: JSON.stringify({ ...v, website: hp, turnstileToken }),
       });
       if (res.ok) {
         setStatus("sent");
         return;
       }
+      ts.reset();
       if (res.status === 422) {
         const data = (await res.json().catch(() => null)) as { fields?: ContactErrors } | null;
         setErrors(data?.fields ?? {});
@@ -165,6 +169,7 @@ export function ContactSection({
                 </label>
               </div>
               <div className={s.full}>
+                {ts.widget}
                 <Button type="submit" size="lg" fullWidth disabled={status === "sending"}>
                   {status === "sending" ? "Sending…" : "Request My Free Consultation"}
                 </Button>

@@ -3,6 +3,7 @@
 import { useId, useState, type FormEvent } from "react";
 import { Icon } from "../Icon";
 import { Button } from "../ui/Button";
+import { useTurnstile } from "../ui/Turnstile";
 import { PHONE_DISPLAY, PHONE_TEL } from "@/config/site";
 import { AREAS } from "@/content/areas";
 import { CONTACT_PAGE_PRODUCTS, validateContact, type ContactErrors, type ContactInput } from "@/lib/contact";
@@ -18,6 +19,7 @@ export function ContactPageForm() {
   const [errors, setErrors] = useState<ContactErrors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [hp, setHp] = useState("");
+  const ts = useTurnstile();
   const set = (k: keyof ContactInput) => (val: string) => setV((x) => ({ ...x, [k]: val }));
 
   async function onSubmit(e: FormEvent) {
@@ -28,12 +30,14 @@ export function ContactPageForm() {
     if (Object.keys(errs).length > 0) return;
     setStatus("sending");
     try {
+      const turnstileToken = await ts.getToken();
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ ...v, product: v.product || "Not sure yet", website: hp }),
+        body: JSON.stringify({ ...v, product: v.product || "Not sure yet", website: hp, turnstileToken }),
       });
       if (res.ok) return setStatus("sent");
+      ts.reset();
       if (res.status === 422) {
         const data = (await res.json().catch(() => null)) as { fields?: ContactErrors } | null;
         setErrors(data?.fields ?? {});
@@ -110,6 +114,7 @@ export function ContactPageForm() {
             <label>Company<input type="text" name="website" tabIndex={-1} autoComplete="off" value={hp} onChange={(e) => setHp(e.target.value)} /></label>
           </div>
           <div className={f.full}>
+            {ts.widget}
             <Button type="submit" size="lg" fullWidth disabled={status === "sending"}>
               {status === "sending" ? "Sending…" : "Request My Free Consultation"}
             </Button>

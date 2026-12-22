@@ -10,6 +10,23 @@ const str = (x: unknown, max = 5000) => (typeof x === "string" ? x.trim().slice(
 const esc = (t: string) =>
   t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
+/** Cloudflare Turnstile. Off until TURNSTILE_SECRET_KEY is set; if Cloudflare itself is down, real visitors still get through. */
+async function humanOk(token: string, ip: string | null) {
+  const secret = process.env.TURNSTILE_SECRET_KEY;
+  if (!secret) return true;
+  if (!token) return false;
+  try {
+    const form = new URLSearchParams({ secret, response: token });
+    if (ip) form.set("remoteip", ip);
+    const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: form });
+    const data = (await res.json()) as { success?: boolean };
+    return data.success === true;
+  } catch (e) {
+    console.error("[contact] Turnstile check unavailable", e instanceof Error ? e.message : "unknown");
+    return true;
+  }
+}
+
 /**
  * Every request is stored in Supabase (when the service key is set) and emailed through Brevo.
  * The visitor sees success if at least one of the two worked; an honest error otherwise
@@ -25,6 +42,10 @@ export async function POST(req: Request) {
 
   // Honeypot: a hidden field real visitors never fill. Pretend success so bots move on.
   if (str(body.website)) return NextResponse.json({ ok: true });
+
+  if (!(await humanOk(str(body.turnstileToken, 4096), req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || null))) {
+    return NextResponse.json({ ok: false, error: "captcha" }, { status: 400 });
+  }
 
   const input: ContactInput = {
     name: str(body.name, 200),
