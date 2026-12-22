@@ -26,15 +26,14 @@ export default function ResetForm() {
     (async () => {
       const supabase = createClient();
       const url = new URL(window.location.href);
-      const code = url.searchParams.get("code");
-      if (code) {
-        const { error } = await supabase.auth.exchangeCodeForSession(code);
-        window.history.replaceState(null, "", url.pathname);
-        setPhase(error ? "invalid" : "ready");
-        return;
-      }
+      const hadCode = url.searchParams.has("code");
+      const failed = url.searchParams.has("error") || url.searchParams.has("error_code") || url.hash.includes("error");
+      // The browser client trades the code in the URL for a session on its own when it starts.
+      // getSession() waits for that to finish; trading the code again by hand would fail, the code works only once.
       const { data } = await supabase.auth.getSession();
-      setPhase(data.session ? "ready" : "invalid");
+      if (hadCode) window.history.replaceState(null, "", url.pathname);
+      // Only a session that came from a recovery link may set a password here without the current one.
+      setPhase(hadCode && !failed && data.session ? "ready" : "invalid");
     })();
   }, []);
 
