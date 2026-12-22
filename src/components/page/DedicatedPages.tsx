@@ -207,7 +207,7 @@ export async function MotorizedShadesPage() {
       name="Motorized Shades"
       h1="Custom Motorized Shades in South Florida"
       intro="Open, close and schedule every shade from a remote, your phone or your voice."
-      heroImage="/images/sample/motorized.png"
+      heroImage="/images/motorized-shades-hero.jpg"
       heroImageAlt="Motorized roller shades lowered over sliding glass doors with a waterfront view"
       projectsHref="/projects/motorized-shades/"
       answerHeading="What are motorized shades?"
