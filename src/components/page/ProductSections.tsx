@@ -153,7 +153,7 @@ export function ProjectsSection({
           View all projects <Icon name="arrow-right" size={16} />
         </Link>
       </div>
-      {SHOW_PLACEHOLDER_FLAGS && (
+      {SHOW_PLACEHOLDER_FLAGS && items.some((p) => !p.img || p.caption.startsWith("Placeholder")) && (
         <p style={{ margin: "0 0 24px" }}>
           <Flag>Placeholder: replace sample projects with real {product} installs</Flag>
         </p>
