@@ -20,7 +20,7 @@ export default function AdminShell({ email, newCount, children }: { email: strin
   const [menu, setMenu] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const key = keyOf(pathname);
-  const title = NAV.find((n) => n.key === key)?.label ?? "Dashboard";
+  const title = key === "account" ? "My account" : (NAV.find((n) => n.key === key)?.label ?? "Dashboard");
   const initials = email.slice(0, 2).toUpperCase();
   const name = email.split("@")[0] ?? email;
 
@@ -89,6 +89,7 @@ export default function AdminShell({ email, newCount, children }: { email: strin
                 <div className="menu-scrim" onClick={() => setMenu(false)} />
                 <div className="menu" role="menu" aria-label="Account">
                   <div className="menu-h"><div className="row-t">{name}</div><div className="sec">{email}</div></div>
+                  <Link href="/admin/account/" role="menuitem" className="menu-i" style={{ color: "inherit", textDecoration: "none" }} onClick={() => setMenu(false)}><Icon name="shield-check" size={18} />Change password</Link>
                   <button type="button" role="menuitem" className="menu-i menu-d" onClick={signOut}><Icon name="power" size={18} />Sign out</button>
                 </div>
               </>
