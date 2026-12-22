@@ -7,7 +7,7 @@ import { loadOffer } from "@/lib/content";
 import { SHOW_PLACEHOLDER_FLAGS } from "@/config/placeholders";
 import s from "./Home.module.css";
 
-const img = (n: string) => `/images/sample/${n}.png`;
+const img = (n: string) => (n.startsWith("/") ? n : `/images/sample/${n}.png`);
 
 function Flag({ children }: { children: string }) {
   return SHOW_PLACEHOLDER_FLAGS ? <span className={s.flag}>{children}</span> : null;
@@ -73,12 +73,12 @@ export async function Offer() {
   );
 }
 
-const COLLECTIONS = [
-  { title: "Plantation Shutters", text: "Timeless architecture for every window, with precise light control.", img: null, href: "/plantation-shutters/", alt: "" },
-  { title: "Roller Shades", text: "Clean lines that cut glare and heat while keeping your view.", img: "f10", href: "/roller-shades/", alt: "Sun screen roller shade half-lowered over a waterfront view" },
+const COLLECTIONS: { title: string; text: string; img: string | null; href: string; alt: string }[] = [
+  { title: "Plantation Shutters", text: "Timeless architecture for every window, with precise light control.", img: "/images/products/plantation-shutters-arched-window.jpg", href: "/plantation-shutters/", alt: "White plantation shutters fitted to an arched window and side panels in a living room" },
+  { title: "Roller Shades", text: "Clean lines that cut glare and heat while keeping your view.", img: "/images/products/roller-shades-bathroom-windows.jpg", href: "/roller-shades/", alt: "Light-filtering roller shades on two bathroom windows beside a freestanding tub" },
   { title: "Motorized Shades", text: "Light and privacy at the touch of a button, a phone or your voice.", img: "motorized", href: "/motorized-shades/", alt: "Motorized shades over sliding doors in a living room" },
-  { title: "Blinds", text: "Wood and faux-wood classics with easy, precise tilt control.", img: null, href: "/wood-faux-wood-blinds/", alt: "" },
-] as const;
+  { title: "Blinds", text: "Wood and faux-wood classics with easy, precise tilt control.", img: "/images/products/wood-blinds-arched-window-office.jpg", href: "/wood-faux-wood-blinds/", alt: "Wood blinds fitted to an arched window in a home office" },
+];
 
 export function Collections() {
   return (

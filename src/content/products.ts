@@ -2,16 +2,16 @@ import type { IconName } from "@/components/icon-paths";
 
 /** Names, URLs and one-line descriptions of the 10 product pages (same as Products.dc.html). */
 export const CATALOG = {
-  "Plantation Shutters": { href: "/plantation-shutters/", text: "Timeless architecture for every window, with precise light control.", img: null as string | null, alt: "" },
-  "Roller Shades": { href: "/roller-shades/", text: "Clean lines that cut glare and heat while keeping your view.", img: "f10", alt: "Sun screen roller shade half-lowered over a waterfront view" },
+  "Plantation Shutters": { href: "/plantation-shutters/", text: "Timeless architecture for every window, with precise light control.", img: "/images/products/plantation-shutters-arched-window.jpg" as string | null, alt: "White plantation shutters fitted to an arched window and side panels in a living room" },
+  "Roller Shades": { href: "/roller-shades/", text: "Clean lines that cut glare and heat while keeping your view.", img: "/images/products/roller-shades-bathroom-windows.jpg" as string | null, alt: "Light-filtering roller shades on two bathroom windows beside a freestanding tub" },
   "Motorized Shades": { href: "/motorized-shades/", text: "Light and privacy at the touch of a button, a phone or your voice.", img: "motorized", alt: "Motorized shades over sliding doors in a living room" },
-  "Zebra Shades": { href: "/zebra-shades/", text: "Alternating sheer and solid bands that you line up for the light and privacy you want.", img: null, alt: "" },
+  "Zebra Shades": { href: "/zebra-shades/", text: "Alternating sheer and solid bands that you line up for the light and privacy you want.", img: "/images/products/zebra-shades-living-room.jpg" as string | null, alt: "Gray zebra shades with alternating sheer and solid bands in a living room" },
   Silhouettes: { href: "/silhouettes/", text: "Soft fabric vanes between sheer layers that tilt to filter the light.", img: null, alt: "" },
   "Cellular Shades": { href: "/cellular-shades/", text: "Honeycomb-shaped fabric cells in a clean, soft look.", img: null, alt: "" },
-  "Roman Shades": { href: "/roman-shades/", text: "Soft fabric that folds into neat pleats as it rises.", img: null, alt: "" },
+  "Roman Shades": { href: "/roman-shades/", text: "Soft fabric that folds into neat pleats as it rises.", img: "/images/products/woven-roman-shades-dining-nook.jpg" as string | null, alt: "Woven natural Roman shades over corner windows in a dining nook with a pool view" },
   "Sliding Fabric Panels": { href: "/sliding-fabric-panels/", text: "Fabric panels that glide on a track across wide doors and windows.", img: null, alt: "" },
   "Vertical Blinds": { href: "/vertical-blinds/", text: "Vertical slats that tilt and slide across large openings.", img: null, alt: "" },
-  "Wood and Faux-Wood Blinds": { href: "/wood-faux-wood-blinds/", text: "Wood and faux-wood classics with easy, precise tilt control.", img: null, alt: "" },
+  "Wood and Faux-Wood Blinds": { href: "/wood-faux-wood-blinds/", text: "Wood and faux-wood classics with easy, precise tilt control.", img: "/images/products/wood-blinds-arched-window-office.jpg" as string | null, alt: "Wood blinds fitted to an arched window in a home office" },
 } as const;
 
 export type ProductName = keyof typeof CATALOG;
@@ -170,4 +170,10 @@ export const FAMILY: Record<FamilyName, Family> = {
     faq1Placeholder: false,
     related: ["Sliding Fabric Panels", "Roller Shades", "Wood and Faux-Wood Blinds"],
   },
+};
+
+/** Real hero photos for the product family pages that have one. The rest still show the placeholder. */
+export const FAMILY_HERO: Partial<Record<FamilyName, { src: string; alt: string }>> = {
+  "Zebra Shades": { src: "/images/products/zebra-shades-living-room.jpg", alt: "Gray zebra shades with alternating sheer and solid bands in a living room" },
+  "Roman Shades": { src: "/images/products/woven-roman-shades-dining-nook.jpg", alt: "Woven natural Roman shades over corner windows in a dining nook with a pool view" },
 };

@@ -11,7 +11,7 @@ import { PageHero } from "./PageHero";
 import { RelatedLinks } from "./RelatedLinks";
 import { JsonLd, productServiceLd } from "@/lib/jsonld";
 import { SHOW_PLACEHOLDER_FLAGS } from "@/config/placeholders";
-import { CATALOG, CITIES_LINE, FAMILY, STEPS, type FamilyName } from "@/content/products";
+import { CATALOG, CITIES_LINE, FAMILY, FAMILY_HERO, STEPS, type FamilyName } from "@/content/products";
 import s from "./Page.module.css";
 
 const PH = "Placeholder: to be confirmed by Miami Blinds.";
@@ -36,6 +36,8 @@ export async function ProductFamilyPage({ name }: { name: FamilyName }) {
         primary={{ label: "Book Free In-Home Consultation", href: "/contact/" }}
         secondary={{ label: "View Our Work", href: projectsHref }}
         imageLabel={`${name} photo`}
+        image={FAMILY_HERO[name]?.src}
+        imageAlt={FAMILY_HERO[name]?.alt}
       />
       <AnswerBox heading={`What are ${name}?`} text={D.answer.join(" ")} flag={D.flagNote} />
 

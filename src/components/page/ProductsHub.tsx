@@ -42,7 +42,7 @@ export function ProductsHub() {
                   <article className={s.hubCard}>
                     <div className={s.hubImg}>
                       {c.img ? (
-                        <Image src={`/images/sample/${c.img}.png`} alt={c.alt} fill sizes="(min-width: 1100px) 400px, 100vw" />
+                        <Image src={c.img.startsWith("/") ? c.img : `/images/sample/${c.img}.png`} alt={c.alt} fill sizes="(min-width: 1100px) 400px, 100vw" />
                       ) : (
                         <>
                           <div className={home.ph}>{n} photo</div>
