@@ -10,7 +10,9 @@ function anon() {
   return createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
 }
 
-export const mediaUrl = (path: string | null) => (path?.startsWith("https://") ? path : path ? `${SUPABASE_URL}/storage/v1/object/public/media/${path}` : null);
+/** Absolute https URLs and site-relative paths ("/images/...") are used as they are; anything else is a Supabase Storage path. */
+export const mediaUrl = (path: string | null) =>
+  path?.startsWith("https://") || path?.startsWith("/") ? path : path ? `${SUPABASE_URL}/storage/v1/object/public/media/${path}` : null;
 
 export type PublicTestimonial = { name: string; quote: string; photo: string | null; source: string; city: string | null };
 
@@ -45,6 +47,7 @@ export type PublicProject = {
   city: string;
   ratio: string;
   caption: string;
+  short: string;
   alt: string;
   featured: boolean;
 };
@@ -67,6 +70,7 @@ export const getProjects = unstable_cache(
       city: r.city,
       ratio: r.ratio || "4 / 3",
       caption: r.description || r.caption || r.title,
+      short: r.caption || r.title,
       alt: r.image_alt || `${r.product} in ${r.city}`,
       featured: r.featured,
     }));
@@ -79,6 +83,12 @@ export const getProjects = unstable_cache(
 export async function loadProjects(): Promise<Project[]> {
   const real = await getProjects();
   return real.length > 0 ? real : PROJECTS;
+}
+
+/** Real published projects of one product (no sample fallback). Featured first, then the admin order. */
+export async function loadProjectsFor(product: string): Promise<PublicProject[]> {
+  const list = (await getProjects()).filter((p) => p.product === product);
+  return [...list.filter((p) => p.featured), ...list.filter((p) => !p.featured)];
 }
 
 export type PublicFaq = { page: string; q: string; a: string };

@@ -8,6 +8,7 @@ import {
   IconGrid,
   PH,
   ProjectsSection,
+  realProjectItems,
   SplitHead,
   StepsSection,
   SwatchGrid,
@@ -38,14 +39,15 @@ const REPAIR_FAQ: FaqItem = {
 
 /* ------------------------------------------------------------------ Plantation Shutters */
 
-export function PlantationShuttersPage() {
+export async function PlantationShuttersPage() {
   const benefits: IconItem[] = [
     { icon: "sun", title: "Precise light control", text: "Tilt the louvers to cut glare or let the light in." },
     { icon: "eye-off", title: "Privacy when you want it", text: "Go from open to private with a single adjustment." },
     { icon: "gem", title: "A timeless look", text: "Timeless architecture for every window." },
     { icon: "shield-check", title: "Built for South Florida living", text: "Quality materials built for South Florida living." },
   ];
-  const projects: ProjectItem[] = [
+  const real = await realProjectItems("Plantation Shutters");
+  const sample: ProjectItem[] = [
     { city: "Coral Springs", room: "Living Rooms", caption: "Classic white shutters for a sunny family room." },
     ...["Coral Gables", "Boca Raton", "Weston", "Aventura", "Delray Beach"].map((city) => ({
       city,
@@ -84,7 +86,7 @@ export function PlantationShuttersPage() {
         />
         <IconGrid items={benefits} />
       </Band>
-      <ProjectsSection product="Plantation Shutters" allHref="/projects/" items={projects} />
+      <ProjectsSection product="Plantation Shutters" allHref="/projects/plantation-shutters/" items={real.length ? real : sample} />
       <StepsSection />
     </DedicatedPage>
   );
@@ -103,7 +105,8 @@ const ROLLER_FABRICS: Swatch[] = [
   { name: "Coal Reef", kicker: "Blackout", sub: "Charcoal", tone: "#3C3F44", pattern: "none" },
 ];
 
-export function RollerShadesPage() {
+export async function RollerShadesPage() {
+  const real = await realProjectItems("Roller Shades");
   const levels = [
     { icon: "sun", title: "Sheer", text: "Soft daylight comes through while the fabric cuts glare and keeps your view.", flag: true },
     { icon: "eye", title: "Light filtering", text: "Daylight is softened and you get more privacy, without darkening the room.", flag: true },
@@ -179,13 +182,14 @@ export function RollerShadesPage() {
         />
         <IconGrid items={rooms} />
       </Band>
+      {real.length > 0 && <ProjectsSection product="Roller Shades" allHref="/projects/roller-shades/" items={real} />}
     </DedicatedPage>
   );
 }
 
 /* ------------------------------------------------------------------ Motorized Shades */
 
-export function MotorizedShadesPage() {
+export async function MotorizedShadesPage() {
   const controls = [
     { icon: "power", title: "Remote", text: "Open or close your shades at the touch of a button." },
     { icon: "smartphone", title: "Phone", text: "Control every shade from your phone." },
@@ -199,7 +203,8 @@ export function MotorizedShadesPage() {
     { icon: "eye", title: "Glare Control", text: "Comfortable screens and a clear view, all day." },
   ];
   const I = "/images/sample/";
-  const projects: ProjectItem[] = [
+  const real = await realProjectItems("Motorized Shades");
+  const sample: ProjectItem[] = [
     { img: `${I}living-b.png`, room: "Living Rooms", city: "Fort Lauderdale", caption: "Floor-to-ceiling sun screens frame the water without the glare." },
     { img: `${I}bath-b.png`, room: "Bathrooms", city: "Boca Raton", caption: "Privacy on demand for a spa-like bath." },
     { img: `${I}bed-a.png`, room: "Bedrooms", city: "Miami Beach", caption: "One touch from bright to private." },
@@ -250,7 +255,7 @@ export function MotorizedShadesPage() {
         />
         <IconGrid items={benefits} />
       </Band>
-      <ProjectsSection product="Motorized Shades" allHref="/projects/motorized-shades/" items={projects} />
+      <ProjectsSection product="Motorized Shades" allHref="/projects/motorized-shades/" items={real.length ? real : sample} />
     </DedicatedPage>
   );
 }
@@ -266,7 +271,8 @@ const FINISHES: Swatch[] = [
   { name: "Dark Walnut", kicker: "Faux wood", sub: "Slat size to be confirmed", tone: "#5C4433", pattern: "slats" },
 ];
 
-export function WoodBlindsPage() {
+export async function WoodBlindsPage() {
+  const real = await realProjectItems("Wood and Faux-Wood Blinds");
   const compare = [
     { id: "cmp-wood", title: "Real wood", points: ["A natural grain and a warm, classic look.", "A good fit for dry, interior rooms.", "Slats tilt for precise control of light and privacy.", "Made to the exact size of your window."] },
     { id: "cmp-faux", title: "Faux wood", points: ["A wood look in a material made for everyday use.", "A practical choice for rooms with more humidity, like kitchens.", "Slats tilt for precise control of light and privacy.", "Made to the exact size of your window."] },
@@ -343,6 +349,7 @@ export function WoodBlindsPage() {
         />
         <IconGrid items={rooms} />
       </Band>
+      {real.length > 0 && <ProjectsSection product="Wood and Faux-Wood Blinds" allHref="/projects/wood-faux-wood-blinds/" items={real} />}
     </DedicatedPage>
   );
 }

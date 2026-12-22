@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Icon } from "../Icon";
 import { ContactSection } from "../home/ContactSection";
 import { Motion } from "../home/Motion";
@@ -9,16 +8,16 @@ import type { FaqItem } from "./Faq";
 import { PageFaq } from "./PageFaq";
 import { PageHero } from "./PageHero";
 import { RelatedLinks } from "./RelatedLinks";
+import { ProjectsSection, realProjectItems } from "./ProductSections";
 import { JsonLd, productServiceLd } from "@/lib/jsonld";
-import { SHOW_PLACEHOLDER_FLAGS } from "@/config/placeholders";
 import { CATALOG, CITIES_LINE, FAMILY, FAMILY_HERO, STEPS, type FamilyName } from "@/content/products";
-import s from "./Page.module.css";
 
 const PH = "Placeholder: to be confirmed by Miami Blinds.";
 
 export async function ProductFamilyPage({ name }: { name: FamilyName }) {
   const D = FAMILY[name];
   const projectsHref = `/projects/${D.slug}/`;
+  const real = await realProjectItems(name);
   const faq: FaqItem[] = [
     { q: `What are ${name}?`, a: D.answer[0] as string, placeholder: D.faq1Placeholder },
     { q: `Who are ${name} best for?`, a: `${D.who} ${PH} If you are not sure, we bring samples to your free in-home consultation so you can see them in your own light.`, placeholder: true },
@@ -62,48 +61,15 @@ export async function ProductFamilyPage({ name }: { name: FamilyName }) {
         </div>
       </section>
 
-      <section aria-labelledby="proj-h" style={{ padding: "clamp(64px,8vw,112px) 0", background: "#fff" }}>
-        <div className={home.wrap}>
-          <div data-reveal="1" className={home.head} style={{ marginBottom: "clamp(36px,4vw,56px)" }}>
-            <div style={{ maxWidth: 640 }}>
-              <div className={home.eyebrow}>Our work</div>
-              <h2 id="proj-h" className={home.h2}>{name} projects.</h2>
-            </div>
-            <Link href={projectsHref} className={home.link} style={{ borderBottom: "1px solid var(--brand-primary)" }}>
-              View all projects <Icon name="arrow-right" size={16} />
-            </Link>
-          </div>
-          {SHOW_PLACEHOLDER_FLAGS && (
-            <p style={{ margin: "0 0 24px" }}>
-              <span className={home.flag}>Placeholder: replace sample projects with real {name} installs</span>
-            </p>
-          )}
-          <ul className={s.projGrid}>
-            {D.projects.map((p) => (
-              <li key={p.city} data-reveal="1">
-                <article className={s.projCard}>
-                  <div
-                    role="img"
-                    aria-label={`${name} in a ${p.room.toLowerCase().replace(/s$/, "")} in ${p.city} (placeholder photo)`}
-                    className={s.projImg}
-                  >
-                    <div className={home.ph}>{name} photo</div>
-                  </div>
-                  <div className={s.projBody}>
-                    <div className={s.projMeta}>{p.city} · {name}</div>
-                    <h3 className={s.projH}>{p.caption ?? "Placeholder caption: describe the room and the window."}</h3>
-                    {SHOW_PLACEHOLDER_FLAGS && (
-                      <p style={{ margin: 0 }}>
-                        <span className={home.flag}>{p.caption ? "Placeholder photo" : "Placeholder photo and caption"}</span>
-                      </p>
-                    )}
-                  </div>
-                </article>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <ProjectsSection
+        product={name}
+        allHref={projectsHref}
+        items={
+          real.length
+            ? real
+            : D.projects.map((p) => ({ city: p.city, room: p.room, caption: p.caption ?? "Placeholder caption: describe the room and the window." }))
+        }
+      />
 
       <section aria-labelledby="how-h" className={home.blue} style={{ padding: "clamp(64px,8vw,112px) 0" }}>
         <div className={home.wrap}>

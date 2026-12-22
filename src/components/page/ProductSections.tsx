@@ -17,6 +17,7 @@ import { PageHero } from "./PageHero";
 import { RelatedLinks, type RelatedItem } from "./RelatedLinks";
 import { SHOW_PLACEHOLDER_FLAGS } from "@/config/placeholders";
 import { STEPS } from "@/content/products";
+import { loadProjectsFor } from "@/lib/content";
 import s from "./Page.module.css";
 
 export const PH = "Placeholder: to be confirmed by Miami Blinds.";
@@ -119,7 +120,16 @@ export function SwatchGrid({ items, label }: { items: Swatch[]; label: string })
   );
 }
 
-export type ProjectItem = { city: string; caption: string; room: string; img?: string };
+export type ProjectItem = { city: string; caption: string; room: string; img?: string; alt?: string };
+
+/** Published projects of a product, ready for ProjectsSection. Empty until the first real one is published. */
+export async function realProjectItems(product: string, limit = 6): Promise<ProjectItem[]> {
+  const list = await loadProjectsFor(product);
+  return list
+    .filter((p) => p.imgUrl)
+    .slice(0, limit)
+    .map((p) => ({ city: p.city, room: p.room, caption: p.short, img: p.imgUrl as string, alt: p.alt }));
+}
 
 export function ProjectsSection({
   product,
@@ -149,14 +159,14 @@ export function ProjectsSection({
         </p>
       )}
       <ul className={s.projGrid}>
-        {items.map((p) => {
+        {items.map((p, i) => {
           const placeholder = p.caption.startsWith("Placeholder");
           return (
-            <li key={p.city} data-reveal="1">
+            <li key={`${p.city}-${i}`} data-reveal="1">
               <article className={s.projCard}>
                 <div
                   role="img"
-                  aria-label={`${product} in a ${p.room.toLowerCase().replace(/s$/, "")} in ${p.city}${p.img ? "" : " (placeholder photo)"}`}
+                  aria-label={p.alt ?? `${product} in a ${p.room.toLowerCase().replace(/s$/, "")} in ${p.city}${p.img ? "" : " (placeholder photo)"}`}
                   className={s.projImg}
                 >
                   {p.img ? (
