@@ -42,7 +42,18 @@ export function businessLd(hours: { label: string; opens: string | null; closes:
     telephone: PHONE_SCHEMA,
     email: EMAIL,
     address: { "@type": "PostalAddress", addressLocality: "Coral Springs", addressRegion: "FL", addressCountry: "US" },
-    areaServed: [{ "@type": "City", name: "Coral Springs" }, ...AREAS.map(county)],
+    areaServed: [
+      ...AREAS.map((a) => ({ ...county(a), containsPlace: a.cities.map((c) => ({ "@type": "City", name: c })) })),
+    ],
+    knowsAbout: ["Plantation shutters", "Roller shades", "Motorized shades", "Zebra shades", "Cellular shades", "Roman shades", "Wood and faux-wood blinds"],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Custom shutters, shades and blinds",
+      itemListElement: PRODUCT_PAGES.map((p) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: p.name, url: `${SITE_URL}/${p.slug}/` },
+      })),
+    },
     openingHoursSpecification: hours.filter((h) => h.opens && h.closes).map((h) => ({
       "@type": "OpeningHoursSpecification",
       dayOfWeek: DAY_SETS[h.label] ?? [h.label],
