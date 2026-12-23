@@ -56,7 +56,7 @@ export const PROJECTS: Project[] = [
 ];
 
 export const PAIRS = [
-  { title: "Waterfront living room", city: "Fort Lauderdale", text: "Sheer sun screen shades soften the glare while keeping the water view.", room: "living room" },
+  { title: "Waterfront living room", city: "Fort Lauderdale", text: "Sheer sun screen shades soften the glare while keeping the water view.", room: "living room", photo: { src: "/images/waterfront-living-room-fort-lauderdale.jpg", alt: "Waterfront living room in Fort Lauderdale with sheer sun screen roller shades over sliding glass doors" } },
   { title: "Primary bedroom", city: "Coral Gables", text: "Soft morning light in a calm primary suite.", room: "bedroom" },
   { title: "Sunny family room", city: "Coral Springs", text: "Classic white shutters for a sunny family room.", room: "family room" },
 ];

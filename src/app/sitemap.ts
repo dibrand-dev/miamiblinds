@@ -9,5 +9,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...PRODUCT_PAGES.map((p) => `/projects/${p.slug}/`),
     ...ROOMS.map((r) => `/projects/${r.slug}/`),
   ];
-  return paths.map((path) => ({ url: absoluteUrl(path) }));
+  const lastModified = new Date();
+  return paths.map((path) => ({ url: absoluteUrl(path), lastModified }));
 }

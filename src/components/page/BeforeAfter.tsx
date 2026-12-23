@@ -1,12 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { Icon } from "../Icon";
 import { SHOW_PLACEHOLDER_FLAGS } from "@/config/placeholders";
 import home from "../home/Home.module.css";
 import s from "./Page.module.css";
 
-type Pair = { title: string; city: string; text: string; room: string };
+type Pair = { title: string; city: string; text: string; room: string; photo?: { src: string; alt: string } };
 
 export function BeforeAfter({ pairs }: { pairs: Pair[] }) {
   const [vals, setVals] = useState<number[]>(() => pairs.map(() => 50));
@@ -17,6 +18,11 @@ export function BeforeAfter({ pairs }: { pairs: Pair[] }) {
           const v = vals[i] ?? 50;
           return (
             <article key={b.title} className={s.baItem}>
+              {b.photo ? (
+                <div className={s.baBox}>
+                  <Image src={b.photo.src} alt={b.photo.alt} fill sizes="(min-width: 900px) 600px, 100vw" style={{ objectFit: "cover" }} />
+                </div>
+              ) : (
               <div className={s.baBox}>
                 <div role="img" aria-label={`Before: placeholder photo of the ${b.room} windows in ${b.city}`} style={{ position: "absolute", inset: 0 }}>
                   <div className={home.ph}>Before photo</div>
@@ -45,6 +51,7 @@ export function BeforeAfter({ pairs }: { pairs: Pair[] }) {
                   aria-label={`Compare before and after: ${b.title}`}
                 />
               </div>
+              )}
               <div className={s.projBody} style={{ paddingTop: 16 }}>
                 <div className={s.baCity}>{b.city}</div>
                 <h3 className={s.baH}>{b.title}</h3>

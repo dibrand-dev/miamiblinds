@@ -3,6 +3,9 @@ import { SITE_INDEXABLE, SITE_NAME } from "@/config/site";
 import { findRoute, type RouteDef } from "@/config/routes";
 import { getSeoRows } from "@/lib/content";
 
+/** Default social/AI preview image (1200x630). Absolute against metadataBase at render time. */
+export const OG_IMAGE = { url: "/images/og-default.jpg", width: 1200, height: 630, alt: "Custom shades and shutters in a bright South Florida home | Miami Blinds" };
+
 export function robotsFor(indexable: boolean): Metadata["robots"] {
   // Global switch: nothing is indexable until the cutover.
   const allowed = SITE_INDEXABLE && indexable;
@@ -27,6 +30,13 @@ export function metadataFor(route: RouteDef): Metadata {
       url: route.path,
       title: route.skipTitleTemplate ? route.title : `${route.title} | ${SITE_NAME}`,
       description: route.description,
+      images: [OG_IMAGE],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: route.skipTitleTemplate ? route.title : `${route.title} | ${SITE_NAME}`,
+      description: route.description,
+      images: [OG_IMAGE.url],
     },
   };
 }
