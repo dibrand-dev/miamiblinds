@@ -55,5 +55,5 @@ export const GOOGLE_RATING: { value: number; count: number } | null = { value: 4
 
 export const DIBRAND_CREDIT = {
   label: "Website by Dibrand",
-  href: "https://www.dibrand.co",
+  href: "https://www.dibrand.co/",
 } as const;
