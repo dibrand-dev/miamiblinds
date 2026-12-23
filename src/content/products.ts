@@ -6,7 +6,7 @@ export const CATALOG = {
   "Roller Shades": { href: "/roller-shades/", text: "Clean lines that cut glare and heat while keeping your view.", img: "/images/products/roller-shades-bathroom-windows.jpg" as string | null, alt: "Light-filtering roller shades on two bathroom windows beside a freestanding tub" },
   "Motorized Shades": { href: "/motorized-shades/", text: "Light and privacy at the touch of a button, a phone or your voice.", img: "/images/products/motorized-shades-sliding-doors-waterfront.jpg" as string | null, alt: "Sheer motorized shades over sliding glass doors in a living room with a waterfront view" },
   "Zebra Shades": { href: "/zebra-shades/", text: "Alternating sheer and solid bands that you line up for the light and privacy you want.", img: "/images/products/zebra-shades-living-room.jpg" as string | null, alt: "Gray zebra shades with alternating sheer and solid bands in a living room" },
-  "Cellular Shades": { href: "/cellular-shades/", text: "Honeycomb-shaped fabric cells in a clean, soft look.", img: null, alt: "" },
+  "Cellular Shades": { href: "/cellular-shades/", text: "Honeycomb-shaped fabric cells in a clean, soft look.", img: "/images/products/cellular-shades-window-seat.jpg" as string | null, alt: "White cellular shades on corner windows next to a window seat with striped pillows" },
   "Roman Shades": { href: "/roman-shades/", text: "Soft fabric that folds into neat pleats as it rises.", img: "/images/products/woven-roman-shades-dining-nook.jpg" as string | null, alt: "Woven natural Roman shades over corner windows in a dining nook with a pool view" },
   "Wood and Faux-Wood Blinds": { href: "/wood-faux-wood-blinds/", text: "Wood and faux-wood classics with easy, precise tilt control.", img: "/images/products/wood-blinds-arched-window-office.jpg" as string | null, alt: "Wood blinds fitted to an arched window in a home office" },
 } as const;
@@ -113,5 +113,6 @@ export const FAMILY: Record<FamilyName, Family> = {
 /** Real hero photos for the product family pages that have one. The rest still show the placeholder. */
 export const FAMILY_HERO: Partial<Record<FamilyName, { src: string; alt: string }>> = {
   "Zebra Shades": { src: "/images/products/zebra-shades-living-room.jpg", alt: "Gray zebra shades with alternating sheer and solid bands in a living room" },
+  "Cellular Shades": { src: "/images/products/cellular-shades-window-seat.jpg", alt: "White cellular shades on corner windows next to a window seat with striped pillows" },
   "Roman Shades": { src: "/images/products/woven-roman-shades-dining-nook.jpg", alt: "Woven natural Roman shades over corner windows in a dining nook with a pool view" },
 };
