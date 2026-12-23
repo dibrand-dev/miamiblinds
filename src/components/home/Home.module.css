@@ -1129,6 +1129,14 @@
   gap: 40px 32px;
   align-content: start;
 }
+@media (min-width: 900px) {
+  .areasGrid {
+    grid-template-columns: minmax(260px, 0.8fr) minmax(0, 2fr);
+  }
+  .counties {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
 .countyH {
   margin: 0 0 18px;
   padding-bottom: 14px;
