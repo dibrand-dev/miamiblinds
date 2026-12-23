@@ -55,6 +55,8 @@ export function AboutPage() {
         intro="Style and service for every budget."
         primary={{ label: "Book Free In-Home Consultation", href: "/contact/" }}
         secondary={{ label: "View Our Work", href: "/projects/" }}
+        image="/images/projects/plantation-shutters-tv-wall-shutters-plant-living-room.jpg"
+        imageAlt="Plantation shutters on two windows flanking a TV wall in a bright living room"
         imageLabel="About photo"
       />
 
