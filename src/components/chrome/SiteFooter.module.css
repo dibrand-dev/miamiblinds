@@ -131,6 +131,13 @@
   gap: 12px;
   font-size: 14px;
   color: var(--mb-blue-100);
+  padding-right: 84px; /* keeps the floating WhatsApp button off the credit link */
+}
+@media (max-width: 767px) {
+  .bottom {
+    padding-right: 0;
+    padding-bottom: 72px;
+  }
 }
 .credit {
   color: var(--mb-blue-100);

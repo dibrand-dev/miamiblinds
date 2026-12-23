@@ -6,6 +6,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
+  pointer-events: none; /* the wrapper includes the hidden tooltip area: only the button may catch clicks */
 }
 @media (min-width: 768px) {
   .wrap {
@@ -34,6 +35,7 @@
   transform: none;
 }
 .btn {
+  pointer-events: auto;
   position: relative;
   width: 60px;
   height: 60px;
