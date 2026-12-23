@@ -35,11 +35,13 @@ export function Analytics() {
   );
 }
 
-/** Fires the form-submission event on the thank-you page. */
+/** Fires the form-submission events on the thank-you page. */
 export function LeadEvent() {
   useEffect(() => {
     if (!GA_ID) return;
     send("generate_lead");
+    // Same event name the previous site used, already marked as a key event in the Miami Blinds property.
+    send("consulta_por_formulario");
     if (ADS_ID && ADS_LABEL) send("conversion", { send_to: `${ADS_ID}/${ADS_LABEL}` });
   }, []);
   return null;
