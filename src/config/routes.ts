@@ -47,17 +47,32 @@ const PRODUCT_COPY: Record<string, { title: string; description: string }> = {
   "plantation-shutters": {
     title: "Custom Plantation Shutters in South Florida",
     description:
-      "Custom plantation shutters for homes in Miami-Dade, Broward and Palm Beach. Free in-home consultation, precise measuring and installation by our own team.",
+      "Custom plantation shutters for Miami-Dade, Broward and Palm Beach homes. Free in-home consultation, precise measuring and installation by our team.",
   },
   "roller-shades": {
-    title: "Roller Shades in South Florida",
+    title: "Custom Roller Shades in South Florida",
     description:
-      "Custom roller shades for homes in Miami-Dade, Broward and Palm Beach. Choose sheer, light-filtering or blackout fabrics, manual or motorized, installed by our own team.",
+      "Custom roller shades for Miami-Dade, Broward and Palm Beach homes. Sheer, light-filtering or blackout fabrics, manual or motorized, installed by our team.",
+  },
+  "zebra-shades": {
+    title: "Custom Zebra Shades in South Florida",
+    description:
+      "Custom zebra shades with alternating sheer and solid bands for homes in Miami-Dade, Broward and Palm Beach. Free in-home consultation and installation.",
+  },
+  "cellular-shades": {
+    title: "Custom Cellular Shades in South Florida",
+    description:
+      "Custom cellular (honeycomb) shades for homes in Miami-Dade, Broward and Palm Beach. Soft, clean look, measured and installed by our own team.",
+  },
+  "roman-shades": {
+    title: "Custom Roman Shades in South Florida",
+    description:
+      "Custom Roman shades in soft and woven fabrics for homes in Miami-Dade, Broward and Palm Beach. Free in-home consultation and expert installation.",
   },
   "motorized-shades": {
     title: "Custom Motorized Shades in South Florida",
     description:
-      "Custom motorized shades for homes in Miami-Dade, Broward and Palm Beach. Open, close and schedule from a remote, your phone or your voice, with installation by our own team.",
+      "Custom motorized shades for Miami-Dade, Broward and Palm Beach homes. Control them by remote, phone or voice, installed by our own team.",
   },
   "wood-faux-wood-blinds": {
     title: "Wood and Faux-Wood Blinds in South Florida",
@@ -94,7 +109,7 @@ export const STATIC_ROUTES: RouteDef[] = [
     name: "Home",
     title: "Miami Blinds | Custom Shutters & Shades in South Florida",
     description:
-      "Custom plantation shutters, roller shades, motorized shades and blinds in Miami-Dade, Broward and Palm Beach counties.",
+      "Custom plantation shutters, roller, zebra and motorized shades, and blinds in Miami-Dade, Broward and Palm Beach. Free in-home consultation.",
     indexable: true,
     skipTitleTemplate: true,
   },
@@ -112,7 +127,7 @@ export const STATIC_ROUTES: RouteDef[] = [
     name: "Projects",
     title: "Our Work: Window Treatment Projects Across South Florida",
     description:
-      "Browse window treatment projects by room and product across Miami-Dade, Broward and Palm Beach. Plantation shutters, shades and blinds installed by Miami Blinds.",
+      "Browse window treatment projects by room and product across Miami-Dade, Broward and Palm Beach, installed by Miami Blinds.",
     indexable: true,
   },
   {
@@ -120,7 +135,7 @@ export const STATIC_ROUTES: RouteDef[] = [
     name: "About",
     title: "About Us",
     description:
-      "Miami Blinds designs, measures and installs custom shutters, shades and blinds in Miami-Dade, Broward and Palm Beach. Free in-home consultation, installed by our own team.",
+      "Miami Blinds measures, makes and installs custom shutters, shades and blinds in Miami-Dade, Broward and Palm Beach. Meet the team behind the work.",
     indexable: true,
   },
   {
