@@ -2,7 +2,7 @@
 
 import Script from "next/script";
 import { useEffect } from "react";
-import { GA_ID } from "@/config/site";
+import { ADS_ID, ADS_LABEL, GA_ID } from "@/config/site";
 
 type Gtag = (...args: unknown[]) => void;
 const send = (name: string, params?: Record<string, unknown>) => {
@@ -29,7 +29,7 @@ export function Analytics() {
     <>
       <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
       <Script id="ga4" strategy="afterInteractive">
-        {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','${GA_ID}');`}
+        {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','${GA_ID}');${ADS_ID ? `gtag('config','${ADS_ID}');` : ""}`}
       </Script>
     </>
   );
@@ -38,7 +38,9 @@ export function Analytics() {
 /** Fires the form-submission event on the thank-you page. */
 export function LeadEvent() {
   useEffect(() => {
-    if (GA_ID) send("generate_lead");
+    if (!GA_ID) return;
+    send("generate_lead");
+    if (ADS_ID && ADS_LABEL) send("conversion", { send_to: `${ADS_ID}/${ADS_LABEL}` });
   }, []);
   return null;
 }

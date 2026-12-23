@@ -19,6 +19,13 @@ export const SITE_INDEXABLE = process.env.SITE_INDEXABLE === "true";
  */
 export const GA_ID = SITE_INDEXABLE ? (process.env.NEXT_PUBLIC_GA_ID ?? "G-H2MFPK7CCW") : "";
 
+/**
+ * Google Ads conversion for the contact form (inherited from the previous site; unverified until a campaign runs).
+ * Ready to use: it only counts when Google Ads has campaigns. To turn it off set NEXT_PUBLIC_ADS_ID to an empty value.
+ */
+export const ADS_ID = SITE_INDEXABLE ? (process.env.NEXT_PUBLIC_ADS_ID ?? "AW-784459581") : "";
+export const ADS_LABEL = process.env.NEXT_PUBLIC_ADS_LABEL ?? "Xw5lCMm774sBEL3Oh_YC";
+
 export const PHONE_DISPLAY = "(954) 675-5396";
 export const PHONE_TEL = "tel:+19546755396";
 export const PHONE_SCHEMA = "+1-954-675-5396";
