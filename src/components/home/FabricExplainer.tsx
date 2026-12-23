@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useId, useRef, useState, type KeyboardEvent } from "react";
+import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { Icon } from "../Icon";
 import type { Fabric } from "@/lib/content";
 import s from "./Home.module.css";
@@ -22,7 +22,7 @@ function Meter({ label, n }: { label: string; n: number }) {
   );
 }
 
-export function FabricExplainerView({ fabrics: FABRICS }: { fabrics: Fabric[] }) {
+export function FabricExplainerView({ fabrics: FABRICS, children }: { fabrics: Fabric[]; children?: ReactNode }) {
   const [i, setI] = useState(1);
   const f = FABRICS[i] ?? FABRICS[0]!;
   const base = useId();
@@ -118,6 +118,7 @@ export function FabricExplainerView({ fabrics: FABRICS }: { fabrics: Fabric[] })
             </ul>
           </div>
         </div>
+        {children}
       </div>
     </section>
   );

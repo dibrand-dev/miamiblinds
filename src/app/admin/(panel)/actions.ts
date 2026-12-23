@@ -50,7 +50,7 @@ async function storeImage(supabase: Awaited<ReturnType<typeof createClient>>, fo
   return null;
 }
 
-function refresh(tag: "testimonials" | "projects" | "faqs" | "offer" | "fabrics" | "hours" | "seo" | "videos") {
+function refresh(tag: "testimonials" | "projects" | "faqs" | "offer" | "fabrics" | "hours" | "seo" | "videos" | "fabricColors") {
   revalidateTag(tag, "max");
   revalidatePath("/admin/", "layout");
 }
@@ -292,6 +292,35 @@ export async function saveFabric(formData: FormData): Promise<Result> {
   const { error } = await supabase.from("fabrics").upsert(row);
   if (error) return { ok: false, error: "Couldn't save the fabric" };
   refresh("fabrics");
+  return { ok: true };
+}
+
+/* ---------------- Fabric colors ---------------- */
+export async function saveFabricColor(formData: FormData): Promise<Result> {
+  const supabase = await guard();
+  const id = clean(formData.get("id"), 40);
+  const collection = clean(formData.get("collection"), 20);
+  const type = clean(formData.get("type"), 2);
+  const name = clean(formData.get("name"), 60);
+  const hex = clean(formData.get("hex"), 7).toUpperCase();
+  const order = Math.min(999, Math.max(0, Math.round(Number(formData.get("order")) || 0)));
+  if (!["Mist", "Breeze", "Haze"].includes(collection)) return { ok: false, error: "Choose a collection" };
+  if (!["LF", "BO"].includes(type)) return { ok: false, error: "Choose light filtering or blackout" };
+  if (!name) return { ok: false, error: "Enter the fabric name" };
+  if (!/^#[0-9A-F]{6}$/.test(hex)) return { ok: false, error: "Enter a color like #D1CEC1" };
+  const row: Record<string, unknown> = { collection, type, name, hex, sort_order: order };
+  if (id) row.id = id;
+  const { error } = await supabase.from("fabric_colors").upsert(row);
+  if (error) return { ok: false, error: "Couldn't save the color" };
+  refresh("fabricColors");
+  return { ok: true };
+}
+
+export async function deleteFabricColor(id: string): Promise<Result> {
+  const supabase = await guard();
+  const { error } = await supabase.from("fabric_colors").delete().eq("id", id);
+  if (error) return { ok: false, error: "Couldn't delete the color" };
+  refresh("fabricColors");
   return { ok: true };
 }
 

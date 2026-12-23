@@ -8,6 +8,7 @@ export const NAV: { key: string; label: string; icon: IconName; cap?: string }[]
   { key: "videos", label: "Videos", icon: "youtube" },
   { key: "offer", label: "Featured offer", icon: "gem" },
   { key: "fabrics", label: "Roller Shade fabrics", icon: "sun" },
+  { key: "colors", label: "Fabric colors", icon: "sun" },
   { key: "faqs", label: "FAQs", icon: "message-circle" },
   { key: "contact", label: "Contact and areas", icon: "map-pin" },
   { key: "seo", label: "SEO metadata", icon: "eye" },

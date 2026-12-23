@@ -1,4 +1,5 @@
 import home from "../home/Home.module.css";
+import { FabricColors } from "../home/FabricColors";
 import {
   Band,
   BoxGrid,
@@ -150,6 +151,7 @@ export async function RollerShadesPage() {
         {SHOW_PLACEHOLDER_FLAGS && <p style={{ margin: "0 0 24px" }}><Flag>Sample data</Flag></p>}
         <SwatchGrid items={ROLLER_FABRICS} label="swatch" />
       </Band>
+      <FabricColors layout="section" />
       <Band id="mot-h">
         <div data-reveal="1" className={home.head}>
           <div style={{ maxWidth: 640 }}>

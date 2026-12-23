@@ -166,6 +166,36 @@ export async function loadFabrics(): Promise<Fabric[]> {
   });
 }
 
+export type FabricColor = { collection: string; name: string; hex: string; type: "LF" | "BO"; order: number };
+
+export const getFabricColorRows = unstable_cache(
+  async () => {
+    if (!SUPABASE_CONFIGURED) return [];
+    const { data, error } = await anon().from("fabric_colors").select("collection,name,hex,type,sort_order").order("sort_order", { ascending: true });
+    return error || !data ? [] : data;
+  },
+  ["public-fabric-colors"],
+  { tags: ["fabricColors"], revalidate: 3600 },
+);
+
+const COLOR_COLLECTIONS = ["Mist", "Breeze", "Haze"];
+const COLOR_TYPES = { LF: "Light filtering", BO: "Blackout" } as const;
+
+/** Swatch groups by collection and type, in a fixed collection order. Empty groups and invalid colors are dropped. */
+export async function loadFabricColorGroups(): Promise<{ collection: string; type: string; items: FabricColor[] }[]> {
+  const rows = await getFabricColorRows();
+  const groups: { collection: string; type: string; items: FabricColor[] }[] = [];
+  for (const c of COLOR_COLLECTIONS) {
+    for (const t of ["LF", "BO"] as const) {
+      const items = rows
+        .filter((r) => r.collection === c && r.type === t && /^#[0-9a-f]{6}$/i.test(r.hex) && r.name.trim() !== "")
+        .map((r) => ({ collection: r.collection, name: r.name.trim(), hex: r.hex, type: t, order: r.sort_order }));
+      if (items.length) groups.push({ collection: c, type: COLOR_TYPES[t], items });
+    }
+  }
+  return groups;
+}
+
 export type HoursRow = { label: string; opens: string | null; closes: string | null };
 
 /** "09:00:00" -> "9:00 AM" */
