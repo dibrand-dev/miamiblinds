@@ -24,6 +24,10 @@ const COUNTY_HERO: Record<string, { src: string; alt: string }> = {
     src: "/images/broward-county-aerial.jpg",
     alt: "Aerial view of the Fort Lauderdale beachfront and waterway with yachts and palm-lined streets",
   },
+  "Palm Beach": {
+    src: "/images/palm-beach-county-jupiter-lighthouse.jpg",
+    alt: "Jupiter Inlet Lighthouse on the Palm Beach County coast with turquoise water, paddleboarders and boats",
+  },
   "Miami-Dade": {
     src: "/images/miami-dade-county-ocean-drive.jpg",
     alt: "Ocean Drive in Miami Beach at dusk with Art Deco hotels, neon signs and palm trees",
