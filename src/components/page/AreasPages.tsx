@@ -29,7 +29,8 @@ export function ServiceAreasPage() {
         intro="We serve Miami-Dade, Broward and Palm Beach counties. We come to you anywhere in those counties, and if you do not see your city listed, ask us."
         primary={{ label: "Book Free In-Home Consultation", href: "/contact/" }}
         secondary={{ label: "View Our Work", href: "/projects/" }}
-        imageLabel="South Florida photo"
+        image="/images/south-florida-aerial.jpg"
+        imageAlt="Aerial view of Miami Beach at sunset with the Miami skyline across the bay"
       />
       <section aria-labelledby="counties-h" style={{ padding: "clamp(80px,10vw,144px) 0" }}>
         <div className={home.wrap}>
