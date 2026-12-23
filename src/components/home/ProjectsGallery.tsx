@@ -96,7 +96,7 @@ export function ProjectsGallery({ projects }: { projects: readonly GalleryProjec
             </button>
           </p>
         )}
-        {SHOW_PLACEHOLDER_FLAGS && (
+        {SHOW_PLACEHOLDER_FLAGS && projects.some((p) => !p.imgUrl && !p.img) && (
           <p className={s.flagRow}>
             <span className={s.flag}>Placeholder: replace sample photos, cities and captions with real projects</span>
           </p>

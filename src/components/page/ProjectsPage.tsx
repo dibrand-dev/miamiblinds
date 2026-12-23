@@ -147,7 +147,7 @@ export async function ProjectsPage({ filter = "all", page = 1 }: { filter?: stri
             <div className={home.eyebrow}>Before &amp; After</div>
             <h2 id="ba-h" className={home.h2}>Same room. A different way to live in it.</h2>
             <p className={home.lead} style={{ margin: "20px 0 0", maxWidth: 540 }}>Drag the handle to compare each room before and after.</p>
-            {SHOW_PLACEHOLDER_FLAGS && (
+            {SHOW_PLACEHOLDER_FLAGS && PAIRS.some((p) => !(p.before && p.after) && !p.photo) && (
               <p style={{ margin: "18px 0 0" }}>
                 <span className={home.flag}>Placeholder: replace with real before/after pairs</span>
               </p>
