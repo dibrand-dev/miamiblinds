@@ -9,6 +9,7 @@ import { SiteHeader } from "@/components/chrome/SiteHeader";
 import { SiteFooter } from "@/components/chrome/SiteFooter";
 import { WhatsAppFloat } from "@/components/chrome/WhatsAppFloat";
 import { MobileStickyBar } from "@/components/chrome/MobileStickyBar";
+import { Analytics } from "@/components/chrome/Analytics";
 
 // Fonts are self-hosted (no requests to Google Fonts): faster and more private.
 const cormorant = localFont({
@@ -64,6 +65,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="en" className={`${cormorant.variable} ${allura.variable} ${archivo.variable} ${sourceSans.variable}`}>
       <body>
+        <Analytics />
         <a href="#main" className="skip-link">
           Skip to content
         </a>

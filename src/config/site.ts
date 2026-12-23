@@ -13,6 +13,12 @@ export const SITE_URL = (
 /** The site is only indexable after the cutover. Until then: noindex everywhere. */
 export const SITE_INDEXABLE = process.env.SITE_INDEXABLE === "true";
 
+/**
+ * Google Analytics 4 measurement ID (public). Only loaded when the site is live (SITE_INDEXABLE),
+ * so test and preview visits never reach the property.
+ */
+export const GA_ID = SITE_INDEXABLE ? (process.env.NEXT_PUBLIC_GA_ID ?? "G-H2MFPK7CCW") : "";
+
 export const PHONE_DISPLAY = "(954) 675-5396";
 export const PHONE_TEL = "tel:+19546755396";
 export const PHONE_SCHEMA = "+1-954-675-5396";
