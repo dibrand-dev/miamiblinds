@@ -19,6 +19,13 @@ import { CATALOG } from "@/content/products";
 import { loadProjects } from "@/lib/content";
 import s from "./Page.module.css";
 
+const COUNTY_HERO: Record<string, { src: string; alt: string }> = {
+  Broward: {
+    src: "/images/broward-county-aerial.jpg",
+    alt: "Aerial view of the Fort Lauderdale beachfront and waterway with yachts and palm-lined streets",
+  },
+};
+
 export function ServiceAreasPage() {
   return (
     <main id="main">
@@ -109,7 +116,7 @@ export async function CountyPage({ area }: { area: Area }) {
         intro={`Free in-home consultations, custom-made shades and shutters, and installation by our own team across ${area.full}.`}
         primary={{ label: "Book Free In-Home Consultation", href: "/contact/" }}
         secondary={{ label: "View Our Work", href: "/projects/" }}
-        imageLabel={`${key} photo`}
+        {...(COUNTY_HERO[key] ? { image: COUNTY_HERO[key].src, imageAlt: COUNTY_HERO[key].alt } : { imageLabel: `${key} photo` })}
       />
       <AnswerBox
         heading={`Do you serve ${area.full}?`}
