@@ -25,6 +25,7 @@ export default function OfferClient({ initial, failed, today }: { initial: Offer
 
   function onFile(f: File | undefined) {
     if (!f) return;
+    if (f.size > 4 * 1024 * 1024) { setErr("That photo is over 4 MB. Use a smaller JPG, PNG or WebP."); return; }
     if (blobRef.current) URL.revokeObjectURL(blobRef.current);
     blobRef.current = URL.createObjectURL(f);
     setFile(f); setRemoveImage(false); set({ image: blobRef.current });
@@ -106,7 +107,7 @@ export default function OfferClient({ initial, failed, today }: { initial: Offer
             </div>
             <div className="ilr"><label className="ilr-lw"><span className="ilr-l">Image description</span><input className="ilr-in" type="text" maxLength={200} placeholder="Describe what the photo shows" value={o.alt} onChange={(e) => set({ alt: e.target.value })} /></label></div>
           </div>
-          <p className="sec note-help">Use a JPG, PNG or WebP under 8 MB. The description is read by screen readers and search engines.</p>
+          <p className="sec note-help">Use a JPG, PNG or WebP under 4 MB. The description is read by screen readers and search engines.</p>
         </section>
 
         {err && <p className="fld-err" role="alert">{err}</p>}

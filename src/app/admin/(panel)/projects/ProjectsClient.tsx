@@ -92,6 +92,7 @@ export default function ProjectsClient({ items, failed }: { items: Project[]; fa
 
   function onFile(f: File | undefined) {
     if (!f) return;
+    if (f.size > 4 * 1024 * 1024) { setErr("That photo is over 4 MB. Use a smaller JPG, PNG or WebP."); return; }
     if (blobRef.current) URL.revokeObjectURL(blobRef.current);
     blobRef.current = URL.createObjectURL(f);
     setPatch({ file: f, fileName: f.name, photo: blobRef.current });
@@ -311,7 +312,7 @@ export default function ProjectsClient({ items, failed }: { items: Project[]; fa
                     <label className="ilr-lw" style={{ alignItems: "flex-start", paddingTop: 12 }}><span className="ilr-l">Alt text</span><textarea className="ilr-in" style={{ height: "auto", minHeight: 72, padding: "12px 0", resize: "vertical" }} rows={3} placeholder="White plantation shutters in a Coral Springs living room." value={d.alt} onChange={(e) => setPatch({ alt: e.target.value })} aria-required="true" aria-invalid={tried && errs.alt} /></label>
                   </div>
                 </div>
-                <p className="sec note-help">JPG, PNG or WebP, up to 8 MB. Alt text describes the photo for people who can&apos;t see it, and for search engines.</p>
+                <p className="sec note-help">JPG, PNG or WebP, up to 4 MB. Alt text describes the photo for people who can&apos;t see it, and for search engines.</p>
                 {tried && errs.photo && <p className="fld-err" role="alert">Add a photo.</p>}
                 {tried && errs.alt && <p className="fld-err" role="alert">Describe the photo in the alt text.</p>}
               </section>

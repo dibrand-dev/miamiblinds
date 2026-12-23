@@ -7,6 +7,8 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   poweredByHeader: false,
   reactStrictMode: true,
+  // Admin photo uploads go through Server Actions. Vercel functions reject requests over 4.5 MB.
+  experimental: { serverActions: { bodySizeLimit: "4.5mb" } },
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "gjaeikjhsolilhjeleur.supabase.co", pathname: "/storage/v1/object/public/media/**" },

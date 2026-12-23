@@ -9,7 +9,7 @@ import { fetchChannelFeed, fetchTitle, parseYoutubeLink, probeVideo } from "@/li
 
 export type Result<T = undefined> = { ok: true; data?: T } | { ok: false; error: string };
 
-const MAX_BYTES = 8 * 1024 * 1024;
+const MAX_BYTES = 4 * 1024 * 1024;
 const TYPES: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
 
 async function guard() {
@@ -101,7 +101,7 @@ export async function saveTestimonial(formData: FormData): Promise<Result> {
 
   const file = formData.get("file");
   const photo = await storeImage(supabase, "testimonials", file instanceof File ? file : null, clean(formData.get("photoUrl"), 600));
-  if (photo === "bad") return { ok: false, error: "The photo couldn't be saved. Use a JPG, PNG or WebP under 8 MB." };
+  if (photo === "bad") return { ok: false, error: "The photo couldn't be saved. Use a JPG, PNG or WebP under 4 MB." };
   if (photo) row.avatar_path = photo;
   else if (bool(formData.get("removePhoto"))) row.avatar_path = null;
 
@@ -155,7 +155,7 @@ export async function saveProject(formData: FormData): Promise<Result> {
   if (!id && !hasFile) return { ok: false, error: "Add a photo" };
   if (!row.image_alt && (hasFile || id)) return { ok: false, error: "Alt text is required" };
   const photo = await storeImage(supabase, "projects", hasFile ? file : null, "");
-  if (photo === "bad") return { ok: false, error: "The photo couldn't be saved. Use a JPG, PNG or WebP under 8 MB." };
+  if (photo === "bad") return { ok: false, error: "The photo couldn't be saved. Use a JPG, PNG or WebP under 4 MB." };
   if (photo) row.image_path = photo;
   const res = id ? await supabase.from("projects").update(row).eq("id", id) : await supabase.from("projects").insert(row);
   if (res.error) return { ok: false, error: "Couldn't save the project" };
@@ -256,7 +256,7 @@ export async function saveOffer(formData: FormData): Promise<Result> {
   };
   const file = formData.get("file");
   const photo = await storeImage(supabase, "offer", file instanceof File ? file : null, "");
-  if (photo === "bad") return { ok: false, error: "The image couldn't be saved. Use a JPG, PNG or WebP under 8 MB." };
+  if (photo === "bad") return { ok: false, error: "The image couldn't be saved. Use a JPG, PNG or WebP under 4 MB." };
   if (photo) row.image_path = photo;
   else if (bool(formData.get("removeImage"))) row.image_path = null;
   const { error } = await supabase.from("offer").upsert(row);
@@ -286,7 +286,7 @@ export async function saveFabric(formData: FormData): Promise<Result> {
   const f2 = formData.get("roomFile");
   const a = await storeImage(supabase, "fabrics", f1 instanceof File ? f1 : null, "");
   const b = await storeImage(supabase, "fabrics", f2 instanceof File ? f2 : null, "");
-  if (a === "bad" || b === "bad") return { ok: false, error: "An image couldn't be saved. Use a JPG, PNG or WebP under 8 MB." };
+  if (a === "bad" || b === "bad") return { ok: false, error: "An image couldn't be saved. Use a JPG, PNG or WebP under 4 MB." };
   if (a) row.fabric_image_path = a; else if (bool(formData.get("removeFabric"))) row.fabric_image_path = null;
   if (b) row.room_image_path = b; else if (bool(formData.get("removeRoom"))) row.room_image_path = null;
   const { error } = await supabase.from("fabrics").upsert(row);

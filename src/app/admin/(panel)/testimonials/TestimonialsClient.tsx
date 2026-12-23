@@ -75,6 +75,7 @@ export default function TestimonialsClient({ items, failed }: { items: Testimoni
 
   function onFile(f: File | undefined) {
     if (!f) return;
+    if (f.size > 4 * 1024 * 1024) { setErr("That photo is over 4 MB. Use a smaller JPG, PNG or WebP."); return; }
     if (blobRef.current) URL.revokeObjectURL(blobRef.current);
     blobRef.current = URL.createObjectURL(f);
     setPatch({ file: f, fileName: f.name, photo: blobRef.current, photoUrl: "", removePhoto: false });

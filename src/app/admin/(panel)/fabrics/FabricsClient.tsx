@@ -48,6 +48,8 @@ export default function FabricsClient({ items, failed }: { items: FabricRow[]; f
   function open(i: FabricRow) { setD({ ...i, fabricFile: null, roomFile: null, removeFabric: false, removeRoom: false }); setTried(false); setErr(""); }
   function pick(kind: "fabric" | "room", f: File | undefined) {
     if (!f) return;
+    if (f.size > 4 * 1024 * 1024) { setErr("That photo is over 4 MB. Use a smaller JPG, PNG or WebP."); return; }
+    setErr("");
     const url = URL.createObjectURL(f);
     blobs.current.push(url);
     if (kind === "fabric") patch({ fabricFile: f, fabricImage: url, removeFabric: false });
@@ -150,7 +152,7 @@ export default function FabricsClient({ items, failed }: { items: FabricRow[]; f
                     {(d.customRoom || d.roomFile) && !d.removeRoom && <button type="button" className="btn btn-text" onClick={() => patch({ removeRoom: true, roomFile: null })}>Use sample</button>}
                   </div>
                 </div>
-                <p className="sec note-help">JPG, PNG or WebP under 8 MB. The current photos are samples from the design.</p>
+                <p className="sec note-help">JPG, PNG or WebP under 4 MB. The current photos are samples from the design.</p>
               </section>
               {err && <p className="fld-err" role="alert">{err}</p>}
             </div>
