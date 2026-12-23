@@ -2,7 +2,7 @@ import type { IconName } from "@/components/icon-paths";
 
 /** Names, URLs and one-line descriptions of the 7 product pages (same as Products.dc.html). */
 export const CATALOG = {
-  "Plantation Shutters": { href: "/plantation-shutters/", text: "Timeless architecture for every window, with precise light control.", img: "/images/products/plantation-shutters-arched-window.jpg" as string | null, alt: "White plantation shutters fitted to an arched window and side panels in a living room" },
+  "Plantation Shutters": { href: "/plantation-shutters/", text: "Timeless architecture for every window, with precise light control.", img: "/images/products/plantation-shutters-arched-windows.jpg" as string | null, alt: "White plantation shutters on a row of arched windows in a living room" },
   "Roller Shades": { href: "/roller-shades/", text: "Clean lines that cut glare and heat while keeping your view.", img: "/images/products/roller-shades-bathroom-windows.jpg" as string | null, alt: "Light-filtering roller shades on two bathroom windows beside a freestanding tub" },
   "Motorized Shades": { href: "/motorized-shades/", text: "Light and privacy at the touch of a button, a phone or your voice.", img: "/images/products/motorized-shades-sliding-doors-waterfront.jpg" as string | null, alt: "Sheer motorized shades over sliding glass doors in a living room with a waterfront view" },
   "Zebra Shades": { href: "/zebra-shades/", text: "Alternating sheer and solid bands that you line up for the light and privacy you want.", img: "/images/products/zebra-shades-living-room.jpg" as string | null, alt: "Gray zebra shades with alternating sheer and solid bands in a living room" },
