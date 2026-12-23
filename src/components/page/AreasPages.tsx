@@ -83,7 +83,8 @@ export async function CountyPage({ area }: { area: Area }) {
   const pool = await loadProjects();
   const cityNames: readonly string[] = area.cities;
   const inCounty = pool.filter((p) => cityNames.includes(p.city));
-  const projects = pool.some((p) => p.imgUrl)
+  const usingRealProjects = pool.some((p) => p.imgUrl);
+  const projects = usingRealProjects
     ? inCounty.slice(0, 6)
     : area.projectCities
         .map((c) => pool.find((p) => p.city === c))
@@ -183,6 +184,7 @@ export async function CountyPage({ area }: { area: Area }) {
         </ul>
       </Band>
 
+      {projects.length > 0 && (
       <Band id="proj-h" tint>
         <div data-reveal="1" className={home.head} style={{ marginBottom: "clamp(36px,4vw,56px)" }}>
           <div style={{ maxWidth: 640 }}>
@@ -193,7 +195,7 @@ export async function CountyPage({ area }: { area: Area }) {
             View all projects <Icon name="arrow-right" size={16} />
           </Link>
         </div>
-        {SHOW_PLACEHOLDER_FLAGS && (
+        {SHOW_PLACEHOLDER_FLAGS && !usingRealProjects && (
           <p style={{ margin: "0 0 24px" }}>
             <Flag>Placeholder: replace sample projects with real {key} installs</Flag>
           </p>
@@ -226,6 +228,7 @@ export async function CountyPage({ area }: { area: Area }) {
           ))}
         </ul>
       </Band>
+      )}
 
       <PageFaq path={`/service-areas/${area.slug}/`} heading={`${key} questions.`} items={faq} />
       <JsonLd data={countyServiceLd(area)} />
