@@ -73,6 +73,16 @@ export async function deleteLead(id: string): Promise<Result> {
   return { ok: true };
 }
 
+export async function deleteLeads(ids: string[]): Promise<Result<{ deleted: number }>> {
+  const supabase = await guard();
+  const list = [...new Set(ids)].filter((x) => /^[0-9a-f-]{36}$/i.test(x)).slice(0, 500);
+  if (!list.length) return { ok: false, error: "Select at least one inquiry" };
+  const { data, error } = await supabase.from("leads").delete().in("id", list).select("id");
+  if (error) return { ok: false, error: "Couldn't delete the inquiries" };
+  revalidatePath("/admin/", "layout");
+  return { ok: true, data: { deleted: data?.length ?? 0 } };
+}
+
 /* ---------------- Testimonials ---------------- */
 export async function saveTestimonial(formData: FormData): Promise<Result> {
   const supabase = await guard();

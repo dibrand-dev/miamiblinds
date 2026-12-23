@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useState, useTransition } from "react";
+import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Icon } from "@/components/Icon";
-import { updateLead } from "../actions";
+import { deleteLeads, updateLead } from "../actions";
 
 export type Lead = {
   id: string; name: string; phone: string; email: string | null; city: string | null; product: string | null;
@@ -33,6 +33,9 @@ export default function InquiriesClient({ leads, failed }: { leads: Lead[]; fail
   const [pending, start] = useTransition();
   const [toast, setToast] = useState("");
   const [now] = useState(() => Date.now());
+  const [sel, setSel] = useState<Set<string>>(new Set());
+  const [confirmDel, setConfirmDel] = useState(false);
+  const allRef = useRef<HTMLInputElement>(null);
 
   const rows = useMemo(() => {
     const s = q.trim().toLowerCase();
@@ -46,6 +49,25 @@ export default function InquiriesClient({ leads, failed }: { leads: Lead[]; fail
       return true;
     });
   }, [leads, q, status, range, now]);
+
+  // Only select what is on screen: drop ids that were filtered out or deleted.
+  const chosen = useMemo(() => rows.filter((l) => sel.has(l.id)).map((l) => l.id), [rows, sel]);
+  const allOn = rows.length > 0 && chosen.length === rows.length;
+  useEffect(() => { if (allRef.current) allRef.current.indeterminate = chosen.length > 0 && !allOn; }, [chosen.length, allOn]);
+  const toggle = (id: string) => setSel((c) => { const n = new Set(c); if (n.has(id)) n.delete(id); else n.add(id); return n; });
+  const toggleAll = () => setSel(allOn ? new Set() : new Set(rows.map((l) => l.id)));
+  const clearSel = () => { setSel(new Set()); setConfirmDel(false); setErr(""); };
+  function removeSelected() {
+    if (!chosen.length || pending) return;
+    start(async () => {
+      const r = await deleteLeads(chosen);
+      if (!r.ok) return setErr(r.error);
+      const n = r.data?.deleted ?? chosen.length;
+      clearSel();
+      setToast(n === 1 ? "1 inquiry deleted" : `${n} inquiries deleted`);
+      router.refresh();
+    });
+  }
 
   const cur = leads.find((l) => l.id === openId);
   const open = (l: Lead) => { setOpenId(l.id); setStDraft(l.status); setNoteDraft(l.note); setErr(""); };
@@ -107,16 +129,36 @@ export default function InquiriesClient({ leads, failed }: { leads: Lead[]; fail
         )}
         {rows.length > 0 && (
           <>
-            <div className="sec count" aria-live="polite">{count}</div>
+            {chosen.length > 0 ? (
+              <div className="selbar" role="region" aria-label="Selected inquiries" aria-live="polite">
+                {!confirmDel ? (
+                  <>
+                    <span className="selbar-n">{chosen.length} selected</span>
+                    <button type="button" className="btn btn-soft" onClick={clearSel}>Clear selection</button>
+                    <button type="button" className="btn btn-danger" onClick={() => setConfirmDel(true)}><Icon name="trash" size={18} />Delete selected</button>
+                  </>
+                ) : (
+                  <>
+                    <span className="selbar-n">Delete {chosen.length} {chosen.length === 1 ? "inquiry" : "inquiries"}? This can&apos;t be undone.</span>
+                    <button type="button" className="btn btn-soft" onClick={() => setConfirmDel(false)}>Cancel</button>
+                    <button type="button" className="btn btn-danger" disabled={pending} aria-busy={pending} onClick={removeSelected}>{pending && <span className="spin" aria-hidden="true" />}<span>{pending ? "Deleting…" : "Delete"}</span></button>
+                  </>
+                )}
+                {err && <span className="fld-err" role="alert" style={{ flexBasis: "100%" }}>{err}</span>}
+              </div>
+            ) : (
+              <div className="sec count" aria-live="polite">{count}</div>
+            )}
             <div className="il gr-wrap" role="table" aria-label="Consultation requests">
               <div className="gr gr-h" role="row">
-                <div role="columnheader">Date and time</div><div role="columnheader">Name</div><div role="columnheader" className="c-ph">Phone</div><div role="columnheader" className="c-em">Email</div><div role="columnheader" className="c-ci">City</div><div role="columnheader">Product</div><div role="columnheader">Status</div>
+                <div role="columnheader" className="gr-k"><input ref={allRef} type="checkbox" className="ck" aria-label="Select all inquiries" checked={allOn} onChange={toggleAll} /></div><div role="columnheader">Date and time</div><div role="columnheader">Name</div><div role="columnheader" className="c-ph">Phone</div><div role="columnheader" className="c-em">Email</div><div role="columnheader" className="c-ci">City</div><div role="columnheader">Product</div><div role="columnheader">Status</div>
               </div>
               {rows.map((l) => {
                 const at = new Date(l.created_at);
                 const isNew = l.status === "New";
                 return (
                   <div className="gr gr-r" role="row" key={l.id} onClick={() => open(l)}>
+                    <div className="gr-k" role="cell" onClick={(e) => e.stopPropagation()}><input type="checkbox" className="ck" aria-label={`Select inquiry from ${l.name}`} checked={sel.has(l.id)} onChange={() => toggle(l.id)} /></div>
                     <div className="gr-c" role="cell">{fd(at)}<small>{ft(at)}</small></div>
                     <div className="gr-c" role="cell"><button type="button" className={isNew ? "name-btn name-new" : "name-btn"} aria-label={`Open inquiry from ${l.name}`}>{isNew && <span className="udot" aria-hidden="true" />}{l.name}</button></div>
                     <div className="gr-c c-ph" role="cell">{l.phone}</div>
@@ -132,7 +174,8 @@ export default function InquiriesClient({ leads, failed }: { leads: Lead[]; fail
               {rows.map((l) => {
                 const at = new Date(l.created_at);
                 return (
-                  <li key={l.id}>
+                  <li key={l.id} className="icard-li">
+                    <input type="checkbox" className="ck" aria-label={`Select inquiry from ${l.name}`} checked={sel.has(l.id)} onChange={() => toggle(l.id)} />
                     <button type="button" className="icard" aria-label={`Open inquiry from ${l.name}`} onClick={() => open(l)}>
                       <span className="icard-top"><span className="icard-n">{l.status === "New" && <span className="udot" aria-hidden="true" />}{l.name}</span><span className={CHIP[l.status]}>{l.status}</span></span>
                       <span className="sec" style={{ display: "block" }}>{l.product} · {l.city}</span>
