@@ -24,6 +24,10 @@ const COUNTY_HERO: Record<string, { src: string; alt: string }> = {
     src: "/images/broward-county-aerial.jpg",
     alt: "Aerial view of the Fort Lauderdale beachfront and waterway with yachts and palm-lined streets",
   },
+  "Miami-Dade": {
+    src: "/images/miami-dade-county-ocean-drive.jpg",
+    alt: "Ocean Drive in Miami Beach at dusk with Art Deco hotels, neon signs and palm trees",
+  },
 };
 
 export function ServiceAreasPage() {
@@ -154,7 +158,7 @@ export async function CountyPage({ area }: { area: Area }) {
               <article className={s.offerCard}>
                 <div className={s.offerImg}>
                   {p.img ? (
-                    <Image src={`/images/sample/${p.img}.png`} alt={p.alt} fill sizes="(min-width: 1100px) 400px, 100vw" style={{ objectFit: "cover" }} />
+                    <Image src={p.img.startsWith("/") ? p.img : `/images/sample/${p.img}.png`} alt={p.alt} fill sizes="(min-width: 1100px) 400px, 100vw" style={{ objectFit: "cover" }} />
                   ) : (
                     <>
                       <div className={home.ph}>{title} photo</div>
