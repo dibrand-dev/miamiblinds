@@ -40,6 +40,10 @@ export const ROOMS = [
   { slug: "dining-rooms", name: "Dining Rooms" },
   { slug: "kitchens", name: "Kitchens" },
   { slug: "bathrooms", name: "Bathrooms" },
+  { slug: "laundry-rooms", name: "Laundry Rooms" },
+  { slug: "garages", name: "Garages" },
+  { slug: "home-offices", name: "Home Offices" },
+  { slug: "kids-rooms", name: "Kids Rooms" },
 ] as const;
 
 /** Titles and descriptions that differ from the "<name> in South Florida" pattern (from the Design pages). */

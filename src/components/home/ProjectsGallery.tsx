@@ -40,7 +40,7 @@ export function ProjectsGallery({ projects }: { projects: readonly GalleryProjec
         <div className={s.filters}>
           <div role="group" aria-label="Filter by room" className={s.chipRow}>
             <span className={s.chipLabel}>Room</span>
-            {ROOMS.map((r) => (
+            {ROOMS.filter((r) => r === "All Rooms" || projects.some((p) => p.room === r)).map((r) => (
               <button key={r} type="button" aria-pressed={r === room} onClick={() => setRoom(r)} className={s.chip}>
                 {r}
               </button>

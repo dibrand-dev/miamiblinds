@@ -4,7 +4,7 @@
  * before the cutover. Nothing here is a real client project.
  */
 
-export const ROOMS = ["All Rooms", "Living Rooms", "Bedrooms", "Dining Rooms", "Kitchens", "Bathrooms"] as const;
+export const ROOMS = ["All Rooms", "Living Rooms", "Bedrooms", "Dining Rooms", "Kitchens", "Bathrooms", "Laundry Rooms", "Garages", "Home Offices", "Kids Rooms"] as const;
 export const PRODUCT_FILTERS = ["All Products", "Roller Shades", "Motorized Shades", "Plantation Shutters", "Blinds"] as const;
 
 export type SampleProject = {

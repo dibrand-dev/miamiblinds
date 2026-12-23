@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "../Icon";
 import type { IconName } from "../icon-paths";
@@ -6,7 +7,6 @@ import home from "../home/Home.module.css";
 import { Breadcrumbs } from "./Breadcrumbs";
 import { ContactPageForm } from "./ContactPageForm";
 import { PageHero } from "./PageHero";
-import { SHOW_PLACEHOLDER_FLAGS } from "@/config/placeholders";
 import { loadHours } from "@/lib/content";
 import { EMAIL, LOCATION, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_URL } from "@/config/site";
 import { AREAS } from "@/content/areas";
@@ -67,9 +67,14 @@ export async function ContactPage() {
         <div data-reveal="1" className={home.wrap}>
           <h2 id="map-h" className={s.ctFormH}>Service area map</h2>
           <figure style={{ margin: 0 }}>
-            <div role="img" aria-label="Map placeholder showing the Miami-Dade, Broward and Palm Beach counties service area" className={s.mapBox}>
-              <div className={home.ph}>Service area map</div>
-              {SHOW_PLACEHOLDER_FLAGS && <span className={s.hubFlag}>Placeholder map</span>}
+            <div className={s.mapBox}>
+              <Image
+                src="/images/service-area-map.jpg"
+                alt="Map of South Florida from Port St. Lucie to Islamorada, showing Miami, West Palm Beach and the Miami-Dade, Broward and Palm Beach county coast we serve"
+                fill
+                sizes="(min-width: 1264px) 1264px, 100vw"
+                style={{ objectFit: "cover", objectPosition: "60% 55%" }}
+              />
             </div>
             <figcaption style={{ marginTop: 12, fontSize: 15, lineHeight: 1.5, color: "var(--fg-2)" }}>
               Miami-Dade, Broward and Palm Beach counties.

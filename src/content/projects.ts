@@ -22,6 +22,10 @@ export const ROOM_FILTERS = [
   { label: "Dining Rooms", slug: "dining-rooms" },
   { label: "Kitchens", slug: "kitchens" },
   { label: "Bathrooms", slug: "bathrooms" },
+  { label: "Laundry Rooms", slug: "laundry-rooms" },
+  { label: "Garages", slug: "garages" },
+  { label: "Home Offices", slug: "home-offices" },
+  { label: "Kids Rooms", slug: "kids-rooms" },
 ];
 
 export const PRODUCT_FILTERS = [

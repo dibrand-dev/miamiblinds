@@ -15,7 +15,10 @@ import s from "./Page.module.css";
 const noun = (n: number) => `${n} ${n === 1 ? "project" : "projects"}`;
 
 export async function ProjectsPage({ filter = "all", page = 1 }: { filter?: string; page?: number }) {
-  const { room, prod, active, list, pages } = filterProjects(filter, await loadProjects());
+  const everything = await loadProjects();
+  const { room, prod, active, list, pages } = filterProjects(filter, everything);
+  // Rooms with no published project yet (e.g. Garages) get a filter only once they have one.
+  const roomChips = ROOM_FILTERS.filter((r) => r.slug === "all" || r.slug === filter || everything.some((p) => p.room === r.label));
   const cur = Math.min(Math.max(1, page), pages);
   const slice = list.slice((cur - 1) * PER_PAGE, cur * PER_PAGE);
   const base = slugHref(active ? filter : "all");
@@ -57,7 +60,7 @@ export async function ProjectsPage({ filter = "all", page = 1 }: { filter?: stri
             <h2 id="browse-h" className={home.h2}>Find projects like yours.</h2>
           </div>
           <nav aria-label="Project filters" style={{ display: "flex", flexDirection: "column", gap: 6, marginBottom: 12 }}>
-            {chips(ROOM_FILTERS, room, "Room", "Filter by room")}
+            {chips(roomChips, room, "Room", "Filter by room")}
             {chips(PRODUCT_FILTERS, prod, "Product", "Filter by product")}
           </nav>
           <p aria-live="polite" style={{ margin: "0 0 clamp(24px,3vw,36px)", textAlign: "center", fontSize: 15, color: "var(--fg-3)" }}>
