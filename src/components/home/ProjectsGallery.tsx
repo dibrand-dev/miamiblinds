@@ -106,24 +106,18 @@ export function ProjectsGallery({ projects }: { projects: readonly GalleryProjec
           <div>
             <div className={s.eyebrow}>Before &amp; After</div>
             <h3 className={s.baH}>Same room. A different way to live in it.</h3>
-            <p className={s.baP}>Drag the handle to see how sheer sun screen shades soften the glare while keeping the water view.</p>
-            {SHOW_PLACEHOLDER_FLAGS && (
-              <p style={{ margin: "18px 0 0" }}>
-                <span className={s.flag}>Placeholder: replace with a real before/after pair</span>
-              </p>
-            )}
+            <p className={s.baP}>Drag the handle to see how plantation shutters made to the curve of an arched window change the room.</p>
           </div>
           <div className={s.baBox}>
             <Image
-              src="/images/before-after-living-room.jpg"
-              alt="Before: living room windows without shades, harsh glare"
+              src="/images/before-after/arched-window-bench-before.jpg"
+              alt="Before: arched window with a black frame above a built-in bench"
               fill
               sizes="(min-width: 900px) 600px, 100vw"
-              className={s.baBefore}
             />
             <Image
-              src="/images/before-after-living-room.jpg"
-              alt="After: the same living room with sun screen roller shades"
+              src="/images/before-after/arched-window-bench-after.jpg"
+              alt="After: white plantation shutters shaped to the arched window above the bench"
               fill
               sizes="(min-width: 900px) 600px, 100vw"
               style={{ clipPath: `inset(0 0 0 ${ba}%)` }}

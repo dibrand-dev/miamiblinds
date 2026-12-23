@@ -56,9 +56,37 @@ export const PROJECTS: Project[] = [
 ];
 
 export const PAIRS = [
+  {
+    title: "Arched French doors", city: "Palm Beach Gardens", room: "family room",
+    text: "Stained shutters built to the arch and to each door panel, so the whole opening works as one piece.",
+    before: { src: "/images/before-after/arched-french-doors-before.jpg", alt: "Before: bare arched French doors and side window in an empty room" },
+    after: { src: "/images/before-after/arched-french-doors-after.jpg", alt: "After: dark stained plantation shutters on the arched French doors and the side window" },
+  },
+  {
+    title: "Arched window with bench", city: "Boca Raton", room: "living room",
+    text: "Shutters made to the curve of the arch, with a tilt rod on the lower panels, cut the afternoon glare and keep the garden view.",
+    before: { src: "/images/before-after/arched-window-bench-before.jpg", alt: "Before: arched window with a black frame above a built-in bench" },
+    after: { src: "/images/before-after/arched-window-bench-after.jpg", alt: "After: white plantation shutters shaped to the arched window above the bench" },
+  },
+  {
+    title: "Primary suite doors", city: "Wellington", room: "bedroom",
+    text: "White shutters on the French doors and side lights replace the old vertical blinds and swing with the doors.",
+    before: { src: "/images/before-after/primary-suite-doors-before.jpg", alt: "Before: vertical blinds over the glass doors of a primary bedroom" },
+    after: { src: "/images/before-after/primary-suite-doors-after.jpg", alt: "After: white plantation shutters on the French doors and side lights of the primary bedroom" },
+  },
+  {
+    title: "Bedroom window", city: "Coral Springs", room: "bedroom",
+    text: "A clean white shutter inside the casing gives this bedroom privacy and light control you can adjust with one hand.",
+    before: { src: "/images/before-after/bedroom-window-before.jpg", alt: "Before: bedroom window with a black frame and no window treatment" },
+    after: { src: "/images/before-after/bedroom-window-after.jpg", alt: "After: the same bedroom window with a white plantation shutter" },
+  },
+  {
+    title: "Dining room windows", city: "Plantation", room: "dining room",
+    text: "Shutters sized to each opening, from the small square windows to the large corner window, keep the dining room private and bright.",
+    before: { src: "/images/before-after/dining-windows-before.jpg", alt: "Before: dining room windows with no window treatment" },
+    after: { src: "/images/before-after/dining-windows-after.jpg", alt: "After: the same dining room with white plantation shutters on the windows" },
+  },
   { title: "Waterfront living room", city: "Fort Lauderdale", text: "Sheer sun screen shades soften the glare while keeping the water view.", room: "living room", photo: { src: "/images/waterfront-living-room-fort-lauderdale.jpg", alt: "Waterfront living room in Fort Lauderdale with sheer sun screen roller shades over sliding glass doors" } },
-  { title: "Primary bedroom", city: "Coral Gables", text: "Soft morning light in a calm primary suite.", room: "bedroom" },
-  { title: "Sunny family room", city: "Coral Springs", text: "Classic white shutters for a sunny family room.", room: "family room" },
 ];
 
 export const slugHref = (s: string) => (s === "all" ? "/projects/" : `/projects/${s}/`);
