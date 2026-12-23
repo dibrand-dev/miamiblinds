@@ -22,7 +22,7 @@ export function ProductsHub() {
         intro="Plantation shutters, shades and blinds, custom made to your exact openings and installed by our own team."
         primary={{ label: "Book Free In-Home Consultation", href: "/contact/" }}
         secondary={{ label: "View Our Work", href: "/projects/" }}
-        image="/images/sample/hero.png"
+        image="/images/waterfront-living-room-fort-lauderdale.jpg"
         imageAlt="Bright waterfront living room in South Florida with sheer roller shades over floor-to-ceiling windows"
       />
       <section aria-labelledby="grid-h" style={{ padding: "clamp(80px,10vw,144px) 0 clamp(64px,8vw,112px)" }}>

@@ -973,6 +973,12 @@
   border: 1px solid var(--mb-blue-200);
   padding: clamp(28px, 2.6vw, 36px);
 }
+.countyImg {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  margin: calc(-1 * clamp(28px, 2.6vw, 36px)) calc(-1 * clamp(28px, 2.6vw, 36px)) 4px;
+  overflow: hidden;
+}
 .countyCardH {
   margin: 0;
   padding-bottom: 14px;

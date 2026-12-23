@@ -14,6 +14,12 @@ import { PHONE_DISPLAY, PHONE_TEL } from "@/config/site";
 import { AREAS } from "@/content/areas";
 import s from "./Page.module.css";
 
+const COUNTY_PHOTO: Record<string, { src: string; alt: string }> = {
+  broward: { src: "/images/broward-county-aerial.jpg", alt: "Aerial view of the Fort Lauderdale beachfront and waterway" },
+  "miami-dade": { src: "/images/miami-dade-county-ocean-drive.jpg", alt: "Ocean Drive in Miami Beach at dusk with Art Deco hotels and palm trees" },
+  "palm-beach": { src: "/images/palm-beach-county-jupiter-lighthouse.jpg", alt: "Jupiter Inlet Lighthouse on the Palm Beach County coast" },
+};
+
 const PROMISES: { icon: IconName; title: string; text: string }[] = [
   { icon: "house", title: "Free in-home consultation", text: "We visit your home, listen to your goals and bring samples to see in your own light." },
   { icon: "ruler", title: "Custom made to your exact windows", text: "Every piece is made to the exact size of your openings." },
@@ -130,9 +136,16 @@ export function AboutPage() {
           </Link>
         </div>
         <ul className={s.countyGrid}>
-          {AREAS.map((c) => (
+          {AREAS.map((c) => {
+            const photo = COUNTY_PHOTO[c.slug];
+            return (
             <li key={c.slug} data-reveal="1" style={{ display: "flex" }}>
               <article className={s.countyCard}>
+                {photo && (
+                  <div className={s.countyImg}>
+                    <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 900px) 380px, 100vw" style={{ objectFit: "cover" }} />
+                  </div>
+                )}
                 <h3 className={s.countyCardH}>{c.short}</h3>
                 <p className={home.benefitP} style={{ flex: 1, lineHeight: 1.7 }}>{c.cities.join(", ")}</p>
                 <Link href={`/service-areas/${c.slug}/`} className={s.countyLink}>
@@ -140,7 +153,8 @@ export function AboutPage() {
                 </Link>
               </article>
             </li>
-          ))}
+            );
+          })}
         </ul>
       </Band>
 
