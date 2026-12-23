@@ -7,7 +7,7 @@ import { Icon } from "@/components/Icon";
 import { deleteProject, reorderProjects, saveProject, setProjectFeatured, setProjectVisible } from "../actions";
 
 export type Project = {
-  id: string; title: string; product: string; room: string; city: string; county: string; description: string;
+  id: string; title: string; product: string; room: string; city: string; county: string; description: string; caption: string;
   photo: string; alt: string; visible: boolean; featured: boolean; checked: boolean;
 };
 type Draft = Project & { file: File | null; fileName: string };
@@ -15,7 +15,7 @@ type Draft = Project & { file: File | null; fileName: string };
 const PRODUCTS = ["Plantation Shutters", "Roller Shades", "Motorized Shades", "Zebra Shades", "Cellular Shades", "Roman Shades", "Wood and Faux-Wood Blinds"];
 const ROOMS = ["Living Rooms", "Bedrooms", "Dining Rooms", "Kitchens", "Bathrooms"];
 const COUNTIES = ["Miami-Dade", "Broward", "Palm Beach"];
-const blank = (): Draft => ({ id: "", title: "", product: "", room: "", city: "", county: "", description: "", photo: "", alt: "", visible: false, featured: false, checked: false, file: null, fileName: "" });
+const blank = (): Draft => ({ id: "", title: "", product: "", room: "", city: "", county: "", description: "", caption: "", photo: "", alt: "", visible: false, featured: false, checked: false, file: null, fileName: "" });
 
 function Select({ id, value, onChange, options, placeholder }: { id: string; value: string; onChange: (v: string) => void; options: string[]; placeholder: string }) {
   return (
@@ -53,7 +53,7 @@ export default function ProjectsClient({ items, failed }: { items: Project[]; fa
     return items.filter((i) =>
       (seg === "All" || (seg === "Visible" ? i.visible : seg === "Hidden" ? !i.visible : i.featured)) &&
       (!fProduct || i.product === fProduct) && (!fRoom || i.room === fRoom) &&
-      (!s || `${i.title} ${i.city}`.toLowerCase().includes(s)));
+      (!s || `${i.title} ${i.caption} ${i.description} ${i.city} ${i.county} ${i.product} ${i.room}`.toLowerCase().includes(s)));
   }, [items, q, seg, fProduct, fRoom]);
 
   useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(""), 3200); return () => clearTimeout(t); }, [toast]);
@@ -110,7 +110,7 @@ export default function ProjectsClient({ items, failed }: { items: Project[]; fa
     if (anyErr) return;
     const fd = new FormData();
     fd.set("id", d.id); fd.set("title", d.title); fd.set("product", d.product); fd.set("room", d.room); fd.set("city", d.city);
-    fd.set("county", d.county); fd.set("description", d.description); fd.set("alt", d.alt);
+    fd.set("county", d.county); fd.set("description", d.description); fd.set("caption", d.caption); fd.set("alt", d.alt);
     fd.set("visible", String(d.visible && d.checked)); fd.set("featured", String(d.featured)); fd.set("photoChecked", String(d.checked));
     if (d.file) fd.set("file", d.file);
     const isNew = !d.id;
@@ -152,9 +152,9 @@ export default function ProjectsClient({ items, failed }: { items: Project[]; fa
         {items.length > 0 && (
           <div className="tools" role="search">
             <div className="search">
-              <label className="vh" htmlFor="prj-q">Search projects by title or city</label>
+              <label className="vh" htmlFor="prj-q">Search projects by title, text, city or product</label>
               <span className="search-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg></span>
-              <input id="prj-q" className="in" type="search" placeholder="Search by title or city" value={q} onChange={(e) => setQ(e.target.value)} />
+              <input id="prj-q" className="in" type="search" placeholder="Search by title, text, city or product" value={q} onChange={(e) => setQ(e.target.value)} />
             </div>
             <div className="seg" role="group" aria-label="Filter by status">
               {["All", "Visible", "Hidden", "Featured"].map((l) => <button key={l} type="button" className={l === seg ? "seg-b seg-on" : "seg-b"} aria-pressed={l === seg} onClick={() => setSeg(l)}>{l}</button>)}
@@ -292,12 +292,21 @@ export default function ProjectsClient({ items, failed }: { items: Project[]; fa
                 {tried && errs.room && <p className="fld-err" id="p-room-err">Choose a room.</p>}
                 {tried && errs.city && <p className="fld-err" id="p-city-err">Enter the city.</p>}
               </section>
+              <section aria-labelledby="f-h">
+                <h3 className="cap" id="f-h">Headline</h3>
+                <div className="il">
+                  <label className="vh" htmlFor="p-cap">Headline</label>
+                  <textarea id="p-cap" className="in in-ta" rows={2} maxLength={140} placeholder="A short sentence, like: Dark wood shutters on a sliding door." value={d.caption} onChange={(e) => setPatch({ caption: e.target.value })} />
+                </div>
+                <p className="sec note-help">The big line under the photo on the product pages and the service area pages.</p>
+              </section>
               <section aria-labelledby="f-s">
                 <h3 className="cap" id="f-s">Short description<span className="cap-opt">Optional</span></h3>
                 <div className="il">
                   <label className="vh" htmlFor="p-desc">Short description</label>
                   <textarea id="p-desc" className="in in-ta" rows={3} maxLength={160} placeholder="One or two sentences about the project." value={d.description} onChange={(e) => setPatch({ description: e.target.value })} />
                 </div>
+                <p className="sec note-help">Shown under the photo on the Projects page and in the Homepage gallery. If it is empty, the headline is shown there.</p>
               </section>
               <section aria-labelledby="f-p">
                 <h3 className="cap" id="f-p">Photo<span className="cap-req">Required</span></h3>

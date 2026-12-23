@@ -3,7 +3,7 @@ import { mediaUrl } from "@/lib/content";
 import ProjectsClient, { type Project } from "./ProjectsClient";
 
 type Row = {
-  id: string; title: string; product: string; room: string; city: string; county: string | null; description: string;
+  id: string; title: string; product: string; room: string; city: string; county: string | null; description: string; caption: string;
   image_path: string | null; image_alt: string; published: boolean; featured: boolean; photo_checked: boolean;
 };
 
@@ -11,11 +11,11 @@ export default async function ProjectsPage() {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("projects")
-    .select("id,title,product,room,city,county,description,image_path,image_alt,published,featured,photo_checked")
+    .select("id,title,product,room,city,county,description,caption,image_path,image_alt,published,featured,photo_checked")
     .order("sort_order", { ascending: true })
     .order("created_at", { ascending: false });
   const items: Project[] = ((data ?? []) as Row[]).map((r) => ({
-    id: r.id, title: r.title, product: r.product, room: r.room, city: r.city, county: r.county ?? "", description: r.description,
+    id: r.id, title: r.title, product: r.product, room: r.room, city: r.city, county: r.county ?? "", description: r.description, caption: r.caption ?? "",
     photo: mediaUrl(r.image_path) ?? "",
     alt: r.image_alt, visible: r.published, featured: r.featured, checked: r.photo_checked,
   }));
