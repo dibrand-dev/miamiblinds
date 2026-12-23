@@ -7,7 +7,7 @@ export function Hero() {
     <section aria-label="Introduction" className={s.hero}>
       <Image
         data-hero-img="1"
-        src="/images/sample/hero.png"
+        src="/images/home-hero.jpg"
         alt="Bright waterfront living room in South Florida with sheer roller shades over floor-to-ceiling windows"
         fill
         priority
