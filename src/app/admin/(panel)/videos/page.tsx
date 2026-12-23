@@ -10,7 +10,7 @@ type Row = {
 export default async function VideosPage() {
   const supabase = await createClient();
   const [v, p] = await Promise.all([
-    supabase.from("videos").select("id,yt_id,title,description,category,product,project,is_short,published_at,featured,published,is_new").order("sort_order", { ascending: true }).order("published_at", { ascending: false }),
+    supabase.from("videos").select("id,yt_id,title,description,category,product,project,is_short,published_at,featured,published,is_new").eq("deleted", false).order("sort_order", { ascending: true }).order("published_at", { ascending: false }),
     supabase.from("projects").select("title").order("title", { ascending: true }),
   ]);
   const items: Video[] = ((v.data ?? []) as Row[]).map((r) => ({

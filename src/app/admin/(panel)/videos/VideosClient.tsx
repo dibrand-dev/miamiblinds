@@ -4,7 +4,7 @@
 import { useEffect, useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Icon } from "@/components/Icon";
-import { addVideoByLink, markVideoReviewed, saveVideo, setVideoFeatured, setVideoVisible, syncVideos } from "../actions";
+import { addVideoByLink, deleteVideo, markVideoReviewed, saveVideo, setVideoFeatured, setVideoVisible, syncVideos } from "../actions";
 import { parseYoutubeLink, thumbUrl, watchUrl } from "@/lib/youtube-shared";
 
 export type Video = {
@@ -50,6 +50,7 @@ export default function VideosClient({ items, products, projects, failed }: { it
   const [link, setLink] = useState("");
   const [tried, setTried] = useState(false);
   const [confirmRemove, setConfirmRemove] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
   const [err, setErr] = useState("");
   const [syncErr, setSyncErr] = useState(false);
   const [toast, setToast] = useState("");
@@ -74,8 +75,8 @@ export default function VideosClient({ items, products, projects, failed }: { it
   });
 
   const patch = (p: Partial<Draft>) => setD((cur) => (cur ? { ...cur, ...p } : cur));
-  function close() { setD(null); setAdding(false); setLink(""); setTried(false); setConfirmRemove(false); setErr(""); }
-  function openEdit(v: Video, rm = false) { setAdding(false); setD({ ...v, order: String(items.findIndex((x) => x.id === v.id) + 1) }); setConfirmRemove(rm); setTried(false); setErr(""); setMenuId(""); }
+  function close() { setD(null); setAdding(false); setLink(""); setTried(false); setConfirmRemove(false); setConfirmDelete(false); setErr(""); }
+  function openEdit(v: Video, rm = false, del = false) { setConfirmDelete(del); setAdding(false); setD({ ...v, order: String(items.findIndex((x) => x.id === v.id) + 1) }); setConfirmRemove(rm); setTried(false); setErr(""); setMenuId(""); }
   function openAdd() { setD(null); setAdding(true); setLink(""); setErr(""); }
 
   function run(fn: () => Promise<{ ok: boolean; error?: string }>, ok?: string) {
@@ -117,6 +118,14 @@ export default function VideosClient({ items, products, projects, failed }: { it
       const r = await saveVideo(fd);
       if (!r.ok) return setErr(r.error);
       close(); setToast("Saved"); router.refresh();
+    });
+  }
+  function doDelete() {
+    if (!d) return;
+    start(async () => {
+      const r = await deleteVideo(d.id);
+      if (!r.ok) return setErr(r.error);
+      close(); setToast("Video deleted"); router.refresh();
     });
   }
   function doRemove() {
@@ -214,6 +223,7 @@ export default function VideosClient({ items, products, projects, failed }: { it
                               <button type="button" role="menuitem" className="menu-i" onClick={() => toggleVis(i)}><Icon name={i.visible ? "eye-off" : "eye"} size={18} />{i.visible ? "Hide from site" : "Show on site"}</button>
                               {i.isNew && <button type="button" role="menuitem" className="menu-i" onClick={() => { setMenuId(""); run(() => markVideoReviewed(i.id)); }}><Icon name="check" size={18} />Mark as reviewed</button>}
                               {i.visible && <button type="button" role="menuitem" className="menu-i menu-d" onClick={() => openEdit(i, true)}><Icon name="x" size={18} />Remove from site</button>}
+                              <button type="button" role="menuitem" className="menu-i menu-d" onClick={() => openEdit(i, false, true)}><Icon name="trash" size={18} />Delete video</button>
                             </div>
                           </>
                         )}
@@ -297,7 +307,13 @@ export default function VideosClient({ items, products, projects, failed }: { it
               {err && <p className="fld-err" role="alert">{err}</p>}
             </div>
             <div className="so-f">
-              {!confirmRemove ? (
+              {confirmDelete ? (
+                <div className="confirm" role="alert">
+                  <div className="row-t">Delete this video?</div>
+                  <p className="sec">It will be removed from this list and from the website. It stays on YouTube. You can add it back later with its link.</p>
+                  <div className="confirm-a"><button type="button" className="btn btn-soft" onClick={close}>Cancel</button><button type="button" className="btn btn-danger" disabled={pending} onClick={doDelete}>Delete video</button></div>
+                </div>
+              ) : !confirmRemove ? (
                 <>
                   {d.visible && <button type="button" className="btn btn-del" onClick={() => setConfirmRemove(true)}>Remove from site</button>}
                   <span className="grow" />

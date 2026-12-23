@@ -398,8 +398,15 @@ export async function addVideoByLink(link: string): Promise<Result> {
   const supabase = await guard();
   const p = parseYoutubeLink(link);
   if (!p) return { ok: false, error: "That doesn't look like a YouTube link." };
-  const { data: dup } = await supabase.from("videos").select("id").eq("yt_id", p.id).maybeSingle();
-  if (dup) return { ok: false, error: "This video is already in the list." };
+  const { data: dup } = await supabase.from("videos").select("id,deleted").eq("yt_id", p.id).maybeSingle();
+  if (dup && !dup.deleted) return { ok: false, error: "This video is already in the list." };
+  if (dup) {
+    // It was deleted earlier: bring it back, hidden and marked New.
+    const { error } = await supabase.from("videos").update({ deleted: false, published: false, is_new: true, sort_order: await nextFirstOrder(supabase) }).eq("id", dup.id);
+    if (error) return { ok: false, error: "Couldn't add the video" };
+    refresh("videos");
+    return { ok: true };
+  }
   const title = await fetchTitle(p.id);
   if (!title) return { ok: false, error: "Couldn't find that video on YouTube. Check the link." };
   const probe = await probeVideo(p.id);
@@ -448,6 +455,15 @@ export async function setVideoVisible(id: string, visible: boolean): Promise<Res
   }
   const { error } = await supabase.from("videos").update({ published: visible, is_new: false }).eq("id", id);
   if (error) return { ok: false, error: "Couldn't update" };
+  refresh("videos");
+  return { ok: true };
+}
+
+/** Takes the video out of the list for good. The row is kept (hidden) so the YouTube sync does not add it back. */
+export async function deleteVideo(id: string): Promise<Result> {
+  const supabase = await guard();
+  const { error } = await supabase.from("videos").update({ deleted: true, published: false, featured: false, is_new: false }).eq("id", id);
+  if (error) return { ok: false, error: "Couldn't delete the video" };
   refresh("videos");
   return { ok: true };
 }
