@@ -17,7 +17,7 @@ export function ContactSection({
   id = "contact",
   heading = "Book your free in-home consultation.",
   accent = "Let's design your space",
-  image = "bed-b",
+  image,
   product = "Plantation Shutters",
 }: {
   id?: string;
@@ -106,7 +106,7 @@ export function ContactSection({
 
   return (
     <section id={id} aria-labelledby={`${uid}-h`} className={s.section}>
-      <Image src={`/images/sample/${image}.png`} alt="" fill sizes="100vw" className={s.bg} />
+      <Image src={image ? `/images/sample/${image}.png` : "/images/footer-cta-bedroom.jpg"} alt="" fill sizes="100vw" className={s.bg} />
       <div aria-hidden="true" className={s.overlay} />
       <div className={s.inner}>
         <div className={s.copy}>
