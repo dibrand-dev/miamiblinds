@@ -115,14 +115,14 @@ export function ProjectsGallery({ projects }: { projects: readonly GalleryProjec
           </div>
           <div className={s.baBox}>
             <Image
-              src="/images/sample/living-b.png"
+              src="/images/before-after-living-room.jpg"
               alt="Before: living room windows without shades, harsh glare"
               fill
               sizes="(min-width: 900px) 600px, 100vw"
               className={s.baBefore}
             />
             <Image
-              src="/images/sample/living-b.png"
+              src="/images/before-after-living-room.jpg"
               alt="After: the same living room with sun screen roller shades"
               fill
               sizes="(min-width: 900px) 600px, 100vw"
