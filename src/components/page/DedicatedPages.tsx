@@ -86,17 +86,6 @@ export async function PlantationShuttersPage() {
 
 /* ------------------------------------------------------------------ Roller Shades */
 
-const ROLLER_FABRICS: Swatch[] = [
-  { name: "Harbor Weave", kicker: "Sheer", sub: "Sea Glass · Coastal", tone: "#B9D3CC", pattern: "weave" },
-  { name: "Sandbar", kicker: "Sheer", sub: "Warm Sand · Coastal", tone: "#D8C9AE", pattern: "none" },
-  { name: "Palm Shade", kicker: "Sheer", sub: "Soft White", tone: "#F1EEE8", pattern: "weave" },
-  { name: "Morning Haze", kicker: "Light filtering", sub: "Pearl Gray · Everglades", tone: "#CFD3D6", pattern: "weave" },
-  { name: "Driftwood", kicker: "Light filtering", sub: "Taupe · Everglades", tone: "#B5A794", pattern: "none" },
-  { name: "Citrus Grove", kicker: "Light filtering", sub: "Pale Citron", tone: "#E4DBA6", pattern: "none" },
-  { name: "Night Tide", kicker: "Blackout", sub: "Deep Navy · Coastal", tone: "#2B3A52", pattern: "weave" },
-  { name: "Coal Reef", kicker: "Blackout", sub: "Charcoal", tone: "#3C3F44", pattern: "none" },
-];
-
 export async function RollerShadesPage() {
   const real = await realProjectItems("Roller Shades");
   const levels = [
@@ -140,16 +129,6 @@ export async function RollerShadesPage() {
           text="Three kinds of fabric, from soft daylight to full darkness. Pick the one that suits each room."
         />
         <BoxGrid items={[...levels]} flag="Copy to be confirmed by Miami Blinds" />
-      </Band>
-      <Band id="fab-h" tint>
-        <SplitHead
-          eyebrow="Fabrics"
-          id="fab-h"
-          heading="Roller shade fabrics."
-          text="A sample of the fabrics you can choose. Bring your favorites to your free in-home consultation."
-        />
-        {SHOW_PLACEHOLDER_FLAGS && <p style={{ margin: "0 0 24px" }}><Flag>Sample data</Flag></p>}
-        <SwatchGrid items={ROLLER_FABRICS} label="swatch" />
       </Band>
       <FabricColors layout="section" />
       <Band id="mot-h">
