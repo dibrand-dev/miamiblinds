@@ -87,6 +87,7 @@ export async function ProjectsPage({ filter = "all", page = 1 }: { filter?: stri
                       <span style={{ color: "var(--brand-primary)" }}>{p.city}</span>
                       <span style={{ color: "var(--mb-gray-600)" }}>{p.product}</span>
                     </div>
+                    {p.short && p.short !== p.caption && <h3 className={s.projH} style={{ fontSize: 22, marginBottom: 6 }}>{p.short}</h3>}
                     <div className={s.figText}>{p.caption}</div>
                   </figcaption>
                 </figure>

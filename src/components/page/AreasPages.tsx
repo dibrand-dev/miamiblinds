@@ -221,7 +221,8 @@ export async function CountyPage({ area }: { area: Area }) {
                 </div>
                 <div className={s.projBody}>
                   <div className={s.projMeta}>{p.city} · {p.product}</div>
-                  <h3 className={s.projH}>{p.caption}</h3>
+                  <h3 className={s.projH}>{p.short ?? p.caption}</h3>
+                  {p.text && <p className={s.projP}>{p.text}</p>}
                 </div>
               </article>
             </li>

@@ -53,7 +53,7 @@ export default function ProjectsClient({ items, failed }: { items: Project[]; fa
     return items.filter((i) =>
       (seg === "All" || (seg === "Visible" ? i.visible : seg === "Hidden" ? !i.visible : i.featured)) &&
       (!fProduct || i.product === fProduct) && (!fRoom || i.room === fRoom) &&
-      (!s || `${i.title} ${i.caption} ${i.description} ${i.city} ${i.county} ${i.product} ${i.room}`.toLowerCase().includes(s)));
+      (!s || `${i.title} ${i.description} ${i.city} ${i.county} ${i.product} ${i.room}`.toLowerCase().includes(s)));
   }, [items, q, seg, fProduct, fRoom]);
 
   useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(""), 3200); return () => clearTimeout(t); }, [toast]);
@@ -110,7 +110,7 @@ export default function ProjectsClient({ items, failed }: { items: Project[]; fa
     if (anyErr) return;
     const fd = new FormData();
     fd.set("id", d.id); fd.set("title", d.title); fd.set("product", d.product); fd.set("room", d.room); fd.set("city", d.city);
-    fd.set("county", d.county); fd.set("description", d.description); fd.set("caption", d.caption); fd.set("alt", d.alt);
+    fd.set("county", d.county); fd.set("description", d.description); fd.set("alt", d.alt);
     fd.set("visible", String(d.visible && d.checked)); fd.set("featured", String(d.featured)); fd.set("photoChecked", String(d.checked));
     if (d.file) fd.set("file", d.file);
     const isNew = !d.id;
@@ -292,21 +292,13 @@ export default function ProjectsClient({ items, failed }: { items: Project[]; fa
                 {tried && errs.room && <p className="fld-err" id="p-room-err">Choose a room.</p>}
                 {tried && errs.city && <p className="fld-err" id="p-city-err">Enter the city.</p>}
               </section>
-              <section aria-labelledby="f-h">
-                <h3 className="cap" id="f-h">Headline</h3>
-                <div className="il">
-                  <label className="vh" htmlFor="p-cap">Headline</label>
-                  <textarea id="p-cap" className="in in-ta" rows={2} maxLength={140} placeholder="A short sentence, like: Dark wood shutters on a sliding door." value={d.caption} onChange={(e) => setPatch({ caption: e.target.value })} />
-                </div>
-                <p className="sec note-help">The big line under the photo on the product pages and the service area pages.</p>
-              </section>
               <section aria-labelledby="f-s">
                 <h3 className="cap" id="f-s">Short description<span className="cap-opt">Optional</span></h3>
                 <div className="il">
                   <label className="vh" htmlFor="p-desc">Short description</label>
                   <textarea id="p-desc" className="in in-ta" rows={3} maxLength={160} placeholder="One or two sentences about the project." value={d.description} onChange={(e) => setPatch({ description: e.target.value })} />
                 </div>
-                <p className="sec note-help">Shown under the photo on the Projects page and in the Homepage gallery. If it is empty, the headline is shown there.</p>
+                <p className="sec note-help">Shown under the title on the product pages, the service area pages and the Projects page.</p>
               </section>
               <section aria-labelledby="f-p">
                 <h3 className="cap" id="f-p">Photo<span className="cap-req">Required</span></h3>

@@ -121,7 +121,7 @@ export function SwatchGrid({ items, label }: { items: Swatch[]; label: string })
   );
 }
 
-export type ProjectItem = { city: string; caption: string; room: string; img?: string; alt?: string };
+export type ProjectItem = { city: string; caption: string; room: string; img?: string; alt?: string; text?: string };
 
 /** Published projects of a product, ready for ProjectsSection. Empty until the first real one is published. */
 export async function realProjectItems(product: string, limit = 6): Promise<ProjectItem[]> {
@@ -129,7 +129,7 @@ export async function realProjectItems(product: string, limit = 6): Promise<Proj
   return list
     .filter((p) => p.imgUrl)
     .slice(0, limit)
-    .map((p) => ({ city: p.city, room: p.room, caption: p.short, img: p.imgUrl as string, alt: p.alt }));
+    .map((p) => ({ city: p.city, room: p.room, caption: p.short, text: p.text, img: p.imgUrl as string, alt: p.alt }));
 }
 
 export function ProjectsSection({
@@ -182,6 +182,7 @@ export function ProjectsSection({
                 <div className={s.projBody}>
                   <div className={s.projMeta}>{p.city} · {product}</div>
                   <h3 className={s.projH}>{p.caption}</h3>
+                  {p.text && <p className={s.projP}>{p.text}</p>}
                 </div>
               </article>
             </li>

@@ -435,6 +435,17 @@
   text-wrap: balance;
 }
 
+.projP {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--fg-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
 .hubGrid {
   list-style: none;
   margin: 0;

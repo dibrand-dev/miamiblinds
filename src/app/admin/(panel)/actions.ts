@@ -155,7 +155,7 @@ export async function saveProject(formData: FormData): Promise<Result> {
     room,
     county: clean(formData.get("county"), 60) || null,
     description: clean(formData.get("description"), 160),
-    caption: clean(formData.get("caption"), 140) || title,
+    caption: title,
     image_alt: clean(formData.get("alt"), 300),
     featured: bool(formData.get("featured")),
     photo_checked: bool(formData.get("photoChecked")),

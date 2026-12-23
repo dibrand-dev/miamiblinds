@@ -48,6 +48,7 @@ export type PublicProject = {
   ratio: string;
   caption: string;
   short: string;
+  text: string;
   alt: string;
   featured: boolean;
 };
@@ -70,7 +71,8 @@ export const getProjects = unstable_cache(
       city: r.city,
       ratio: r.ratio || "4 / 3",
       caption: r.description || r.caption || r.title,
-      short: r.caption || r.title,
+      short: r.title,
+      text: r.description || "",
       alt: r.image_alt || `${r.product} in ${r.city}`,
       featured: r.featured,
     }));

@@ -8,6 +8,9 @@ export type Project = {
   city: string;
   ratio: string;
   caption: string;
+  /** Title and short description from the admin (absent on built-in sample projects). */
+  short?: string;
+  text?: string;
 };
 
 export const PER_PAGE = 12;
