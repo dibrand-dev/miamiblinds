@@ -70,10 +70,10 @@ export async function ContactPage() {
             <div className={s.mapBox}>
               <Image
                 src="/images/service-area-map.jpg"
-                alt="Map of South Florida from Port St. Lucie to Islamorada, showing Miami, West Palm Beach and the Miami-Dade, Broward and Palm Beach county coast we serve"
+                alt="Map of South Florida with Palm Beach, Broward and Miami-Dade counties highlighted, marking Boca Raton, Fort Lauderdale, Miami and other cities we serve"
                 fill
                 sizes="(min-width: 1264px) 1264px, 100vw"
-                style={{ objectFit: "cover", objectPosition: "60% 55%" }}
+                style={{ objectFit: "cover", objectPosition: "58% 58%" }}
               />
             </div>
             <figcaption style={{ marginTop: 12, fontSize: 15, lineHeight: 1.5, color: "var(--fg-2)" }}>
