@@ -118,7 +118,12 @@ export async function POST(req: Request) {
         htmlContent: html,
       }),
     });
-    if (res.ok) return NextResponse.json({ ok: true, email: "sent" });
+    if (res.ok) {
+      // Info for troubleshooting delivery: Brevo's message id plus the domains involved (never full addresses).
+      const accepted = (await res.text().catch(() => "")).slice(0, 200);
+      console.log("[contact] Brevo accepted the email", res.status, accepted, "from@" + from.split("@")[1], "to@" + to.split("@")[1]);
+      return NextResponse.json({ ok: true, email: "sent" });
+    }
     {
       // Log the provider's reason (no secrets, no visitor data) so it shows in Vercel runtime logs.
       const reason = (await res.text()).slice(0, 300);
