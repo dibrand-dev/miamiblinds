@@ -3,6 +3,7 @@
 import { useId, useState, type FormEvent } from "react";
 import { Icon } from "../Icon";
 import { Button } from "../ui/Button";
+import { trackLead } from "../chrome/Analytics";
 import { useTurnstile } from "../ui/Turnstile";
 import { PHONE_DISPLAY, PHONE_TEL } from "@/config/site";
 import { AREAS } from "@/content/areas";
@@ -36,7 +37,10 @@ export function ContactPageForm() {
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ ...v, product: v.product || "Not sure yet", website: hp, turnstileToken }),
       });
-      if (res.ok) return setStatus("sent");
+      if (res.ok) {
+        trackLead();
+        return setStatus("sent");
+      }
       ts.reset();
       if (res.status === 422) {
         const data = (await res.json().catch(() => null)) as { fields?: ContactErrors } | null;

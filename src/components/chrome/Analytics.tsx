@@ -16,8 +16,9 @@ type Ids = { gaId: string; adsId?: string; adsLabel?: string };
  * The IDs come from the server (props): SITE_INDEXABLE is not a NEXT_PUBLIC variable, so the
  * browser bundle cannot read it.
  */
-export function Analytics({ gaId: GA_ID, adsId: ADS_ID }: Ids) {
+export function Analytics({ gaId: GA_ID, adsId: ADS_ID, adsLabel: ADS_LABEL }: Ids) {
   useEffect(() => {
+    (window as unknown as { __mbIds?: Ids }).__mbIds = { gaId: GA_ID, adsId: ADS_ID, adsLabel: ADS_LABEL };
     if (!GA_ID) return;
     const onClick = (e: MouseEvent) => {
       const a = (e.target as Element | null)?.closest?.("a");
@@ -27,7 +28,7 @@ export function Analytics({ gaId: GA_ID, adsId: ADS_ID }: Ids) {
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
-  }, [GA_ID]);
+  }, [GA_ID, ADS_ID, ADS_LABEL]);
 
   if (!GA_ID) return null;
   return (
@@ -50,4 +51,17 @@ export function LeadEvent({ gaId: GA_ID, adsId: ADS_ID, adsLabel: ADS_LABEL }: I
     if (ADS_ID && ADS_LABEL) send("conversion", { send_to: `${ADS_ID}/${ADS_LABEL}` });
   }, [GA_ID, ADS_ID, ADS_LABEL]);
   return null;
+}
+
+
+/**
+ * Called by the contact forms right after a successful submit (they show the confirmation in
+ * place, they do not navigate to /thank-you/). Uses the IDs the Analytics component published.
+ */
+export function trackLead() {
+  const ids = (window as unknown as { __mbIds?: Ids }).__mbIds;
+  if (!ids?.gaId) return;
+  send("generate_lead");
+  send("consulta_por_formulario");
+  if (ids.adsId && ids.adsLabel) send("conversion", { send_to: `${ids.adsId}/${ids.adsLabel}` });
 }

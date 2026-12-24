@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { ADS_ID, GA_ID, SITE_NAME, SITE_URL } from "@/config/site";
+import { ADS_ID, ADS_LABEL, GA_ID, SITE_NAME, SITE_URL } from "@/config/site";
 import { robotsFor } from "@/lib/metadata";
 import { JsonLd, businessLd, websiteLd } from "@/lib/jsonld";
 import { loadHours } from "@/lib/content";
@@ -65,7 +65,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="en" className={`${cormorant.variable} ${allura.variable} ${archivo.variable} ${sourceSans.variable}`}>
       <body>
-        <Analytics gaId={GA_ID} adsId={ADS_ID} />
+        <Analytics gaId={GA_ID} adsId={ADS_ID} adsLabel={ADS_LABEL} />
         <a href="#main" className="skip-link">
           Skip to content
         </a>

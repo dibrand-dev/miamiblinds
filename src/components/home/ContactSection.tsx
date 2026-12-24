@@ -1,5 +1,6 @@
 "use client";
 
+import { trackLead } from "../chrome/Analytics";
 import Image from "next/image";
 import { useId, useState, type FormEvent } from "react";
 import { Icon } from "../Icon";
@@ -53,6 +54,7 @@ export function ContactSection({
         body: JSON.stringify({ ...v, website: hp, turnstileToken }),
       });
       if (res.ok) {
+        trackLead();
         setStatus("sent");
         return;
       }
