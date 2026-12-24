@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Icon } from "../Icon";
 import { Motion } from "../home/Motion";
 import home from "../home/Home.module.css";
-import { PHONE_DISPLAY, PHONE_TEL } from "@/config/site";
+import { ADS_ID, ADS_LABEL, GA_ID, PHONE_DISPLAY, PHONE_TEL } from "@/config/site";
 import s from "./Page.module.css";
 import { LeadEvent } from "../chrome/Analytics";
 
@@ -15,7 +15,7 @@ const LINKS = [
 export function ThankYouPage() {
   return (
     <main id="main">
-      <LeadEvent />
+      <LeadEvent gaId={GA_ID} adsId={ADS_ID} adsLabel={ADS_LABEL} />
       <section aria-labelledby="ty-h" style={{ padding: "clamp(140px,16vw,220px) 0 clamp(80px,10vw,144px)" }}>
         <div data-reveal="1" className={s.tyBox}>
           <span className={s.tyIcon}><Icon name="check" size={32} /></span>
