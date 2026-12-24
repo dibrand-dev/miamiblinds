@@ -4,17 +4,13 @@ import {
   Band,
   BoxGrid,
   DedicatedPage,
-  Flag,
   IconGrid,
   ProjectsSection,
   realProjectItems,
   SplitHead,
   StepsSection,
-  SwatchGrid,
   type IconItem,
-  type Swatch,
 } from "./ProductSections";
-import { SHOW_PLACEHOLDER_FLAGS } from "@/config/placeholders";
 import { CATALOG, CITIES_LINE, type ProductName } from "@/content/products";
 import type { FaqItem } from "./Faq";
 import type { RelatedItem } from "./RelatedLinks";
@@ -222,15 +218,6 @@ export async function MotorizedShadesPage() {
 
 /* ------------------------------------------------------------------ Wood and Faux-Wood Blinds */
 
-const FINISHES: Swatch[] = [
-  { name: "Natural Oak", kicker: "Real wood", sub: "Slat size to be confirmed", tone: "#C9A877", pattern: "slats" },
-  { name: "Espresso", kicker: "Real wood", sub: "Slat size to be confirmed", tone: "#4A3629", pattern: "slats" },
-  { name: "Driftwood Gray", kicker: "Real wood", sub: "Slat size to be confirmed", tone: "#A9A397", pattern: "slats" },
-  { name: "Classic White", kicker: "Faux wood", sub: "Slat size to be confirmed", tone: "#F2F0EA", pattern: "slats" },
-  { name: "Warm Maple", kicker: "Faux wood", sub: "Slat size to be confirmed", tone: "#D6B58C", pattern: "slats" },
-  { name: "Dark Walnut", kicker: "Faux wood", sub: "Slat size to be confirmed", tone: "#5C4433", pattern: "slats" },
-];
-
 export async function WoodBlindsPage() {
   const real = await realProjectItems("Wood and Faux-Wood Blinds");
   const compare = [
@@ -288,17 +275,7 @@ export async function WoodBlindsPage() {
           ))}
         </div>
       </Band>
-      <Band id="fin-h" tint>
-        <SplitHead
-          eyebrow="Options"
-          id="fin-h"
-          heading="Slat sizes and finishes."
-          text="A sample of the choices. Bring your favorites to your free in-home consultation."
-        />
-        {SHOW_PLACEHOLDER_FLAGS && <p style={{ margin: "0 0 24px" }}><Flag>Sample data</Flag></p>}
-        <SwatchGrid items={FINISHES} label="finish swatch" />
-      </Band>
-      <Band id="rooms-h">
+      <Band id="rooms-h" tint>
         <SplitHead
           eyebrow="Rooms"
           id="rooms-h"
