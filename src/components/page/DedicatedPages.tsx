@@ -5,9 +5,7 @@ import {
   BoxGrid,
   DedicatedPage,
   Flag,
-  GEN,
   IconGrid,
-  PH,
   ProjectsSection,
   realProjectItems,
   SplitHead,
@@ -51,8 +49,8 @@ export async function PlantationShuttersPage() {
     { q: "What are plantation shutters?", a: "Plantation shutters are custom-made interior shutters with adjustable louvers, designed for precise light control and privacy. Miami Blinds designs, measures and installs them for homes in South Florida." },
     { q: "Are plantation shutters custom made?", a: "Yes. Every set is custom made to your exact windows. We measure each window precisely, and our own team installs them." },
     { q: "How do I control light and privacy?", a: "You adjust the louvers. Open them for light and a view, tilt them to cut glare, or close them for privacy. During your free in-home consultation we bring samples so you can see them in your own light." },
-    { q: "How long does it take from order to installation?", a: `${PH} Your free in-home consultation is the first step, followed by measurement and installation.`, placeholder: true },
-    { q: "How much do plantation shutters cost?", a: `${PH} The in-home consultation is free and comes with no obligation.`, placeholder: true },
+    { q: "How long does it take from order to installation?", a: "Our typical turnaround time is approximately two to three weeks from order confirmation. Our plantation shutters are custom-made and locally assembled to ensure a precise fit, exceptional quality, and fast delivery. Turnaround times may vary depending on project complexity." },
+    { q: "How much do plantation shutters cost?", a: "Pricing depends on window dimensions, shape, material, and configuration. At Miami Blinds, we specialize in premium solid PVC plantation shutters with an aluminum-reinforced core, offering exceptional durability and factory-direct savings. We provide free in-home consultations and personalized estimates." },
     CITY_FAQ,
   ];
   return (
@@ -89,9 +87,9 @@ export async function PlantationShuttersPage() {
 export async function RollerShadesPage() {
   const real = await realProjectItems("Roller Shades");
   const levels = [
-    { icon: "sun", title: "Sheer", text: "Soft daylight comes through while the fabric cuts glare and keeps your view.", flag: true },
-    { icon: "eye", title: "Light filtering", text: "Daylight is softened and you get more privacy, without darkening the room.", flag: true },
-    { icon: "eye-off", title: "Blackout", text: "Blocks the light for rooms where you want it dark and private.", flag: true },
+    { icon: "sun", title: "Sheer", text: "Soft daylight comes through while the fabric cuts glare and keeps your view." },
+    { icon: "eye", title: "Light filtering", text: "Daylight is softened and you get more privacy, without darkening the room." },
+    { icon: "eye-off", title: "Blackout", text: "Blocks the light for rooms where you want it dark and private." },
   ] as const;
   const rooms: IconItem[] = [
     { icon: "sun", title: "Living rooms", text: "Cut glare on big windows and keep the view." },
@@ -101,9 +99,9 @@ export async function RollerShadesPage() {
   ];
   const faq: FaqItem[] = [
     { q: "What are roller shades?", a: "Roller shades are custom-made shades of flat fabric that wind onto a roller as they rise. You can operate them by hand or with a motor." },
-    { q: "What is the difference between sheer, light-filtering and blackout?", a: `Sheer fabrics let soft daylight through, light-filtering fabrics add privacy while still letting light in, and blackout fabrics block the light. ${GEN}`, placeholder: true },
+    { q: "What is the difference between sheer, light-filtering and blackout?", a: "Sheer fabrics allow natural light to enter while maintaining some visibility outdoors. Light-filtering fabrics soften incoming sunlight while providing greater privacy. Blackout fabrics block light from passing through the fabric, which makes them ideal for bedrooms and media rooms. We also offer sunscreen fabrics with different openness levels, including 1%, 3%, 5%, and 10%." },
     { q: "Can roller shades be motorized?", a: "Yes. Roller shades can run on a motor so you can control them from a remote, your phone or your voice. See our", linkHref: "/motorized-shades/", linkLabel: "motorized shades", aAfter: "." },
-    { q: "How do I choose a fabric?", a: `${GEN} Bring your favorites to your free in-home consultation and we will help you choose.`, placeholder: true },
+    { q: "How do I choose a fabric?", a: "Choosing the right fabric depends on your privacy needs, sun exposure, interior décor, and desired light control. During our free in-home consultation, we bring fabric samples so you can see how each option looks under your home's natural lighting." },
     REPAIR_FAQ,
   ];
   return (
@@ -116,7 +114,6 @@ export async function RollerShadesPage() {
       projectsHref="/projects/roller-shades/"
       answerHeading="What are roller shades?"
       answerText="Roller shades are custom-made shades of flat fabric that wind onto a roller as they rise. You can choose sheer, light-filtering or blackout fabrics, and operate them by hand or with a motor. Each one is made to the exact size of your window and installed by our own team."
-      answerFlag="Copy to be confirmed by Miami Blinds"
       faq={faq}
       faqHeading="Roller shade questions."
       related={rel("Motorized Shades", "Zebra Shades", "Wood and Faux-Wood Blinds")}
@@ -128,7 +125,7 @@ export async function RollerShadesPage() {
           heading="Choose your level of light and privacy."
           text="Three kinds of fabric, from soft daylight to full darkness. Pick the one that suits each room."
         />
-        <BoxGrid items={[...levels]} flag="Copy to be confirmed by Miami Blinds" />
+        <BoxGrid items={[...levels]} />
       </Band>
       <FabricColors layout="section" />
       <Band id="mot-h">
@@ -165,7 +162,7 @@ export async function MotorizedShadesPage() {
   const controls = [
     { icon: "power", title: "Remote", text: "Open or close your shades at the touch of a button." },
     { icon: "smartphone", title: "Phone", text: "Control every shade from your phone." },
-    { icon: "mic", title: "Voice", text: "Open and close your shades with your voice.", flag: true },
+    { icon: "mic", title: "Voice", text: "Open and close your shades with your voice." },
     { icon: "calendar-clock", title: "Schedules", text: "Set your shades to open and close on their own." },
   ] as const;
   const benefits: IconItem[] = [
@@ -178,10 +175,10 @@ export async function MotorizedShadesPage() {
   const faq: FaqItem[] = [
     { q: "What are motorized shades?", a: "Motorized shades are custom-made shades that open and close with a motor. You control them from a remote, your phone or your voice, and you can set them to a schedule." },
     { q: "How do I control them?", a: "You can use a remote, your phone or your voice, and you can schedule your shades to open and close on their own." },
-    { q: "Do they work with my smart home?", a: "Motorized options work with your smart home. Supported platforms: to be confirmed by Miami Blinds.", placeholder: true },
-    { q: "How are they powered?", a: `${PH} Ask us about power options during your free in-home consultation.`, placeholder: true },
-    { q: "Can any shade be motorized?", a: `${PH} Ask us about your windows during your free in-home consultation.`, placeholder: true },
-    { q: "How long does installation take?", a: `${PH} Your free in-home consultation is the first step, followed by measurement and installation.`, placeholder: true },
+    { q: "Do they work with my smart home?", a: "Yes. Compatible motorization systems can integrate with Amazon Alexa, Google Home, and Apple Home, depending on the motor and connectivity system selected." },
+    { q: "How are they powered?", a: "Motorized shades can be powered by rechargeable batteries, plug-in power supplies, hardwired electrical connections, or compatible solar charging systems. We can recommend the best option based on your windows and existing electrical setup." },
+    { q: "Can any shade be motorized?", a: "Most roller, zebra, cellular, Roman, and woven shades can be motorized. Compatibility depends on the product, dimensions, and operating system." },
+    { q: "How long does installation take?", a: "Most straightforward residential installations can be completed within a few hours. Larger projects or more complex smart home integrations may require additional time. Our professional installation team ensures proper operation and programming before completing the project." },
   ];
   return (
     <DedicatedPage
@@ -207,7 +204,7 @@ export async function MotorizedShadesPage() {
           heading="Ways to control them."
           text="Light and privacy at the touch of a button, a phone or your voice. Pick the way that suits each room."
         />
-        <BoxGrid items={[...controls]} flag="Supported platforms: to be confirmed" />
+        <BoxGrid items={[...controls]} />
       </Band>
       <Band id="ben-h" tint>
         <SplitHead
@@ -248,8 +245,8 @@ export async function WoodBlindsPage() {
   ];
   const faq: FaqItem[] = [
     { q: "What are wood and faux-wood blinds?", a: "They are horizontal blinds made of real wood or a wood-look material. The slats tilt to control light and privacy, and the blind raises and lowers as a stack." },
-    { q: "What is the difference between real wood and faux wood?", a: `Real wood has a natural grain and a warm look. Faux wood looks like wood and is made for everyday use. ${GEN}`, placeholder: true },
-    { q: "Can I use them in a kitchen or a bathroom?", a: `${GEN} Ask us about the right material for each room during your free in-home consultation.`, placeholder: true },
+    { q: "What is the difference between real wood and faux wood?", a: "Real wood blinds offer natural beauty, authentic wood grain, and a timeless appearance. Faux wood blinds provide a similar elegant look at a more affordable price while offering excellent moisture resistance, durability, and easy maintenance." },
+    { q: "Can I use them in a kitchen or a bathroom?", a: "Absolutely! Faux wood blinds are particularly recommended for kitchens and bathrooms because they resist humidity and moisture better than natural wood, making them an excellent choice for South Florida homes." },
     { q: "Are they made to fit my windows?", a: "Yes. Every blind is made to the exact size of your window and installed by our own team." },
     REPAIR_FAQ,
   ];
@@ -263,7 +260,6 @@ export async function WoodBlindsPage() {
       projectsHref="/projects/wood-faux-wood-blinds/"
       answerHeading="What are wood and faux-wood blinds?"
       answerText="Wood and faux-wood blinds are horizontal blinds made of real wood or a wood-look material. The slats tilt to let light in or close for privacy, and they raise and lower as a stack. Each one is made to the exact size of your window and installed by our own team."
-      answerFlag="Copy to be confirmed by Miami Blinds"
       faq={faq}
       faqHeading="Wood and faux-wood blind questions."
       related={rel("Plantation Shutters", "Roller Shades", "Zebra Shades")}
@@ -276,7 +272,6 @@ export async function WoodBlindsPage() {
           heading="Real wood or faux wood: how to choose."
           text="Both give you classic horizontal slats and precise tilt control. Here is how they differ."
         />
-        {SHOW_PLACEHOLDER_FLAGS && <p style={{ margin: "0 0 24px" }}><Flag>Copy to be confirmed by Miami Blinds</Flag></p>}
         <div className={s.cmpGrid}>
           {compare.map((c) => (
             <section key={c.id} data-reveal="1" aria-labelledby={c.id} className={s.cmpCard}>

@@ -29,17 +29,12 @@ type Family = {
   lower: string;
   intro: string;
   answer: string[];
-  /** Which answer sentences still need Miami Blinds to confirm. */
-  flagNote: string;
   benHeading: string;
   benefits: { icon: IconName; title: string; text: string }[];
   projects: FamilyProject[];
-  who: string;
+  bestFor: string;
   how: string;
-  /** Unconfirmed "how it works" copy. */
-  howPlaceholder?: boolean;
-  /** Sentence 1 of the answer needs confirming, so the first FAQ answer is a placeholder. */
-  faq1Placeholder: boolean;
+  motorized: string;
   related: ProductName[];
 };
 
@@ -56,7 +51,6 @@ export const FAMILY: Record<FamilyName, Family> = {
     slug: "zebra-shades", lower: "zebra shades",
     intro: "Alternating sheer and solid bands give you view-through, light control and privacy in one shade.",
     answer: ["Zebra shades use alternating sheer and solid fabric bands that let the shade go from open to closed, giving view-through, light control and privacy.", "You line the bands up to see out, or offset them when you want more privacy.", "Each shade is made to the exact size of your window and installed by our own team."],
-    flagNote: "Sentence 2: to be validated by Miami Blinds",
     benHeading: "See out. Stay in control.",
     benefits: [
       { icon: "sun", title: "Light control", text: "Move the bands to let in more light or less." },
@@ -65,16 +59,15 @@ export const FAMILY: Record<FamilyName, Family> = {
       { icon: "gem", title: "A clean look", text: "Simple horizontal bands suit modern rooms." },
     ],
     projects: [{ city: "Miami", room: "Living Rooms", caption: "Alternating bands set the light just right in a city living room." }, { city: "Weston", room: "Kitchens", caption: "Zebra shades balance light and privacy in an open kitchen." }, { city: "Aventura", room: "Bedrooms" }],
-    who: "Homeowners who want to see out and still control light and privacy with a single shade.",
+    bestFor: "Zebra shades are ideal for homeowners looking for a contemporary, sophisticated window treatment that combines privacy, natural light control, and modern design. They are particularly popular in living rooms, dining rooms, bedrooms, and home offices.",
     how: "Alternating sheer and solid fabric bands let the shade go from open to closed. You line the bands up to see through, or offset them for more privacy.",
-    faq1Placeholder: false,
+    motorized: "Yes! Motorized zebra shades allow you to conveniently adjust your privacy and lighting using a remote control, smartphone, or compatible smart home system.",
     related: ["Roller Shades", "Cellular Shades", "Roman Shades"],
   },
   "Cellular Shades": {
     slug: "cellular-shades", lower: "cellular shades",
     intro: "Honeycomb-shaped fabric cells give your windows a clean, soft look.",
-    answer: ["Cellular shades are shades made of fabric folded into honeycomb-shaped cells.", "The cells give the shade a clean, soft look when it is lowered.", "Each shade is made to the exact size of your window and installed by our own team."],
-    flagNote: "Sentences 1 and 2: to be validated by Miami Blinds",
+    answer: ["Cellular shades, also known as honeycomb shades, are window treatments designed with unique air-trapping pockets that help insulate your windows, improve energy efficiency, and provide a clean, elegant appearance.", "Their honeycomb-shaped cells trap air, creating an insulating barrier between the window and your living space.", "Each shade is made to the exact size of your window and installed by our own team."],
     benHeading: "A clean, soft look.",
     benefits: [
       { icon: "gem", title: "A clean, soft look", text: "Honeycomb cells give windows a simple, tailored finish." },
@@ -83,17 +76,15 @@ export const FAMILY: Record<FamilyName, Family> = {
       { icon: "eye-off", title: "Privacy", text: "A lowered shade keeps the room private." },
     ],
     projects: [{ city: "Homestead", room: "Bedrooms", caption: "A quiet, clean look for a guest room." }, { city: "Fort Lauderdale", room: "Bedrooms" }, { city: "Jupiter", room: "Living Rooms" }],
-    who: "Homeowners who want a simple, soft look at the window.",
-    how: "The fabric is folded into honeycomb-shaped cells, and the shade raises and lowers over the window.",
-    howPlaceholder: true,
-    faq1Placeholder: true,
+    bestFor: "They are ideal for homeowners looking to improve indoor comfort, reduce heat gain, increase privacy, and improve energy efficiency. They are especially beneficial in South Florida's warm climate.",
+    how: "Their honeycomb-shaped cells trap air, creating an insulating barrier between the window and your living space. They are available in light-filtering, blackout, and top-down/bottom-up configurations.",
+    motorized: "Yes! Compatible cellular shades can be motorized for effortless operation and added convenience.",
     related: ["Roller Shades", "Zebra Shades", "Roman Shades"],
   },
   "Roman Shades": {
     slug: "roman-shades", lower: "Roman shades",
     intro: "Soft fabric folds into neat pleats as it rises, for a soft, tailored look.",
-    answer: ["Roman shades are fabric shades that fold into neat pleats as they rise.", "When lowered, the fabric hangs as a soft, flat panel over the window.", "Each shade is made to the exact size of your window and installed by our own team."],
-    flagNote: "Sentences 1 and 2: to be validated by Miami Blinds",
+    answer: ["Roman shades are elegant fabric window treatments that create decorative horizontal folds when raised.", "They combine the softness of traditional drapery with the functionality of window shades.", "Each shade is made to the exact size of your window and installed by our own team."],
     benHeading: "Soft fabric, neat pleats.",
     benefits: [
       { icon: "gem", title: "A soft, tailored look", text: "Fabric folds into neat pleats as the shade rises." },
@@ -102,10 +93,9 @@ export const FAMILY: Record<FamilyName, Family> = {
       { icon: "ruler", title: "Made to measure", text: "Made to the exact size of your window." },
     ],
     projects: [{ city: "Plantation", room: "Dining Rooms", caption: "Soft pleats add warmth to a formal dining room." }, { city: "Coral Gables", room: "Bedrooms", caption: "Roman shades add a soft finish to a bedroom." }, { city: "Delray Beach", room: "Living Rooms" }],
-    who: "Homeowners who want fabric and a soft, tailored look at the window.",
-    how: "The fabric folds into neat pleats as the shade rises and hangs as a flat panel when it is lowered.",
-    howPlaceholder: true,
-    faq1Placeholder: true,
+    bestFor: "Roman shades are perfect for homeowners seeking a warm, sophisticated, and luxurious interior. They complement contemporary, coastal, transitional, and traditional home designs.",
+    how: "The fabric folds neatly as the shade is raised and extends when lowered. Depending on the fabric and lining selected, Roman shades can provide varying levels of light control and privacy.",
+    motorized: "Yes! Compatible Roman shades can be motorized, providing convenient operation while maintaining their elegant appearance.",
     related: ["Plantation Shutters", "Cellular Shades", "Wood and Faux-Wood Blinds"],
   },
 };

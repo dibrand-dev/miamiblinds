@@ -13,17 +13,16 @@ import { ProductVideos } from "../video/VideoSections";
 import { JsonLd, productServiceLd } from "@/lib/jsonld";
 import { CATALOG, CITIES_LINE, FAMILY, FAMILY_HERO, STEPS, type FamilyName } from "@/content/products";
 
-const PH = "Placeholder: to be confirmed by Miami Blinds.";
 
 export async function ProductFamilyPage({ name }: { name: FamilyName }) {
   const D = FAMILY[name];
   const projectsHref = `/projects/${D.slug}/`;
   const real = await realProjectItems(name);
   const faq: FaqItem[] = [
-    { q: `What are ${name}?`, a: D.answer[0] as string, placeholder: D.faq1Placeholder },
-    { q: `Who are ${name} best for?`, a: `${D.who} ${PH} If you are not sure, we bring samples to your free in-home consultation so you can see them in your own light.`, placeholder: true },
-    { q: `How do ${name} work?`, a: D.how, placeholder: !!D.howPlaceholder },
-    { q: `Can ${name} be motorized?`, a: `${PH} Meanwhile, see our`, linkHref: "/motorized-shades/", linkLabel: "motorized shades", aAfter: ".", placeholder: true },
+    { q: `What are ${name}?`, a: D.answer[0] as string },
+    { q: `What are ${name} best for?`, a: D.bestFor },
+    { q: `How do ${name} work?`, a: D.how },
+    { q: `Can ${name} be motorized?`, a: D.motorized, linkHref: "/motorized-shades/", linkLabel: "See our motorized shades", aAfter: "." },
     { q: "Do you serve my city?", a: `We serve Miami-Dade, Broward and Palm Beach counties. That includes ${CITIES_LINE}.` },
   ];
   return (
@@ -39,7 +38,7 @@ export async function ProductFamilyPage({ name }: { name: FamilyName }) {
         image={FAMILY_HERO[name]?.src}
         imageAlt={FAMILY_HERO[name]?.alt}
       />
-      <AnswerBox heading={`What are ${name}?`} text={D.answer.join(" ")} flag={D.flagNote} />
+      <AnswerBox heading={`What are ${name}?`} text={D.answer.join(" ")} />
 
       <section aria-labelledby="ben-h" className={`${home.blue}`} style={{ marginTop: "clamp(48px,6vw,88px)", padding: "clamp(64px,8vw,112px) 0" }}>
         <div className={home.wrap}>
