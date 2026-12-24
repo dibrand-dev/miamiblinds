@@ -14,12 +14,19 @@ const esc = (t: string) =>
 async function humanOk(token: string, ip: string | null) {
   const secret = process.env.TURNSTILE_SECRET_KEY;
   if (!secret) return true;
-  if (!token) return false;
+  if (!token) {
+    console.error("[contact] Turnstile token missing");
+    return false;
+  }
   try {
     const form = new URLSearchParams({ secret, response: token });
     if (ip) form.set("remoteip", ip);
     const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: form });
-    const data = (await res.json()) as { success?: boolean };
+    const data = (await res.json()) as { success?: boolean; "error-codes"?: string[]; hostname?: string };
+    if (data.success !== true) {
+      // Codes only (no secrets or tokens): they say why Cloudflare refused, e.g. invalid-input-secret or timeout-or-duplicate.
+      console.error("[contact] Turnstile rejected", { codes: data["error-codes"] ?? [], hostname: data.hostname ?? null });
+    }
     return data.success === true;
   } catch (e) {
     console.error("[contact] Turnstile check unavailable", e instanceof Error ? e.message : "unknown");
