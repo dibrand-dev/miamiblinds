@@ -106,8 +106,8 @@ export async function POST(req: Request) {
     rows.map(([k, v]) => `<tr><td><strong>${k}</strong></td><td>${esc(v).replace(/\n/g, "<br>")}</td></tr>`).join("") +
     `</table>`;
 
-  try {
-    const res = await fetch("https://api.brevo.com/v3/smtp/email", {
+  const send = () =>
+    fetch("https://api.brevo.com/v3/smtp/email", {
       method: "POST",
       headers: { "api-key": apiKey, "content-type": "application/json", accept: "application/json" },
       body: JSON.stringify({
@@ -117,7 +117,15 @@ export async function POST(req: Request) {
         subject: `New consultation request: ${input.name}`,
         htmlContent: html,
       }),
+      signal: AbortSignal.timeout(8000),
     });
+  try {
+    let res = await send().catch(() => null);
+    // Brevo sometimes answers with a short-lived 5xx or times out: try once more before giving up.
+    if (!res || res.status >= 500) {
+      await new Promise((r) => setTimeout(r, 1200));
+      res = await send();
+    }
     if (res.ok) {
       // Info for troubleshooting delivery: Brevo's message id plus the domains involved (never full addresses).
       const accepted = (await res.text().catch(() => "")).slice(0, 200);
